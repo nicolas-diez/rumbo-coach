@@ -102,6 +102,14 @@
     }
   }
 
+  /* En «Cómo funciona», se enciende el beneficio que pasa por el centro de la pantalla */
+  if ("IntersectionObserver" in window) {
+    var centro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("activa", e.isIntersecting); });
+    }, { rootMargin: "-48% 0px -48% 0px" });
+    document.querySelectorAll(".puntas li").forEach(function (li) { centro.observe(li); });
+  }
+
   /* En la portada, el mouse va dejando una ruta de nodos, como una vía de escalada, que se apaga sola */
   var lienzo = document.querySelector(".rutas"), portada = document.querySelector(".hero");
   if (lienzo && portada && !quieto && window.matchMedia("(hover: hover)").matches) {

@@ -45,6 +45,20 @@
 .marco .tel{position:relative;z-index:1;width:300px;transform:translateY(40px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .bloque.visible .marco .tel{transform:none}
 
+/* En pantallas anchas el marco con el teléfono queda fijo mientras pasan los tres beneficios, y se enciende el que está en el centro */
+@media (min-width:901px){
+  .bloque{align-items:start}
+  .bloque .marco{position:sticky;top:92px}
+  .bloque .texto{padding:36px 0 60px}
+  .puntas{gap:0}
+  .puntas li{padding:54px 0;border-top:1px solid var(--linea);opacity:.38;transition:opacity .45s ease,transform .45s ease}
+  .puntas li.activa{opacity:1;transform:translateX(6px)}
+  .puntas:not(:has(.activa)) li{opacity:1}
+  .puntas b{font-size:21px}
+  .puntas span{font-size:17px}
+  .puntas svg{width:50px;height:50px;padding:12px}
+}
+
 @media (max-width:900px){:root{--curva:26px;--aire:8px}
   .bloque{grid-template-columns:1fr;gap:26px}
   .bloque.al-reves .texto{order:0}
