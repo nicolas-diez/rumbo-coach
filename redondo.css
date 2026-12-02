@@ -47,7 +47,8 @@
 
 /* El contenido aparece de a poco. Usa «translate» y no «transform», para no pisar los movimientos propios de cada pieza */
 .escalona .aparece{opacity:1;transform:none}
-.esc{opacity:0 !important;translate:0 22px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.8,.2,1) !important}
+.esc{opacity:0 !important;translate:0 22px;transition:opacity .85s ease,translate .85s cubic-bezier(.2,.8,.2,1) !important}
+.hero .esc{translate:0 28px;transition:opacity 1.3s ease,translate 1.3s cubic-bezier(.2,.8,.2,1) !important}
 .esc.ya{opacity:1 !important;translate:0 0}
 
 /* En pantallas anchas el marco con el teléfono queda fijo mientras pasan los tres beneficios, y se enciende el que está en el centro */

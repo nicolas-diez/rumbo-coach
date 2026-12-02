@@ -33,11 +33,14 @@
         if (!e.isIntersecting) { return; }
         var el = e.target, hermanos = Array.prototype.filter.call(el.parentNode.children, function (h) { return h.classList.contains("esc") && !h.classList.contains("ya"); });
         var turno = Math.min(Math.max(hermanos.indexOf(el), 0), 7);
+        /* La portada entra más despacio que el resto: es lo primero que se lee */
+        var enPortada = !!el.closest(".hero"), paso = enPortada ? 420 : 170, espera = enPortada ? 350 : 0;
+        if (enPortada && el.parentNode.classList.contains("wrap")) { turno = 5; }
         entra.unobserve(el);
         setTimeout(function () {
           el.classList.add("ya");
-          setTimeout(function () { el.classList.remove("esc", "ya"); }, 800);
-        }, turno * 120);
+          setTimeout(function () { el.classList.remove("esc", "ya"); }, enPortada ? 1500 : 1000);
+        }, espera + turno * paso);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(PIEZAS).forEach(function (el) { el.classList.add("esc"); entra.observe(el); });
