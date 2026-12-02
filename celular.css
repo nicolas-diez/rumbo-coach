@@ -1,0 +1,65 @@
+/* La página en el celular. Se carga al final. La primera pantalla tiene que mostrar, sin deslizar:
+   de qué se trata, un solo botón principal y el producto asomando. */
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+
+  /* Barra de arriba: más baja, con el botón chico */
+  nav.top .wrap{height:54px}
+  .brand{font-size:21px}
+  nav.top .btn.chico{padding:8px 13px;font-size:13px}
+
+  /* Portada */
+  .hero .wrap{gap:22px;padding-top:26px;padding-bottom:0}
+  .hero::before{background:linear-gradient(180deg,rgba(20,22,44,.9) 0%,rgba(34,38,75,.72) 46%,rgba(34,38,75,.15) 78%,rgba(20,22,44,.3) 100%)}
+  .eyebrow{font-size:10.5px;letter-spacing:.9px;margin-bottom:10px;white-space:nowrap}
+  .hero .tabs{display:none}
+  .hero h1{font-size:40px;line-height:1.02;margin-bottom:12px}
+  .solo-ancho{display:none}
+  .hook{font-size:17px;line-height:1.42;margin-bottom:16px}
+  .hero .botones{flex-direction:column;align-items:stretch;gap:4px}
+  .hero .botones .btn{text-align:center}
+  .hero .botones .btn.primary{padding:15px 20px;font-size:16.5px}
+  /* El segundo botón pasa a ser un link: en el celular manda uno solo */
+  .hero .botones .btn:not(.primary){background:none;border:0;padding:10px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:rgba(255,255,255,.92)}
+  .nota-hero{display:none}
+  /* La línea de datos baja de lugar: va después de los botones, chica */
+  .hero .wrap>div:first-child{display:flex;flex-direction:column}
+  .confi{order:5;margin:6px 0 0;font-size:13.5px;line-height:1.35;gap:8px;justify-content:center;color:rgba(255,255,255,.85)}
+  .confi svg{width:17px;height:17px}
+
+  /* El teléfono asoma al final de la primera pantalla y se corta abajo */
+  .hero .tel{width:270px}
+  .hero .pant{height:430px}
+  .hero .wrap>div:last-child{margin-bottom:-56px}
+  .hero .puntos,.hero .ejemplo{display:none}
+
+  .cinta{padding:11px 0}
+  .cinta span{font-size:14px}
+
+  /* Secciones */
+  section{padding-top:52px}
+  h2.titulo{font-size:31px}
+  .bajada{font-size:17px;margin-bottom:24px}
+  .bloque{margin-top:22px}
+  .bloque+.bloque{margin-top:44px}
+  .bloque h3{font-size:28px}
+  .bloque .resumen{font-size:17px;margin-bottom:18px}
+  .marco{height:440px;padding:26px 14px 0}
+  .marco .tel{width:260px}
+  .item{padding:20px}
+  .camino{padding:18px 14px 16px}
+  .autor{min-height:400px;padding:22px}
+  .autor blockquote{font-size:24px}
+  .dorso p{font-size:21px;margin-bottom:14px}
+  .lounge{padding:44px 18px 36px}
+  .lounge .pasos{grid-template-columns:1fr;gap:10px}
+  .general{padding:18px}
+  .general .btn{width:100%;text-align:center}
+  .cierre{padding:56px 20px}
+  .cierre .botones{flex-direction:column;align-items:stretch}
+  .cierre .botones .btn{text-align:center}
+  footer.pie .wrap{flex-direction:column;gap:10px}
+  .tarjetas{margin-top:-24px}
+  .cabeza{padding:44px 0 56px}
+}
