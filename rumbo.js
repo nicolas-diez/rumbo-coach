@@ -15,6 +15,34 @@
     secciones.forEach(function (s) { obs.observe(s); });
   } else { secciones.forEach(function (s) { s.classList.add("visible"); }); }
 
+  /* El contenido aparece de a poco: primero el título, después la bajada y después cada tarjeta, una atrás de la otra.
+     Así la pantalla no se llena de golpe y se puede ir leyendo. Cuando una pieza terminó de entrar se le sacan las
+     clases, para que recupere sus propios movimientos (el giro de las fichas, el realce al pasar el mouse). */
+  if ("IntersectionObserver" in window && !quieto) {
+    document.documentElement.classList.add("escalona");
+    var PIEZAS = [
+      ".hero .wrap > div:first-child > *", ".hero .wrap > div:last-child",
+      "section .wrap > .sobre", "section .wrap > h2.titulo", "section .wrap > .bajada",
+      ".bloque .texto > h3", ".bloque .texto > .resumen", ".marco",
+      ".item", ".cambio", ".camino", ".nivel", ".autor",
+      ".lounge > .insignia", ".lounge > h2", ".lounge > .bajada", ".paso", ".lounge > .botones", ".general",
+      "details", ".tarjeta", "table.comp", ".cabeza .wrap > *", ".cierre > *"
+    ].join(",");
+    var entra = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) { return; }
+        var el = e.target, hermanos = Array.prototype.filter.call(el.parentNode.children, function (h) { return h.classList.contains("esc") && !h.classList.contains("ya"); });
+        var turno = Math.min(Math.max(hermanos.indexOf(el), 0), 7);
+        entra.unobserve(el);
+        setTimeout(function () {
+          el.classList.add("ya");
+          setTimeout(function () { el.classList.remove("esc", "ya"); }, 800);
+        }, turno * 120);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(PIEZAS).forEach(function (el) { el.classList.add("esc"); entra.observe(el); });
+  }
+
   /* Las pantallas: se escriben una vez y se copian donde hagan falta */
   document.querySelectorAll("[data-pantalla]").forEach(function (hueco) {
     var molde = document.getElementById("p-" + hueco.getAttribute("data-pantalla"));

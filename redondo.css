@@ -45,6 +45,11 @@
 .marco .tel{position:relative;z-index:1;width:300px;transform:translateY(40px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .bloque.visible .marco .tel{transform:none}
 
+/* El contenido aparece de a poco. Usa «translate» y no «transform», para no pisar los movimientos propios de cada pieza */
+.escalona .aparece{opacity:1;transform:none}
+.esc{opacity:0 !important;translate:0 22px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.8,.2,1) !important}
+.esc.ya{opacity:1 !important;translate:0 0}
+
 /* En pantallas anchas el marco con el teléfono queda fijo mientras pasan los tres beneficios, y se enciende el que está en el centro */
 @media (min-width:901px){
   .bloque{align-items:start}
