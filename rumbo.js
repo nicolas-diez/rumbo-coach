@@ -1,0 +1,240 @@
+/* Rumbo, landing. Sin dependencias. */
+(function () {
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* A dónde llegan los pedidos de invitación y de demo. El asunto empieza siempre con «Rumbo ·»,
+     para poder filtrarlos en la bandeja. Cuando sean muchos, se cambia por un formulario. */
+  var DESTINO = "contacto@ejemplo.com";
+
+  /* Secciones que aparecen al bajar */
+  var secciones = document.querySelectorAll(".aparece");
+  if ("IntersectionObserver" in window && !quieto) {
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    secciones.forEach(function (s) { obs.observe(s); });
+  } else { secciones.forEach(function (s) { s.classList.add("visible"); }); }
+
+  /* Las pantallas: se escriben una vez y se copian donde hagan falta */
+  document.querySelectorAll("[data-pantalla]").forEach(function (hueco) {
+    var molde = document.getElementById("p-" + hueco.getAttribute("data-pantalla"));
+    if (molde) { hueco.appendChild(molde.content.cloneNode(true)); }
+  });
+
+  /* El medidor de la app: una aguja sobre cuatro tramos, con el trofeo en la próxima meta */
+  var ZONAS = [{ d: 0, h: 0.25, c: "#D5452E" }, { d: 0.25, h: 0.5, c: "#E6B93C" }, { d: 0.5, h: 0.75, c: "#9CC56F" }, { d: 0.75, h: 1, c: "#3B7A4B" }];
+  var cuenta = 0;
+  var medidor = function (v) {
+    var cx = 75, cy = 74, r = 58, p = Math.max(0, Math.min(1, v)), id = "med-" + (cuenta++);
+    var pt = function (x, rr) { var t = Math.PI * (1 - x); return (cx + rr * Math.cos(t)).toFixed(1) + " " + (cy - rr * Math.sin(t)).toFixed(1); };
+    var arcos = ZONAS.map(function (z) {
+      return '<path d="M' + pt(z.d + 0.006, r) + " A" + r + " " + r + " 0 0 1 " + pt(z.h - 0.006, r) + '" fill="none" stroke="' + z.c + '" stroke-width="15"/>';
+    }).join("");
+    var sig = ZONAS.filter(function (z) { return z.d > p; })[0];
+    var meta = sig ? pt(sig.d, r + 1).split(" ") : pt(1, r + 1).split(" ");
+    return '<svg viewBox="0 0 150 86" role="img" aria-label="Medidor: ' + Math.round(p * 100) + '% del gasto cubierto">' +
+      '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="86"><path class="rec" pathLength="100" style="--o:' + (100 - p * 100).toFixed(1) + '" d="M' + pt(0, r) + " A" + r + " " + r + " 0 0 1 " + pt(1, r) + '" fill="none" stroke="#fff" stroke-width="17"/></mask>' +
+      '<g opacity=".26">' + arcos + '</g><g mask="url(#' + id + ')">' + arcos + "</g>" +
+      '<text class="meta" x="' + meta[0] + '" y="' + meta[1] + '" text-anchor="middle" dominant-baseline="central" font-size="17">🏆</text>' +
+      '<g class="ag" style="--a:' + (p * 180).toFixed(1) + 'deg"><g class="tb"><path d="M' + (cx - (r - 12)) + " " + cy + " L" + cx + " " + cy + '" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></g></g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="currentColor"/></svg>' +
+      "<b>" + Math.round(p * 100) + "%</b><small>del gasto cubierto</small>";
+  };
+  document.querySelectorAll(".medidor[data-pct]").forEach(function (m) { m.innerHTML = medidor(parseFloat(m.getAttribute("data-pct"))); });
+
+  /* La barra de abajo de la app, en cada teléfono */
+  var ICONOS = {
+    inicio: ["Inicio", '<path d="M3 19l6-10 4 6 2-3 6 7z"/>'],
+    activos: ["Activos", '<path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/>'],
+    coach: ["Coach", '<path d="M20 4L4 11l7 2 2 7z"/>'],
+    mes: ["Mes", '<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6"/>'],
+    inv: ["Invertir", '<path d="M6 20V10M12 20V4M18 20v-7"/>']
+  };
+  var barra = function (activa) {
+    return '<div class="tabs" aria-hidden="true">' + ["inicio", "activos", "coach", "mes", "inv"].map(function (k) {
+      var clase = (k === "coach" ? "centro" : "") + (k === activa ? " on" : "");
+      return '<span class="' + clase + '" data-tab="' + k + '"><svg viewBox="0 0 24 24">' + ICONOS[k][1] + "</svg>" + ICONOS[k][0] + "</span>";
+    }).join("") + "</div>";
+  };
+  document.querySelectorAll(".tel .pant").forEach(function (pant) {
+    var primera = pant.querySelector("[data-pantalla]");
+    if (primera) { pant.insertAdjacentHTML("beforeend", barra(primera.getAttribute("data-pantalla"))); }
+  });
+
+  /* El teléfono de arriba pasa solo por las pantallas principales */
+  var tel = document.getElementById("tel-vivo");
+  if (tel) {
+    var vistas = tel.querySelectorAll(".vista"), puntos = document.querySelectorAll("#puntos i"), actual = 0;
+    var ir = function (n) {
+      actual = n;
+      vistas.forEach(function (v, i) { v.classList.toggle("on", i === n); });
+      puntos.forEach(function (p, i) { p.classList.toggle("on", i === n); });
+      var cual = vistas[n].getAttribute("data-pantalla");
+      tel.querySelectorAll(".tabs span").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-tab") === cual); });
+    };
+    ir(0);
+    if (!quieto) { setInterval(function () { ir((actual + 1) % vistas.length); }, 3400); }
+  }
+
+  /* El camino: el caminante sube y cada nivel se enciende cuando llega */
+  var caminante = document.querySelector(".caminante");
+  if (caminante) {
+    var niveles = document.querySelectorAll(".nivel"), paradas = document.querySelectorAll(".parada");
+    var cortes = [0, 0.27, 0.52, 0.77, 0.97];
+    var encender = function (p) {
+      var n = 0;
+      cortes.forEach(function (c, i) { if (p >= c - 0.01) { n = i; } });
+      niveles.forEach(function (el, i) { el.classList.toggle("on", i === n); });
+      paradas.forEach(function (el, i) { el.classList.toggle("on", i <= n); });
+    };
+    if (quieto) { caminante.style.offsetDistance = "96%"; encender(1); }
+    else {
+      var dura = 13000, pausa = 2600, inicio = null;
+      var paso = function (t) {
+        if (inicio === null) { inicio = t; }
+        var x = (t - inicio) % (dura + pausa);
+        var p = Math.min(1, x / dura);
+        caminante.style.offsetDistance = (2 + p * 94) + "%";
+        encender(p);
+        requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
+  }
+
+  /* En la portada, el mouse va dejando una ruta de nodos, como una vía de escalada, que se apaga sola */
+  var lienzo = document.querySelector(".rutas"), portada = document.querySelector(".hero");
+  if (lienzo && portada && !quieto && window.matchMedia("(hover: hover)").matches) {
+    var ctx = lienzo.getContext("2d"), nodos = [], dpr = Math.min(window.devicePixelRatio || 1, 2), andando = false;
+    var medir = function () {
+      var r = portada.getBoundingClientRect();
+      lienzo.width = r.width * dpr; lienzo.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    medir(); window.addEventListener("resize", medir);
+    var VIDA = 2600, PASO = 46, MAX = 26;
+    /* Te sigue un rato y te suelta: acompaña unos segundos, descansa otros tantos y recién ahí vuelve a seguirte */
+    var SIGUE = 2600, SUELTA = 2800, QUIETO = 900, arranque = 0, ultimo = 0, sueltoHasta = 0;
+    portada.addEventListener("mousemove", function (e) {
+      var ya = performance.now();
+      if (ya < sueltoHasta) { return; }
+      if (!arranque || ya - ultimo > QUIETO) { arranque = ya; }
+      if (ya - arranque > SIGUE) { sueltoHasta = ya + SUELTA; arranque = 0; return; }
+      ultimo = ya;
+      var r = portada.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      var u = nodos[nodos.length - 1];
+      if (!u || Math.hypot(x - u.x, y - u.y) > PASO) {
+        /* cada nodo se corre un poco del cursor, para que la ruta zigzaguee como una subida */
+        nodos.push({ x: x + (Math.random() - 0.5) * 22, y: y + (Math.random() - 0.5) * 22, t: performance.now() });
+        if (nodos.length > MAX) { nodos.shift(); }
+        if (!andando) { andando = true; requestAnimationFrame(dibujar); }
+      }
+    });
+    var dibujar = function (ahora) {
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      nodos = nodos.filter(function (n) { return ahora - n.t < VIDA; });
+      for (var i = 0; i < nodos.length; i++) {
+        var n = nodos[i], a = 1 - (ahora - n.t) / VIDA;
+        if (i > 0) {
+          var m = nodos[i - 1];
+          ctx.beginPath(); ctx.setLineDash([2, 9]); ctx.lineCap = "round"; ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "rgba(246,196,69," + (a * 0.9).toFixed(2) + ")";
+          ctx.moveTo(m.x, m.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(n.x, n.y, 4.5 + 2 * a, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(246,196,69," + a.toFixed(2) + ")"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(255,255,255," + (a * 0.9).toFixed(2) + ")"; ctx.stroke();
+        if (i === nodos.length - 1) {
+          ctx.beginPath(); ctx.arc(n.x, n.y, 12 + 8 * (1 - a), 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(246,196,69," + (a * 0.5).toFixed(2) + ")"; ctx.stroke();
+        }
+      }
+      if (nodos.length) { requestAnimationFrame(dibujar); } else { andando = false; }
+    };
+  }
+
+  /* Las fichas de autores se dan vuelta al tocarlas y muestran más frases */
+  document.querySelectorAll(".autor").forEach(function (ficha) {
+    ficha.setAttribute("tabindex", "0");
+    ficha.setAttribute("role", "button");
+    ficha.setAttribute("aria-pressed", "false");
+    var girar = function () {
+      var cambiar = function () {
+        var vuelta = ficha.classList.toggle("vuelta");
+        ficha.setAttribute("aria-pressed", vuelta ? "true" : "false");
+      };
+      if (quieto) { cambiar(); return; }
+      ficha.classList.add("girando");
+      setTimeout(function () { cambiar(); ficha.classList.remove("girando"); }, 240);
+    };
+    /* Con más de tres frases atrás, se ven de a tres y van cambiando mientras la ficha está dada vuelta */
+    var frases = ficha.querySelectorAll(".dorso p"), desde = 0;
+    var pintar = function () {
+      frases.forEach(function (f, i) {
+        var pos = (i - desde + frases.length) % frases.length;
+        f.style.display = pos < 3 ? "" : "none";
+        f.style.order = pos;
+      });
+    };
+    if (frases.length > 3) {
+      pintar();
+      if (!quieto) {
+        setInterval(function () {
+          if (ficha.classList.contains("vuelta")) { desde = (desde + 1) % frases.length; pintar(); }
+        }, 3800);
+      }
+    }
+    ficha.addEventListener("click", girar);
+    ficha.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); girar(); }
+    });
+  });
+
+  /* Ventana de invitación y de demo */
+  var caja = document.createElement("dialog");
+  caja.innerHTML =
+    '<form class="dentro" method="dialog">' +
+    '<h3 id="d-titulo">Pedí tu invitación</h3>' +
+    '<p id="d-texto">Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.</p>' +
+    '<label for="d-nombre">Tu nombre</label><input id="d-nombre" name="nombre" autocomplete="name" required>' +
+    '<label for="d-contacto">Mail o WhatsApp</label><input id="d-contacto" name="contacto" required>' +
+    '<div class="acciones"><button type="button" class="btn borde" id="d-cerrar">Ahora no</button>' +
+    '<button type="submit" class="btn oscuro" id="d-enviar">Enviar por mail</button></div>' +
+    '<p class="aviso" id="d-aviso" role="status"></p></form>';
+  document.body.appendChild(caja);
+  var titulo = caja.querySelector("#d-titulo"), texto = caja.querySelector("#d-texto");
+  var pedido = "invitacion", aviso = caja.querySelector("#d-aviso");
+  /* Por cada pedido: título, texto de la ventana, asunto del mail y frase del mensaje */
+  var TEXTOS = {
+    invitacion: ["Pedí tu invitación", "Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.", "Pedido de invitación", "Quiero una invitación para usar Rumbo."],
+    demo: ["Pedí una demo", "Te la mostramos en vivo, en 15 minutos, con una familia de ejemplo.", "Pedido de demo", "Quiero ver una demo de Rumbo."],
+    aviso: ["Te avisamos cuando salga", "Dejanos tus datos y te escribimos cuando Rumbo esté abierta para todos.", "Avisar cuando salga", "Quiero que me avisen cuando Rumbo esté abierta para todos."]
+  };
+  document.querySelectorAll("[data-abre]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      pedido = b.getAttribute("data-abre");
+      titulo.textContent = TEXTOS[pedido][0];
+      texto.textContent = TEXTOS[pedido][1];
+      aviso.textContent = "";
+      caja.showModal();
+    });
+  });
+  caja.querySelector("#d-cerrar").addEventListener("click", function () { caja.close(); });
+  caja.addEventListener("click", function (e) { if (e.target === caja) { caja.close(); } });
+  caja.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    window.location.href = caja.armar(f.nombre.value, f.contacto.value, pedido);
+    aviso.textContent = "Se abrió tu correo con el mensaje listo. Tocá enviar y te escribimos.";
+  });
+  /* Arma el mail: lo usa el envío y se puede probar sin abrir el correo */
+  caja.armar = function (nombre, contacto, cual) {
+    var t = TEXTOS[cual] || TEXTOS.invitacion;
+    var asunto = "Rumbo · " + t[2] + " · " + nombre;
+    var cuerpo = "Hola, soy " + nombre + ".\n" + t[3] + "\n\n" +
+      "Me pueden escribir a: " + contacto + "\n";
+    return "mailto:" + DESTINO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+  };
+})();

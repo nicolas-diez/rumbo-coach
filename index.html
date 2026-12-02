@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumbo · App de finanzas personales para tu libertad económica</title>
+<meta name="description" content="Rumbo es la app de finanzas personales que reemplaza tu planilla de gastos: control de gastos sin cargar a mano y un coach con IA. Tus datos, en tu celular.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Rumbo">
+<meta property="og:title" content="Rumbo · Marcá el rumbo de tu libertad económica">
+<meta property="og:description" content="La app de finanzas personales que te muestra cuánto trabaja tu plata por vos. Control de gastos sin planilla, y tus datos en tu celular.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rumbo",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "iOS",
+  "inLanguage": "es",
+  "description": "App de finanzas personales para control de gastos, presupuesto familiar y seguimiento de activos y pasivos, con un coach con inteligencia artificial. Reemplaza la planilla de gastos y guarda los datos en el celular del usuario.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Gratis para Friends and Family, con invitación" }
+}
+</script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="redondo.css">
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#F6C445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-11 4 6 2-3 6 8z"/><circle cx="17" cy="5" r="2"/></svg>Rumbo</a>
+  <ul>
+    <li><a href="#pantallas">Cómo funciona</a></li>
+    <li><a href="#camino">El camino</a></li>
+    <li><a href="#filosofia">La filosofía</a></li>
+    <li><a href="#datos">Tus datos</a></li>
+    <li><a href="planes.html">Planes</a></li>
+    <li><a href="#ayuda">Ayuda</a></li>
+  </ul>
+  <a class="btn primary chico" href="#" data-abre="invitacion">Quiero una invitación</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-foto" aria-hidden="true"></div>
+  <canvas class="rutas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Tu app de finanzas personales · mucho más que controlar gastos</p>
+      <h1>Marcá el rumbo de tu <em>libertad económica</em>.</h1>
+      <p class="hook">La libertad económica es el trabajo de una vida. Rumbo te muestra cuánto trabaja hoy tu plata por vos y te acompaña, mes a mes, hasta que pague todos tus gastos.</p>
+      <p class="confi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Vos tenés el control de tus datos: se guardan en tu celular y nadie más puede verlos. Ni siquiera nosotros.</p>
+      <div class="botones">
+        <a class="btn primary" href="#" data-abre="invitacion">Quiero una invitación</a>
+        <a class="btn" href="#" data-abre="demo">Quiero una demo</a>
+      </div>
+      <p class="nota-hero">Gratis para Friends and Family.</p>
+    </div>
+    <div>
+      <div class="tel" id="tel-vivo"><div class="pant">
+        <div class="vista" data-pantalla="inicio"></div>
+        <div class="vista" data-pantalla="activos"></div>
+        <div class="vista" data-pantalla="mes"></div>
+        <div class="vista" data-pantalla="coach"></div>
+      </div></div>
+      <div class="puntos" id="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="ejemplo"><b>Sofía es Aprendiz</b> y va camino a su libertad económica: su plata ya paga el 18% de sus gastos.</p>
+    </div>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div class="pista">
+  <span>Aprendiz</span><span>Constructor</span><span>Inversor</span><span>Maestro</span><span>Libre</span><span>Tu plata trabajando por vos</span><span>Números que cierran</span><span>Tus datos, en tu celular</span>
+  <span>Aprendiz</span><span>Constructor</span><span>Inversor</span><span>Maestro</span><span>Libre</span><span>Tu plata trabajando por vos</span><span>Números que cierran</span><span>Tus datos, en tu celular</span>
+</div></div>
+
+<section id="pantallas"><div class="wrap centro">
+  <span class="sobre">Cómo funciona</span>
+  <h2 class="titulo">Poné tu tiempo <strong>en lo que importa</strong>.</h2>
+  <p class="bajada">Dejás de mirar solo en qué se fue la plata. Empezás a ver qué construís. Rumbo hace el resto por vos.</p>
+  <div class="bloque aparece">
+    <div class="texto">
+      <h3>Tu plata, trabajando</h3>
+      <p class="resumen">Qué te deja plata todos los meses, qué te la saca y cuánto de tu vida ya se paga sola.</p>
+      <ul class="puntas">
+        <li><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0"/><path d="M12 14l4-5"/></svg><div><b>Un medidor, no una planilla</b><span>La aguja marca qué parte de tus gastos ya cubre lo que tenés.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><div><b>Lo que suma y lo que resta</b><span>Cada cosa dice cuánto te deja o cuánto te cuesta por mes.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M12 14v4M8 20h8"/></svg><div><b>Siempre con una próxima meta</b><span>Sabés en qué nivel estás y cuánto te falta para el que sigue.</span></div></li>
+      </ul>
+    </div>
+    <div class="marco"><div class="tel fija"><div class="pant"><div class="vista" data-pantalla="activos"></div></div></div></div>
+  </div>
+  <div class="bloque al-reves aparece">
+    <div class="texto">
+      <h3>Tu mes, claro</h3>
+      <p class="resumen">Cuánto entró, cuánto salió y cuánto quedó, sin cargar gasto por gasto.</p>
+      <ul class="puntas">
+        <li><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg><div><b>Subís el resumen y listo</b><span>Rumbo lo lee y ordena cada compra en su rubro.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><div><b>El año a la vista</b><span>Ves cómo viene cada mes y si vas mejor o peor que antes.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><div><b>Dónde se fue, rubro por rubro</b><span>Tocás un rubro y ves las compras, los comercios y cuántas veces.</span></div></li>
+      </ul>
+    </div>
+    <div class="marco"><div class="tel fija"><div class="pant"><div class="vista" data-pantalla="mes"></div></div></div></div>
+  </div>
+  <div class="bloque aparece">
+    <div class="texto">
+      <h3>Un coach a tu lado</h3>
+      <p class="resumen">Le preguntás lo que quieras de tus finanzas y te contesta con tus números.</p>
+      <ul class="puntas">
+        <li><svg viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z"/></svg><div><b>Preguntás como hablás</b><span>«¿Podemos cambiar el auto este año?» Y te muestra las opciones.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.500 14a4 4 0 0 0 7 0M9 10h.01M15 10h.01"/></svg><div><b>Alienta, no reta</b><span>Arranca por lo que mejoraste y respeta lo que no querés tocar.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Pocas propuestas, concretas</b><span>Cada una con su monto y con el tiempo que te pide.</span></div></li>
+      </ul>
+    </div>
+    <div class="marco"><div class="tel fija"><div class="pant"><div class="vista" data-pantalla="coach"></div></div></div></div>
+  </div>
+</div></section>
+
+<section id="propuesta" class="aparece"><div class="wrap">
+  <span class="sobre">Por qué Rumbo</span>
+  <h2 class="titulo">Tu plata puede <strong>trabajar por vos</strong>.</h2>
+  <p class="bajada">Un alquiler que cobrás, una inversión que rinde, un negocio que deja ganancia: eso es plata que entra sin que estés trabajando. Cuando esa plata alcanza para pagar tus gastos, sos libre. Rumbo te muestra qué tan cerca estás y cómo acercarte.</p>
+  <div class="cuatro">
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></div><h3>Un solo número que importa</h3><p>Qué parte de tus gastos ya se paga sola. Hoy puede ser 5% o 40%: lo que importa es verlo crecer.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M9 15h6"/></svg></div><h3>Números que podés creer</h3><p>Cada cifra te muestra de dónde sale, renglón por renglón. Y cierra contra tus resúmenes.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><path d="M5 19l4-9 4 5 3-7 3 11"/><circle cx="16" cy="5" r="1.6"/></svg></div><h3>Un coach potenciado con IA que alienta</h3><p>Arranca por lo que mejoraste, te propone pocas cosas con la plata al lado y respeta lo que no querés tocar.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Tus datos son tuyos</h3><p>Quedan en tu celular. No pedimos la clave de tu banco y no podemos ver tus números.</p></div>
+  </div>
+</div></section>
+
+<section id="camino" class="aparece"><div class="wrap">
+  <span class="sobre">El camino</span>
+  <h2 class="titulo">De aprendiz a <strong>libre</strong>, el ritmo lo marcás vos.</h2>
+  <p class="bajada">La libertad económica no llega de golpe. Rumbo la convierte en un sendero con cinco paradas, y te dice siempre cuál es la próxima.</p>
+  <div class="camino">
+    <svg class="ruta" viewBox="0 0 1080 290" aria-hidden="true">
+      <g fill="#fff"><circle class="estrella" cx="90" cy="40" r="1.6"/><circle class="estrella" cx="210" cy="78" r="1.2"/><circle class="estrella" cx="340" cy="30" r="1.8"/><circle class="estrella" cx="470" cy="62" r="1.2"/><circle class="estrella" cx="610" cy="24" r="1.6"/><circle class="estrella" cx="720" cy="50" r="1.2"/><circle class="estrella" cx="150" cy="120" r="1.2"/><circle class="estrella" cx="540" cy="100" r="1.4"/></g>
+      <circle cx="960" cy="60" r="70" fill="#F6C445" opacity=".16"/><circle cx="960" cy="60" r="34" fill="#F6C445" opacity=".5"/>
+      <path d="M0 290L120 190l60 30 90-120 30 30 40-70 50 90 70-50 60 70 80-150 30 40 40-60 60 110 70-40 60 60 80-70 140 130z" fill="rgba(255,255,255,.07)"/>
+      <path d="M0 290l200-70 160 30 200-80 180 40 180-60 160 50v90z" fill="rgba(255,255,255,.05)"/>
+      <path d="M40 250 C 180 240 230 205 330 195 S 500 170 590 135 S 760 110 850 70 S 980 40 1040 26" fill="none" stroke="#F6C445" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <g fill="#F6C445" stroke="#fff" stroke-width="2">
+        <circle class="parada" cx="40" cy="250" r="8"/><circle class="parada" cx="330" cy="195" r="8"/><circle class="parada" cx="590" cy="135" r="8"/><circle class="parada" cx="850" cy="70" r="8"/><circle class="parada" cx="1040" cy="26" r="8"/>
+      </g>
+      <g transform="translate(1040 26)"><path d="M0 0v-36" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M0-36l28 9-28 9z" fill="#D9452B"/></g>
+      <g class="caminante">
+        <circle cy="-34" r="6.5" fill="#fff"/>
+        <path d="M0-27v17" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        <path class="paso-a" d="M0-10l0 12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        <path class="paso-b" d="M0-10l0 12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M0-22l9 6M9-16v18" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <rect x="-10" y="-27" width="7" height="12" rx="2.5" fill="#F08A2F"/>
+      </g>
+    </svg>
+    <div class="niveles">
+      <div class="nivel"><span>Nivel 1</span><b>Aprendiz</b><p>Ves todo junto por primera vez: qué tenés, qué debés y a dónde se va el mes.</p></div>
+      <div class="nivel"><span>Nivel 2</span><b>Constructor</b><p>Tu plata empieza a trabajar: algo de lo que tenés ya paga una parte de tus gastos.</p></div>
+      <div class="nivel"><span>Nivel 3</span><b>Inversor</b><p>Lo que construiste rinde en serio. Cada decisión se mide por cuánto te acerca.</p></div>
+      <div class="nivel"><span>Nivel 4</span><b>Maestro</b><p>Casi todos tus gastos se pagan solos. Elegís en qué trabajar.</p></div>
+      <div class="nivel"><span>Cumbre</span><b>Libre</b><p>El anillo se cerró: tu plata paga tu vida.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="dejas" class="aparece"><div class="wrap">
+  <span class="sobre">Qué dejás de hacer</span>
+  <h2 class="titulo">Menos planilla, <strong>más decisiones</strong>.</h2>
+  <p class="bajada">Rumbo reemplaza tu planilla de gastos y hace el trabajo aburrido. Vos mirás, entendés y decidís.</p>
+  <div class="cambio"><div class="antes">Cargar gasto por gasto todos los meses</div><div class="flecha">→</div><div class="ahora"><b>Subís el resumen de la tarjeta y listo</b><span>Rumbo lo lee, ordena cada compra en su rubro y te muestra lo que no reconoce.</span></div></div>
+  <div class="cambio"><div class="antes">Guardar tickets para pasarlos después</div><div class="flecha">→</div><div class="ahora"><b>Le sacás una foto</b><span>Te muestra qué entendió antes de guardar nada.</span></div></div>
+  <div class="cambio"><div class="antes">Armar el cierre del mes a mano</div><div class="flecha">→</div><div class="ahora"><b>Abrís «Mes»: entró, salió y quedó</b><span>Con el detalle de dónde se fue, rubro por rubro.</span></div></div>
+  <div class="cambio"><div class="antes">Buscar un dato en la planilla</div><div class="flecha">→</div><div class="ahora"><b>Le preguntás al coach</b><span>«¿Cuánto gastamos en el súper en noviembre?» Contesta con tus números.</span></div></div>
+  <div class="cambio"><div class="antes">Adivinar cómo viene el año</div><div class="flecha">→</div><div class="ahora"><b>Proyección automática</b><span>Arma el año que viene con lo que venís haciendo en los últimos años, y te deja probar escenarios.</span></div></div>
+  <div class="cambio"><div class="antes">Sentarte a pensar qué mejorar</div><div class="flecha">→</div><div class="ahora"><b>Un informe por mes, con propuestas</b><span>Tres ideas con su monto y cuánto tiempo te piden. Elegís una o ninguna.</span></div></div>
+</div></section>
+
+<section id="filosofia" class="aparece"><div class="wrap">
+  <span class="sobre">La filosofía</span>
+  <h2 class="titulo">Ideas probadas, <strong>puestas a trabajar</strong>.</h2>
+  <p class="bajada">Rumbo toma lo que enseñan los que le cambiaron la vida a millones de personas y lo vuelve un método para que lo uses todos los meses.</p>
+  <div class="autores">
+    <div class="autor" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Robert_Kiyosaki_(53864555330)_(cropped).jpg?width=800')">
+      <blockquote>«Un activo pone dinero en tu bolsillo. Un pasivo lo saca.»</blockquote>
+      <div class="quien"><b>Robert Kiyosaki</b><span>Padre rico, padre pobre</span></div>
+      <div class="lleva">En Rumbo: el anillo y las dos listas de lo que tenés.</div>
+      <span class="toca">Ver más</span>
+      <div class="dorso"><h4>Robert Kiyosaki</h4>
+        <p>«Los ricos no trabajan por dinero: hacen que el dinero trabaje para ellos.»</p>
+        <p>«No importa cuánto ganás, sino cuánto conservás.»</p>
+        <p>«Ocupate de tu propio negocio.»</p>
+        <span class="volver">Volver</span></div></div>
+    <div class="autor b" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Ramit_Sethi.jpg?width=800')">
+      <blockquote>«Gastá sin culpa en lo que amás. Recortá sin piedad en lo que no.»</blockquote>
+      <div class="quien"><b>Ramit Sethi</b><span>I Will Teach You to Be Rich</span></div>
+      <div class="lleva">En Rumbo: marcás lo que no se toca, y el coach lo respeta.</div>
+      <span class="toca">Ver más</span>
+      <div class="dorso"><h4>Ramit Sethi</h4>
+        <p>«Lo más importante para hacerte rico es empezar, no ser el más inteligente.»</p>
+        <p>«Concentrate en las grandes victorias.»</p>
+        <p>«Una vida rica se vive fuera de la planilla.»</p>
+        <span class="volver">Volver</span></div></div>
+    <div class="autor c" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Napoleon_Hill_headshot.jpg?width=800')">
+      <blockquote>«Lo que la mente puede concebir y creer, lo puede lograr.»</blockquote>
+      <div class="quien"><b>Napoleon Hill</b><span>Piense y hágase rico</span></div>
+      <div class="lleva">En Rumbo: tus metas por escrito, con fecha y con avance.</div>
+      <span class="toca">Ver más</span>
+      <div class="dorso"><h4>Napoleon Hill</h4>
+        <p>«Una meta es un sueño con fecha.»</p>
+        <p>«El punto de partida de todo logro es el deseo.»</p>
+        <p>«No esperes: el momento nunca va a ser el justo.»</p>
+        <span class="volver">Volver</span></div></div>
+    <div class="autor" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Naval_Ravikant_(cropped).jpg?width=800')">
+      <blockquote>«Buscá riqueza, no dinero ni estatus.»</blockquote>
+      <div class="quien"><b>Naval Ravikant</b><span>The Almanack of Naval Ravikant</span></div>
+      <div class="lleva">En Rumbo: cada propuesta dice cuánta plata y cuánto de tu tiempo.</div>
+      <span class="toca">Ver más</span>
+      <div class="dorso"><h4>Naval Ravikant</h4>
+        <p>«Ponele un valor alto a tu hora, y hacelo respetar.»</p>
+        <p>«La riqueza son activos que ganan mientras dormís.»</p>
+        <p>«Ganá con tu mente, no con tu tiempo.»</p>
+        <p>«Quien vive muy por debajo de lo que gana tiene una libertad que otros no imaginan.»</p>
+        <p>«Jugá juegos de largo plazo con gente de largo plazo.»</p>
+        <p>«Todos los retornos de la vida vienen del interés compuesto.»</p>
+        <span class="volver">Volver</span></div></div>
+  </div>
+</div></section>
+
+<section id="datos" class="aparece"><div class="wrap">
+  <span class="sobre">Tus datos</span>
+  <h2 class="titulo">Tus finanzas son <strong>tuyas</strong>. Ni nosotros las vemos.</h2>
+  <p class="bajada">Otras apps te piden la clave del banco y guardan todo en sus servidores. Rumbo está pensada al revés.</p>
+  <div class="grilla">
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Quedan en tu celular</h3><p>Tus números se guardan en tu celular, y tus archivos en tu propia nube. No hay una copia en un servidor nuestro.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Sin la clave de tu banco</h3><p>Rumbo nunca se conecta a tus cuentas ni puede mover plata. Entra lo que vos le das: un resumen, un ticket, un saldo.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Cifrado en cada consulta</h3><p>Cuando le preguntás algo al coach, la consulta viaja cifrada y directo al modelo de inteligencia artificial, solo para responderte. No pasa por nuestros servidores ni queda guardada en ellos.</p></div>
+  </div>
+</div></section>
+
+<section id="empezar" class="aparece"><div class="wrap">
+ <div class="lounge">
+  <span class="insignia">Acceso anticipado · Friends and Family</span>
+  <h2 class="titulo">Estás entre los <strong>primeros</strong>.</h2>
+  <p class="bajada">Rumbo todavía no está abierta al público. Los primeros entran con invitación, la usan gratis y nos ayudan a darle forma. Son cinco pasos, y te acompañamos en cada uno.</p>
+  <div class="pasos">
+    <div class="paso"><h3>Pedí tu invitación</h3><p>Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.</p></div>
+    <div class="paso"><h3>Instalá la app</h3><p>Te llega un link para instalarla en tu iPhone con TestFlight, la app de pruebas de Apple.</p></div>
+    <div class="paso"><h3>Conectá el coach</h3><p>Creás tu cuenta en Anthropic y pegás tu clave en Rumbo. Te guiamos paso a paso.</p></div>
+    <div class="paso"><h3>Subí tu primer resumen</h3><p>El de tu tarjeta alcanza. En minutos ves tu mes ordenado y tu punto de partida en el camino.</p></div>
+    <div class="paso"><h3>Sumá a tu familia</h3><p>Desde tu perfil invitás a tu pareja con un link que solo ella puede usar, con su mail.</p></div>
+  </div>
+  <div class="botones"><a class="btn primary" href="#" data-abre="invitacion">Quiero una invitación</a></div>
+ </div>
+ <div class="general">
+  <div><b>¿Preferís esperar a la versión para todos?</b><span>Va a venir lista para usar, sin configurar nada. Dejanos tus datos y te avisamos cuando salga.</span></div>
+  <a class="btn oscuro" href="#" data-abre="aviso">Avisame cuando salga</a>
+ </div>
+</div></section>
+
+<section id="ayuda" class="aparece"><div class="wrap">
+  <span class="sobre">Ayuda</span>
+  <h2 class="titulo">Lo que <strong>más nos preguntan</strong>.</h2>
+  <p class="bajada">Si tu duda no está acá, escribinos: contestamos nosotros.</p>
+  <details><summary>¿Necesito saber de finanzas o de inversiones?</summary><p>No. Rumbo arranca por lo básico y te explica cada número. Vas aprendiendo mientras la usás.</p></details>
+  <details><summary>¿Rumbo reemplaza mi planilla de gastos?</summary><p>Sí. Hace el control de gastos por vos: lee el resumen de tu tarjeta y tus tickets, ordena cada compra en su rubro y te arma el cierre del mes, sin cargar nada a mano.</p></details>
+  <details><summary>¿Sirve para llevar el presupuesto familiar?</summary><p>Sí, para ver cuánto entra, cuánto sale y en qué se va la plata de la casa. No trabaja con topes por rubro: te muestra el mes y te propone pocas mejoras concretas.</p></details>
+  <details><summary>¿Tengo que darle la clave de mi banco?</summary><p>Nunca. Le das los resúmenes, tickets o saldos que vos quieras. Rumbo no entra a tus cuentas ni puede mover plata.</p></details>
+  <details><summary>¿Qué pasa si pierdo el celular?</summary><p>Tus archivos siguen en tu propia nube (iCloud o Drive), y tus números vuelven con la copia de seguridad de tu iPhone. Nosotros no guardamos una copia, así que no podemos recuperarlos por vos: es el otro lado de que nadie más pueda verlos. Por eso te recomendamos tener la copia de seguridad activada.</p></details>
+  <details><summary>¿Rumbo me dice en qué invertir?</summary><p>No. Te muestra dónde estás parado y qué rinde lo que ya tenés. Las decisiones de inversión son tuyas.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Hoy es gratis para Friends and Family, con invitación. El coach usa tu propia cuenta de Anthropic, que se paga aparte: calculá entre USD 1 y 7 por mes. Más adelante va a haber planes pagos. <a href="planes.html">Ver los planes</a>.</p></details>
+  <details><summary>¿Funciona en Android?</summary><p>Todavía no. Por ahora es solo para iPhone.</p></details>
+  <details><summary>¿La puedo usar con mi pareja?</summary><p>Sí. Desde tu perfil la invitás con un link que solo ella puede usar, y tiene una vista simple para mirarla de a dos.</p></details>
+  <p style="margin-top:22px"><a class="btn oscuro" href="#" data-abre="demo">Quiero una demo</a></p>
+</div></section>
+
+<div class="cierre aparece">
+  <h2>Tu libertad económica <strong>se construye</strong>.</h2>
+  <p>No hace falta ser experto para empezar. Hace falta saber dónde estás, a dónde querés llegar y dar el próximo paso. Rumbo te acompaña.</p>
+  <div class="botones" style="justify-content:center">
+    <a class="btn primary" href="#" data-abre="invitacion">Quiero una invitación</a>
+    <a class="btn" href="#" data-abre="demo">Quiero una demo</a>
+  </div>
+</div>
+
+<footer class="pie"><div class="wrap">
+  <div><a href="planes.html">Planes</a><a href="#ayuda">Ayuda</a><a href="#" data-abre="demo">Contacto</a></div>
+  <div>Rumbo no da consejos de inversión ni opera por vos.</div>
+  <div class="creditos">Rumbo no está asociada a los autores citados ni cuenta con su respaldo. Fotos de Wikimedia Commons: Fitz Roy, Almonroth (CC BY-SA 3.0) · Amigos al atardecer, Unsplash (CC0) · Robert Kiyosaki, Gage Skidmore (CC BY-SA 2.0) · Ramit Sethi, Andrea Yochum (CC0) · Napoleon Hill, dominio público · Naval Ravikant, Elias Bizannes (CC BY-SA 2.0).</div>
+</div></footer>
+
+<!-- Las pantallas de la app, con una familia inventada -->
+<template id="p-inicio">
+  <div class="cab"><span class="av">S</span><div><small>Martes 1 de diciembre</small><h4>Buen día, Sofi</h4></div></div>
+  <div class="caja vidrio"><h5>Patrimonio neto <span class="sube">▲ 1,3% este mes</span></h5><div class="grande">USD 148.000</div>
+    <div class="tres izq"><div><small>Disponible</small><b>12.400</b></div><div><small>Invertido</small><b>30.600</b></div><div><small>Real estate</small><b>105.000</b></div></div></div>
+  <div class="tj"><span class="et">Salida de la carrera</span><b>18% cubierto</b><div class="barra"><i></i></div><p>Nivel Aprendiz. Faltan 7 puntos para Constructor.</p></div>
+  <div class="coach-tj"><span class="et">Tu coach · noviembre</span><p>Buen mes: ahorraron más que en octubre y la aguja subió un punto.</p></div>
+</template>
+<template id="p-activos">
+  <div class="cab"><div><small>A lo Padre Rico</small><h4>Activos y pasivos</h4></div></div>
+  <div class="caja vidrio med-fila"><div class="medidor" data-pct="0.18"></div><div><span class="et">Salida de la carrera</span><p>Nivel <b>Aprendiz</b>. Próxima meta: <b>Constructor</b>, a 7 puntos.</p></div></div>
+  <div class="caja pone"><h5>Ponen plata en tu bolsillo</h5>
+    <div class="fila"><span>Departamento alquilado</span><b>+ USD 520</b></div>
+    <div class="fila"><span>Fondo que paga renta</span><b>+ USD 150</b></div>
+    <div class="fila"><span>Dividendos</span><b>+ USD 50</b></div></div>
+  <div class="caja saca"><h5>Sacan plata de tu bolsillo</h5>
+    <div class="fila"><span>Auto</span><b>− USD 310</b></div>
+    <div class="fila"><span>Suscripciones</span><b>− USD 95</b></div></div>
+</template>
+<template id="p-mes">
+  <div class="cab"><div><small>Cierre del mes</small><h4>Noviembre</h4></div></div>
+  <div class="caja vidrio"><div class="tres"><div><small>Entró</small><b>5.200</b></div><div><small>Salió</small><b>4.000</b></div><div><small>Quedó</small><b style="color:var(--go)">1.200</b></div></div></div>
+  <div class="caja"><h5>Cómo viene el año</h5><div class="barras"><i style="height:52%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:62%"></i><i style="height:68%"></i></div></div>
+  <div class="caja"><h5>Dónde se fue</h5>
+    <div class="fila"><span>Casa y servicios</span><b>USD 1.450</b></div>
+    <div class="fila"><span>Súper y comida</span><b>USD 920</b></div>
+    <div class="fila"><span>Colegio</span><b>USD 640</b></div>
+    <div class="fila"><span>Salidas</span><b>USD 380</b></div></div>
+</template>
+<template id="p-coach">
+  <div class="cab"><div><small>Preguntale lo que quieras</small><h4>Tu coach</h4></div></div>
+  <div class="burbuja yo">¿Podemos cambiar el auto este año?</div>
+  <div class="burbuja coach">Pueden. Si lo pagan con ahorros, el colchón baja de 7 a 4 meses y lo recuperan en unos diez.</div>
+  <div class="burbuja coach">Otra opción: esperar a marzo. Llegan con el colchón entero.</div>
+  <div class="burbuja yo">¿Y cuánto gastamos en el súper?</div>
+  <div class="burbuja coach">USD 920 en noviembre, 6% menos que en octubre. Van bien.</div>
+</template>
+
+<script src="rumbo.js"></script>
+</body>
+</html>

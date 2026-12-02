@@ -1,0 +1,53 @@
+/* Estilo redondeado: la portada, el panel de acceso anticipado y el cierre son bloques con las esquinas curvas,
+   separados del borde de la pantalla. Se carga al final y pisa lo anterior. */
+:root{--curva:36px;--aire:14px}
+
+/* La portada: foto del Fitz Roy que se mueve despacio, como una toma aérea que va y viene */
+.hero{margin:var(--aire) var(--aire) 0;border-radius:var(--curva);background:#14162c;isolation:isolate}
+.hero-foto{position:absolute;inset:-8%;z-index:0;background:var(--foto) center 38%/cover no-repeat;animation:vuelo 44s ease-in-out infinite alternate;will-change:transform}
+@keyframes vuelo{
+  0%{transform:scale(1) translate3d(-2.2%,1.2%,0)}
+  50%{transform:scale(1.09) translate3d(1.2%,-1.4%,0)}
+  100%{transform:scale(1.16) translate3d(2.6%,.6%,0)}
+}
+.hero::before{z-index:1}
+.rutas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .wrap{z-index:2}
+
+.cinta{margin:var(--aire) var(--aire) 0;border-radius:999px}
+
+/* El panel de acceso anticipado, también redondeado */
+.lounge{margin:0 calc(50% - 50vw + var(--aire));padding-left:max(24px,calc(50vw - 536px - var(--aire)));padding-right:max(24px,calc(50vw - 536px - var(--aire)));border-radius:var(--curva);border:2px solid rgba(246,196,69,.7)}
+
+/* El cierre */
+.cierre{margin:88px var(--aire) 0;border-radius:var(--curva);overflow:hidden}
+
+/* Tarjetas un poco más curvas, para acompañar */
+.item,.tarjeta,.autor,.camino{border-radius:28px}
+.cambio,details,.general{border-radius:22px}
+
+/* Cómo funciona: un bloque por pantalla, con el teléfono dentro de un marco redondeado y tres beneficios al lado */
+.bloque{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;text-align:left;margin-top:34px}
+.bloque+.bloque{margin-top:64px}
+.bloque.al-reves .texto{order:2}
+.bloque h3{font-family:var(--titulo);font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:1.05;margin:0 0 10px}
+.bloque .resumen{font-size:18.5px;color:var(--ink2);margin:0 0 26px;max-width:460px}
+.puntas{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.puntas li{display:flex;gap:14px;align-items:flex-start}
+.puntas svg{flex:0 0 auto;width:42px;height:42px;padding:10px;border-radius:13px;background:linear-gradient(135deg,rgba(217,69,43,.16),rgba(246,196,69,.34));fill:none;stroke:var(--rojo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.puntas b{display:block;font-size:17.5px}
+.puntas span{color:var(--ink2);font-size:15.5px}
+.marco{position:relative;overflow:hidden;border-radius:var(--curva);padding:44px 24px 0;height:560px;background:#22264B}
+.marco::before{content:"";position:absolute;inset:-30px;background:var(--foto) center 40%/cover no-repeat;filter:blur(18px) saturate(1.15);transform:scale(1.1)}
+.marco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,38,75,.25),rgba(34,38,75,.05) 50%,rgba(20,22,44,.35))}
+.bloque.al-reves .marco::before{background-position:20% 60%}
+.bloque:last-of-type .marco::before{background-position:85% 30%}
+.marco .tel{position:relative;z-index:1;width:300px;transform:translateY(40px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bloque.visible .marco .tel{transform:none}
+
+@media (max-width:900px){:root{--curva:26px;--aire:8px}
+  .bloque{grid-template-columns:1fr;gap:26px}
+  .bloque.al-reves .texto{order:0}
+  .marco{height:500px;padding-top:30px}
+}
+@media (prefers-reduced-motion:reduce){.hero-foto{animation:none}}
