@@ -6,7 +6,7 @@
 
   /* Barra de arriba: más baja, con el botón chico */
   nav.top .wrap{height:54px}
-  .brand{font-size:21px}
+  .brand{font-size:19px;white-space:nowrap;gap:6px}   /* «Rumbo Coach» en un solo renglón (04-dic) */
   nav.top .btn.chico{padding:8px 13px;font-size:13px}
 
   /* Portada */

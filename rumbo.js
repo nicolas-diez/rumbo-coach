@@ -412,7 +412,7 @@
   caja.innerHTML =
     '<form class="dentro" method="dialog" novalidate>' +
     '<h3 id="d-titulo">Pedí tu invitación</h3>' +
-    '<p id="d-texto">Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.</p>' +
+    '<p id="d-texto">Rumbo Coach se abre de a pocas personas. Dejanos tus datos y te escribimos.</p>' +
     '<label for="d-nombre">Tu nombre</label><input id="d-nombre" name="nombre" autocomplete="name">' +
     '<p class="error" id="e-nombre"></p>' +
     '<p class="etiqueta" id="d-via-t">¿Por dónde te escribimos?</p>' +
@@ -476,10 +476,10 @@
   };
   /* Por cada pedido: título, texto de la ventana, asunto del mail y frase del mensaje */
   var TEXTOS = {
-    invitacion: ["Pedí tu invitación", "Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.", "Pedido de invitación", "Quiero una invitación para usar Rumbo."],
+    invitacion: ["Pedí tu invitación", "Rumbo Coach se abre de a pocas personas. Dejanos tus datos y te escribimos.", "Pedido de invitación", "Quiero una invitación para usar Rumbo."],
     demo: ["Pedí una demo", "Te la mostramos en vivo, en 15 minutos, con una familia de ejemplo.", "Pedido de demo", "Quiero ver una demo de Rumbo."],
     contacto: ["Escribinos", "Dejanos tus datos y te contestamos. En el mail que se abre podés contarnos qué necesitás.", "Contacto", "Quiero hacer una consulta sobre Rumbo."],
-    aviso: ["Te avisamos cuando salga", "Dejanos tus datos y te escribimos cuando Rumbo esté abierta para todos.", "Avisar cuando salga", "Quiero que me avisen cuando Rumbo esté abierta para todos."]
+    aviso: ["Te avisamos cuando salga", "Dejanos tus datos y te escribimos cuando Rumbo Coach esté abierta para todos.", "Avisar cuando salga", "Quiero que me avisen cuando Rumbo Coach esté abierta para todos."]
   };
   document.querySelectorAll("[data-abre]").forEach(function (b) {
     b.addEventListener("click", function (e) {
@@ -523,7 +523,7 @@
   /* Arma el mail: lo usa el envío y se puede probar sin abrir el correo */
   caja.armar = function (nombre, contacto, cual) {
     var t = TEXTOS[cual] || TEXTOS.invitacion;
-    var asunto = "Rumbo · " + t[2] + " · " + nombre;
+    var asunto = "Rumbo Coach · " + t[2] + " · " + nombre;
     var cuerpo = "Hola, soy " + nombre + ".\n" + t[3] + "\n\n" +
       "Me pueden escribir por " + contacto + "\n";
     return "mailto:" + DESTINO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
