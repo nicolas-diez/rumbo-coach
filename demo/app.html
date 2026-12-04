@@ -507,7 +507,7 @@ var DEMO=true;
 if(DEMO){REAL=true;(function(f){window.fetch=function(u,o){
  var url=String(u&&u.url||u),coach=/\/api\/rumbo\/coach/.test(url)&&o&&o.method==='POST';
  if(/\/api\//.test(url))return Promise.resolve(new Response(JSON.stringify(coach?{ok:true,demo:true,fuentes:[],
-   texto:'En este ejemplo el coach no está conectado. En tu Rumbo contesta con tus propios números, y ellos no salen de tu celular.'}
+   texto:'En este ejemplo el coach no está conectado. En tu Rumbo contesta con tus propios números.'}
    :{ok:false,demo:true}),
    {status:200,headers:{'Content-Type':'application/json'}}));
  return f.apply(this,arguments)}})(window.fetch);
