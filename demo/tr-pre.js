@@ -1,5 +1,6 @@
  
 trSumar({en:{
+ 'de {0}':'{0}',    
  'Esta pantalla todavía tiene datos de ejemplo':'This screen still has sample data',
  'Sin dato':'No data',
  'menos de un quinto':'less than a fifth','un cuarto':'a quarter','un tercio':'a third','la mitad':'half','dos tercios':'two thirds','casi todo':'almost all',
@@ -274,10 +275,10 @@ trSumar({en:{
  'Desde {0} quedan unos {1} por mes':'Since {0}, about {1} a month is left over',
  'Lo que se invierte de ese ahorro acerca la independencia.':'Whatever of those savings gets invested brings independence closer.',
  '{0} es real. {1} se arma con lo que salió este año':'{0} is real. {1} is built from what went out this year',
- 'Rumbo · ejemplo con una familia inventada':'Rumbo · sample with a made-up family',
+ 'Rumbo Coach · ejemplo con una familia inventada':'Rumbo Coach · sample with a made-up family',
  '‹ Volver':'‹ Back',
- 'Rumbo · tus números reales, a {0}':'Rumbo · your real numbers, as of {0}'
-},pt:{
+ },pt:{
+ 'de {0}':'de {0}',
  'Esta pantalla todavía tiene datos de ejemplo':'Esta tela ainda tem dados de exemplo',
  'Sin dato':'Sem dados',
  'menos de un quinto':'menos de um quinto','un cuarto':'um quarto','un tercio':'um terço','la mitad':'a metade','dos tercios':'dois terços','casi todo':'quase tudo',
@@ -552,10 +553,9 @@ trSumar({en:{
  'Desde {0} quedan unos {1} por mes':'Desde {0} sobram uns {1} por mês',
  'Lo que se invierte de ese ahorro acerca la independencia.':'O que se investe dessa poupança aproxima a independência.',
  '{0} es real. {1} se arma con lo que salió este año':'{0} é real. {1} se monta com o que saiu este ano',
- 'Rumbo · ejemplo con una familia inventada':'Rumbo · exemplo com uma família inventada',
+ 'Rumbo Coach · ejemplo con una familia inventada':'Rumbo Coach · exemplo com uma família inventada',
  '‹ Volver':'‹ Voltar',
- 'Rumbo · tus números reales, a {0}':'Rumbo · seus números reais, até {0}'
-}});
+ }});
 
 trSumar({en:{
  'Sin cambios, los ahorros alcanzan todo el año.':'With no changes, savings last the whole year.',

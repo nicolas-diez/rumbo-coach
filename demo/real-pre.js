@@ -29,12 +29,13 @@ function mesesTxt(m){return m==null?t('Sin dato'):t(Math.round(m)===1?'{0} mes':
 var TXT={coachInv:'',coachPrev:'',dorsoPrev:'',endeudar:'',restaurantes:''};
 if(window.RUMBO&&window.RUMBO.textos)Object.assign(TXT,window.RUMBO.textos);
 for(var k_ in TXT)TXT[k_]=t(TXT[k_]);
-var NOMBRE=window.RUMBO&&window.RUMBO.hogar?window.RUMBO.hogar.nombre:'';
+var NOMBRE=window.RUMBO&&window.RUMBO.hogar?window.RUMBO.hogar.nombre:(window.PUERTA_PERSONA&&window.PUERTA_PERSONA.nombre||'');
 var CASA=!(window.RUMBO&&window.RUMBO.hogar&&window.RUMBO.hogar.metas&&window.RUMBO.hogar.metas.casa===false);
 if(RU){
 var M=RU.meses,UC=RU.ultimo_cerrado,PV=RU.previsto,INV=RU.inversiones,PA=RU.pais,AF=RU.afuera||{},IN=RU.indemnizacion,
     LI=RU.libertad,PS=RU.pasivos,TJ=RU.tarjetas,mUC=mesN(M[UC]),mPV=PV!=null?mesN(M[PV]):null,
-    MI_IND=IN?M.indexOf(IN.mes):-1,HOY=fecha(RU.hoy),DUC=TJ.por_mes[M[UC]]||null;
+    MI_IND=IN?M.indexOf(IN.mes):-1,HOY=fecha(RU.hoy),DUC=TJ.por_mes[M[UC]]||null,
+    INA=MI_IND>=0,mesAnio=function(ym){return ym?mesN(ym)+(ym.slice(0,4)!==M[0].slice(0,4)?' '+t('de {0}',ym.slice(0,4)):''):''};
 function rubroDe(det,nombre){return det?det.rubros.filter(function(r){return r.rubro===nombre})[0]:null}
 var invRend=INV?INV.rend:null,invRes=INV?INV.resultado:null;
 var ahoInd=RU.anio.ahorro_mes;
@@ -64,7 +65,7 @@ R('v-inicio',`
 </div>
 <div class="tira">
  ${IN?`<div class="tj t1"><div><span class="et">${t('Indemnización')}</span><div class="num">${t('{0} queda',pc(IN.queda_pct))}</div></div>
-  <div><div class="barra"><b style="width:${Math.round((1-IN.queda_pct)*100)}%"></b></div><p>${t('Desde {0} salieron <b>{1}</b>. A este ritmo alcanza unos <b>{2}</b>.',mesN(RU.rojo_desde),U(IN.salio),mesesTxt(IN.meses))}</p></div></div>`:''}
+  <div><div class="barra"><b style="width:${Math.round((1-IN.queda_pct)*100)}%"></b></div><p>${t('Desde {0} salieron <b>{1}</b>. A este ritmo alcanza unos <b>{2}</b>.',mesAnio(IN.salio_desde||RU.rojo_desde),U(IN.salio),mesesTxt(IN.meses))}</p></div></div>`:''}
  <div class="tj t4"><div><span class="et">${t('Colchón total')}</span><div class="num">${t('{0} meses',dc(RU.liquido/RU.gasto_promedio,1))}</div></div>
   <div><div class="barra"><b style="width:${Math.min(100,Math.round(RU.liquido/RU.gasto_promedio/24*100))}%"></b></div><p>${t('{0} líquidos contra {1} de gasto por mes, sin ningún ingreso.',U(RU.liquido),U(RU.gasto_promedio))}</p></div></div>
  ${PV!=null?`<div class="tj t5"><div><span class="et">${t('{0}, estimado',cap(mPV))}</span><div class="num">${prevE-prevS<0?'− ':'+ '}USD ${fm(prevE-prevS)}</div></div>
@@ -73,7 +74,7 @@ R('v-inicio',`
  <div class="tj t2"><div><span class="et">${t('Libertad · estimado')}</span><div class="num">${pc(LI.pct)}</div></div>
   <div><div class="barra"><b style="width:${Math.round(LI.pct*100)}%"></b></div><p>${t('Tus activos pagan unos {0} de los {1} que gastás por mes.',U(LI.total),N(RU.gasto_promedio))}</p></div></div>
  <div class="tj t3"><div><span class="et">${t('Ahorro del año')}</span><div class="num">${pc(RU.anio.ahorro)}</div></div>
-  <div><div class="barra"><b style="width:${Math.max(0,Math.min(100,Math.round(RU.anio.ahorro/0.3*100)))}%"></b></div><p>${IN?t('Es por la liquidación de {0}. Desde {1}, cada mes da negativo.',mesN(IN.mes),mesN(RU.rojo_desde)):t('Entraron {0} y salieron {1} en el año.',U(RU.anio.entro),U(RU.anio.salio))}</p></div></div>
+  <div><div class="barra"><b style="width:${Math.max(0,Math.min(100,Math.round(RU.anio.ahorro/0.3*100)))}%"></b></div><p>${INA?t('Es por la liquidación de {0}. Desde {1}, cada mes da negativo.',mesN(IN.mes),mesN(RU.rojo_desde)):t('Entraron {0} y salieron {1} en el año.',U(RU.anio.entro),U(RU.anio.salio))}</p></div></div>
  <div class="tj t6 gira" id="m2"${CASA?'':' hidden style="display:none"'}>
   <div class="cara frente"><div><span class="et">${t('La casa, hoy')}</span><div class="num"><span id="m2-n">${RU.casa.m2==null?'?':dc(RU.casa.m2,1)}</span> m²</div></div>
    <div><div class="barra"><b id="m2-b" style="width:25%"></b></div><p id="m2-f">${t('Falta el valor del lote: tocá para cargarlo.')}</p></div></div>
@@ -323,7 +324,7 @@ R('v-mes',`
 </div>
 <h2>${t('El año, mes a mes')}</h2>
 <div class="blanca"><div class="dif" id="dif2" style="cursor:pointer"></div>
- <p class="nota">${t('Lo que quedó cada mes, en dólares. Tocá un mes para verlo.')}${IN?' '+t('{0} es la liquidación ({1}), cortado para que se vean los demás.',cap(mesN(IN.mes)),S(ME[liqM]-MS[liqM]).replace(/^([+−]) /,'$1 USD ')):''}${PV!=null?' '+t('{0} es lo previsto.',cap(mPV)):''}</p></div>
+ <p class="nota">${t('Lo que quedó cada mes, en dólares. Tocá un mes para verlo.')}${INA?' '+t('{0} es la liquidación ({1}), cortado para que se vean los demás.',cap(mesN(IN.mes)),S(ME[liqM]-MS[liqM]).replace(/^([+−]) /,'$1 USD ')):''}${PV!=null?' '+t('{0} es lo previsto.',cap(mPV)):''}</p></div>
 <div class="par" style="margin-top:12px">
  <div class="blanca"><span class="et">${t('Entró en el año')}</span><div class="num" style="font-size:24px">${U(RU.anio.entro)}</div></div>
  <div class="blanca"><span class="et">${t('Salió en el año')}</span><div class="num" style="font-size:24px">${U(RU.anio.salio)}</div></div>
@@ -447,9 +448,9 @@ ${RU.rojo>0?`<div class="coach"><span class="et">${t('Qué se desalineó')}</spa
 document.getElementById('v-coach').insertAdjacentHTML('afterbegin',EJ);
 document.getElementById('v-forecast').insertAdjacentHTML('afterbegin','<div class="ej">'+t('{0} es real. {1} se arma con lo que salió este año',M[0].slice(0,4),+M[0].slice(0,4)+1)+'</div>');
 (function(){var av=document.querySelector('.aviso');if(!av)return;
- if(!RU.demo){av.textContent=t('Rumbo · tus números reales, a {0}',mUC);return}
+ if(!RU.demo){av.remove();document.body.classList.add('sin-aviso');return}
  av.textContent='';var a=document.createElement('a');a.href='../';a.target='_top';a.textContent=t('‹ Volver');
  a.style.cssText='color:inherit;font-weight:700;text-decoration:none;margin-right:12px;padding:4px 0';
- av.appendChild(a);av.appendChild(document.createTextNode(t('Rumbo · ejemplo con una familia inventada')))})();
-document.title='Rumbo';
+ av.appendChild(a);av.appendChild(document.createTextNode(t('Rumbo Coach · ejemplo con una familia inventada')))})();
+document.title='Rumbo Coach';
 }

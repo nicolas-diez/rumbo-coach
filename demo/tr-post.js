@@ -17,7 +17,7 @@ trSumar({en:{
 '<b>La rayita</b> es dónde estabas en {0}.':'<b>The small mark</b> is where you were in {0}.',
 ' Tocá el medidor y pasa a compararte con {0}; tocalo de nuevo y vuelve.':' Tap the gauge to compare against {0}; tap it again to go back.',
 'Los meses anteriores están calculados con la renta de cada mes. Desde diciembre queda guardado el número real.':'Previous months are calculated with each month\'s income. From December on, the real number is saved.',
-'Los cortes de color son una guía de Rumbo, no una regla del método.':'The color bands are a Rumbo guide, not a rule of the method.',
+'Los cortes de color son una guía de Rumbo Coach, no una regla del método.':'The color bands are a Rumbo Coach guide, not a rule of the method.',
 'Lo que pone plata':'What puts money in','<b>Un activo te paga sin que trabajes.</b> Acá están los tuyos y cuánto deja cada uno.':'<b>An asset pays you without you working.</b> Here are yours and how much each one brings in.',
 'Cómo crece esta lista:':'How this list grows:',
 '1. Lo que sobra del mes compra algo que paga: un fondo, un bono, una propiedad en alquiler.':'1. What\'s left over each month buys something that pays: a fund, a bond, a rental property.',
@@ -192,6 +192,8 @@ trSumar({en:{
 'No, descartalo':'No, discard it','Elegí un rubro de la lista.':'Pick a category from the list.','Listo, quedó guardado.':'Done, it\'s saved.','Ese ticket ya estaba resuelto.':'That receipt was already handled.',
 'Listo, lo descarté.':'Done, I discarded it.','Listo, quedó en {0}. El próximo ticket de este comercio sale con ese rubro.':'Done, it\'s in {0}. The next receipt from this merchant will get that category.',
 'Ya está en tu {0}':'Already on your {0}','Pagado en efectivo':'Paid in cash','Pagado sin tarjeta':'Paid without a card','No vino en la tarjeta':'Not on the card','Todavía no vino en la tarjeta':'Not on the card yet',
+'Borrar el repetido':'Delete the duplicate','Quedarme con {0}':'Keep {0}','Si es el mismo, quedate con uno y borro el otro.':'If it\'s the same, keep one and I\'ll delete the other.',
+'Listo, borré el repetido.':'Done, I deleted the duplicate.','Listo, me quedé con {0}.':'Done, I kept {0}.',
 'Cargado 2 veces: no suma':'Entered twice: not counted','Ese pago ya lo tenía del mail. Cuento uno solo.':'I already had that payment from email. I count just one.',
 'Es el mismo gasto que {0} del {1}. Lo cuento una sola vez.':'It\'s the same expense as {0} on {1}. I count it only once.','Ver los dos':'See both',
 'Pago leído del mail':'Payment read from email','Cargado a mano':'Entered by hand','Ticket':'Receipt',
@@ -200,7 +202,7 @@ trSumar({en:{
 'Me dijiste que es el mismo gasto. Cuento uno solo.':'You told me it\'s the same expense. I count just one.',
 'Tienen el mismo comercio, monto y día. Cuento uno solo.':'Same store, amount and day. I count just one.',
 '¿Es el mismo gasto?':'Is it the same expense?','Esto parece cargado 2 veces':'This looks entered twice','Cargaste 2 veces el mismo gasto':'You entered the same expense twice',
-'No suma':'Not counted','No es un duplicado':'It\'s not a duplicate','Sí, es el mismo':'Yes, it\'s the same','No, son dos gastos':'No, they\'re two expenses',
+'No suma':'Not counted','No es un duplicado':'It\'s not a duplicate','No, son dos gastos':'No, they\'re two expenses',
 'Eso ya estaba resuelto.':'That was already resolved.','Listo, cuento uno solo.':'Done, I count just one.','Listo, ahora cuento los dos.':'Done, now I count both.',
 '1 gasto estaba cargado 2 veces: lo cuento una sola vez.':'1 expense was entered twice: I count it only once.',
 '{0} gastos estaban cargados 2 veces: los cuento una sola vez.':'{0} expenses were entered twice: I count them only once.',
@@ -264,7 +266,7 @@ trSumar({en:{
 '<b>La rayita</b> es dónde estabas en {0}.':'<b>O tracinho</b> é onde você estava em {0}.',
 ' Tocá el medidor y pasa a compararte con {0}; tocalo de nuevo y vuelve.':' Toque no medidor para comparar com {0}; toque de novo para voltar.',
 'Los meses anteriores están calculados con la renta de cada mes. Desde diciembre queda guardado el número real.':'Os meses anteriores são calculados com a renda de cada mês. A partir de dezembro, o número real fica salvo.',
-'Los cortes de color son una guía de Rumbo, no una regla del método.':'As faixas de cor são um guia do Rumbo, não uma regra do método.',
+'Los cortes de color son una guía de Rumbo Coach, no una regla del método.':'As faixas de cor são um guia do Rumbo Coach, não uma regra do método.',
 'Lo que pone plata':'O que traz dinheiro','<b>Un activo te paga sin que trabajes.</b> Acá están los tuyos y cuánto deja cada uno.':'<b>Um ativo paga você sem você trabalhar.</b> Aqui estão os seus e quanto cada um rende.',
 'Cómo crece esta lista:':'Como esta lista cresce:',
 '1. Lo que sobra del mes compra algo que paga: un fondo, un bono, una propiedad en alquiler.':'1. O que sobra do mês compra algo que rende: um fundo, um título, um imóvel alugado.',
@@ -439,6 +441,8 @@ trSumar({en:{
 'No, descartalo':'Não, descarte','Elegí un rubro de la lista.':'Escolha uma categoria da lista.','Listo, quedó guardado.':'Pronto, ficou salvo.','Ese ticket ya estaba resuelto.':'Esse cupom já estava resolvido.',
 'Listo, lo descarté.':'Pronto, descartei.','Listo, quedó en {0}. El próximo ticket de este comercio sale con ese rubro.':'Pronto, ficou em {0}. O próximo cupom deste estabelecimento vem com essa categoria.',
 'Ya está en tu {0}':'Já está no seu {0}','Pagado en efectivo':'Pago em dinheiro','Pagado sin tarjeta':'Pago sem cartão','No vino en la tarjeta':'Não veio no cartão','Todavía no vino en la tarjeta':'Ainda não veio no cartão',
+'Borrar el repetido':'Apagar o repetido','Quedarme con {0}':'Ficar com {0}','Si es el mismo, quedate con uno y borro el otro.':'Se for o mesmo, fique com um e eu apago o outro.',
+'Listo, borré el repetido.':'Pronto, apaguei o repetido.','Listo, me quedé con {0}.':'Pronto, fiquei com {0}.',
 'Cargado 2 veces: no suma':'Lançado 2 vezes: não soma','Ese pago ya lo tenía del mail. Cuento uno solo.':'Esse pagamento eu já tinha do e-mail. Conto só um.',
 'Es el mismo gasto que {0} del {1}. Lo cuento una sola vez.':'É o mesmo gasto que {0} de {1}. Conto uma vez só.','Ver los dos':'Ver os dois',
 'Pago leído del mail':'Pagamento lido do e-mail','Cargado a mano':'Lançado à mão','Ticket':'Cupom',
@@ -447,7 +451,7 @@ trSumar({en:{
 'Me dijiste que es el mismo gasto. Cuento uno solo.':'Você me disse que é o mesmo gasto. Conto só um.',
 'Tienen el mismo comercio, monto y día. Cuento uno solo.':'Mesma loja, valor e dia. Conto só um.',
 '¿Es el mismo gasto?':'É o mesmo gasto?','Esto parece cargado 2 veces':'Isto parece lançado 2 vezes','Cargaste 2 veces el mismo gasto':'Você lançou o mesmo gasto 2 vezes',
-'No suma':'Não soma','No es un duplicado':'Não é duplicado','Sí, es el mismo':'Sim, é o mesmo','No, son dos gastos':'Não, são dois gastos',
+'No suma':'Não soma','No es un duplicado':'Não é duplicado','No, son dos gastos':'Não, são dois gastos',
 'Eso ya estaba resuelto.':'Isso já estava resolvido.','Listo, cuento uno solo.':'Pronto, conto só um.','Listo, ahora cuento los dos.':'Pronto, agora conto os dois.',
 '1 gasto estaba cargado 2 veces: lo cuento una sola vez.':'1 gasto estava lançado 2 vezes: conto uma vez só.',
 '{0} gastos estaban cargados 2 veces: los cuento una sola vez.':'{0} gastos estavam lançados 2 vezes: conto uma vez só.',
@@ -539,7 +543,7 @@ trSumar({en:{
 }});
 trSumar({en:{
 'Tus datos son tuyos.':'Your data is yours.',
-'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'What you connect (cards, accounts, spreadsheet) stays in your app: Rumbo doesn\'t keep it on its servers and can\'t see it. If you delete the app, Rumbo\'s copy goes with it; your original files aren\'t touched. Your conversations stay here too, privately.',
+'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo Coach no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo Coach; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'What you connect (cards, accounts, spreadsheet) stays in your app: Rumbo Coach doesn\'t keep it on its servers and can\'t see it. If you delete the app, Rumbo Coach\'s copy goes with it; your original files aren\'t touched. Your conversations stay here too, privately.',
 'Mantené apretada mi cara para elegir otro coach.':'Press and hold my face to pick another coach.',
 'Cerrar':'Close',
 
@@ -550,7 +554,7 @@ trSumar({en:{
 'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'You confirmed all the ones I had. If there are more, they show up in the next update.'
 },pt:{
 'Tus datos son tuyos.':'Seus dados são seus.',
-'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'O que você conecta (cartões, contas, planilha) fica no seu app: o Rumbo não guarda isso nos servidores dele nem consegue ver. Se você apagar o app, a cópia do Rumbo vai junto; seus arquivos originais não são tocados. Suas conversas também ficam aqui, em privado.',
+'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo Coach no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo Coach; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'O que você conecta (cartões, contas, planilha) fica no seu app: o Rumbo Coach não guarda isso nos servidores dele nem consegue ver. Se você apagar o app, a cópia do Rumbo Coach vai junto; seus arquivos originais não são tocados. Suas conversas também ficam aqui, em privado.',
 'Mantené apretada mi cara para elegir otro coach.':'Mantenha meu rosto pressionado para escolher outro coach.',
 'Cerrar':'Fechar',
 
@@ -574,11 +578,29 @@ trSumar({en:{
 'Me falta un dato para cerrar tu forecast: {1}.':'I need one more thing to finish your forecast: {1}.',
 'Me faltan {0} datos para cerrar tu forecast: {1}.':'I need {0} more things to finish your forecast: {1}.',
 '{0} y {1}':'{0} and {1}','{0}, {1} y {2} más':'{0}, {1} and {2} more',
-'Contestarle a {0}':'Answer {0}',
+
 
 'Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.':'Let\'s plan {0}: what\'s missing, trips and big purchases, and which scenario the plan is saved with. One question at a time.',
 'Se guarda solo el 1 de enero con «{0}», tal como esté ese día. Desde ahí, cada mes ves cuánto se aparta.':'It\'s saved automatically on January 1 with "{0}", as it stands that day. From then on, each month you see how far it drifts.',
 'El que más se aparta es {0}, {1}.':'The month that drifts most is {0}, {1}.','por lo que gastaste':'because of what you spent',
+'Completarlo ahora':'Fill it in now','Lo que espera el mercado':'What the market expects','Te voy a preguntar una cosa:':'I\'ll ask you one thing:',
+'Te voy a preguntar {0} cosas, de a una:':'I\'ll ask you {0} things, one at a time:','Empezar':'Start',
+'Prefiero charlarlo con {0}':'I\'d rather talk it over with {0}','{0} de {1}':'{0} of {1}',
+'¿Cuánto es por mes?':'How much is it per month?','Paso {0} de {1}: {2}':'Step {0} of {1}: {2}','Lo que te voy a preguntar':'What I\'ll ask you','¿Cuánto sale en total?':'How much does it cost in total?','¿Desde qué mes?':'Starting which month?','Guardar':'Save',
+'No cambia':'No change','Después':'Later','Otro viaje o compra grande en {0}':'Another trip or big purchase in {0}',
+'¿Hay otro viaje o compra grande en {0}?':'Is there another trip or big purchase in {0}?','Sí, sumar uno':'Yes, add one',
+'No, ninguno':'No, none','¿Qué es?':'What is it?','Ej.: Viaje a Bariloche':'E.g.: Trip to Bariloche','¿En qué mes?':'Which month?',
+'¿Con qué escenario guardamos el plan de {0}?':'Which scenario should we save the {0} plan with?',
+'Se congela el 1 de enero y desde ahí ves cuánto te apartás.':'It\'s locked on January 1, and from then on you see how far you drift.',
+'Con qué escenario se guarda el plan':'Which scenario the plan is saved with',
+'Escribí el monto, o tocá «Después».':'Enter the amount, or tap "Later".','Contame qué es, en pocas palabras.':'Tell me what it is, in a few words.',
+'No se pudo guardar. Probá de nuevo.':'It couldn\'t be saved. Try again.',
+'No hay conexión con tu Mac. Probá de nuevo en un rato.':'There\'s no connection with your Mac. Try again in a while.',
+'Listo. En un minuto tu forecast suma lo que cargaste.':'Done. In a minute your forecast will include what you entered.',
+'Listo. Lo que quedó para después te lo vuelvo a preguntar.':'Done. I\'ll ask you again about what you left for later.','Cerrar':'Close',
+'Contra el plan del 1 de enero ({0}), vas igual.':'Against the January 1 plan ({0}), you\'re on track.',
+'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} más.':'Against the January 1 plan ({0}), you\'d close at {1}, USD {2} more.',
+'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} menos.':'Against the January 1 plan ({0}), you\'d close at {1}, USD {2} less.',
 '🔭 Armá tu forecast {0}':'🔭 Build your {0} forecast',
 'Ya podés armar tu forecast de {0}':'Your {0} forecast is ready to build',
 'Cómo viene el año con tus números de {0}':'How the year looks with your {0} numbers',
@@ -599,11 +621,29 @@ trSumar({en:{
 'Me falta un dato para cerrar tu forecast: {1}.':'Falta um dado para fechar sua previsão: {1}.',
 'Me faltan {0} datos para cerrar tu forecast: {1}.':'Faltam {0} dados para fechar sua previsão: {1}.',
 '{0} y {1}':'{0} e {1}','{0}, {1} y {2} más':'{0}, {1} e mais {2}',
-'Contestarle a {0}':'Responder a {0}',
+
 
 'Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.':'Vamos montar {0}: o que falta, as viagens e compras grandes, e com qual cenário o plano é salvo. Uma pergunta por vez.',
 'Se guarda solo el 1 de enero con «{0}», tal como esté ese día. Desde ahí, cada mes ves cuánto se aparta.':'É salvo sozinho em 1º de janeiro com «{0}», do jeito que estiver nesse dia. A partir daí, cada mês você vê quanto ele se afasta.',
 'El que más se aparta es {0}, {1}.':'O mês que mais se afasta é {0}, {1}.','por lo que gastaste':'pelo que você gastou',
+'Completarlo ahora':'Completar agora','Lo que espera el mercado':'O que o mercado espera','Te voy a preguntar una cosa:':'Vou te perguntar uma coisa:',
+'Te voy a preguntar {0} cosas, de a una:':'Vou te perguntar {0} coisas, uma por vez:','Empezar':'Começar',
+'Prefiero charlarlo con {0}':'Prefiro conversar com {0}','{0} de {1}':'{0} de {1}',
+'¿Cuánto es por mes?':'Quanto é por mês?','Paso {0} de {1}: {2}':'Passo {0} de {1}: {2}','Lo que te voy a preguntar':'O que vou te perguntar','¿Cuánto sale en total?':'Quanto custa no total?','¿Desde qué mes?':'A partir de que mês?','Guardar':'Salvar',
+'No cambia':'Não muda','Después':'Depois','Otro viaje o compra grande en {0}':'Outra viagem ou compra grande em {0}',
+'¿Hay otro viaje o compra grande en {0}?':'Tem outra viagem ou compra grande em {0}?','Sí, sumar uno':'Sim, somar uma',
+'No, ninguno':'Não, nenhuma','¿Qué es?':'O que é?','Ej.: Viaje a Bariloche':'Ex.: Viagem a Bariloche','¿En qué mes?':'Em que mês?',
+'¿Con qué escenario guardamos el plan de {0}?':'Com qual cenário salvamos o plano de {0}?',
+'Se congela el 1 de enero y desde ahí ves cuánto te apartás.':'Ele é congelado em 1º de janeiro e a partir daí você vê quanto se afasta.',
+'Con qué escenario se guarda el plan':'Com qual cenário o plano é salvo',
+'Escribí el monto, o tocá «Después».':'Escreva o valor, ou toque em «Depois».','Contame qué es, en pocas palabras.':'Me conte o que é, em poucas palavras.',
+'No se pudo guardar. Probá de nuevo.':'Não deu para salvar. Tente de novo.',
+'No hay conexión con tu Mac. Probá de nuevo en un rato.':'Não há conexão com o seu Mac. Tente de novo daqui a pouco.',
+'Listo. En un minuto tu forecast suma lo que cargaste.':'Pronto. Em um minuto sua previsão soma o que você informou.',
+'Listo. Lo que quedó para después te lo vuelvo a preguntar.':'Pronto. O que ficou para depois eu te pergunto de novo.','Cerrar':'Fechar',
+'Contra el plan del 1 de enero ({0}), vas igual.':'Contra o plano de 1º de janeiro ({0}), você está igual.',
+'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} más.':'Contra o plano de 1º de janeiro ({0}), você fecharia em {1}, USD {2} a mais.',
+'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} menos.':'Contra o plano de 1º de janeiro ({0}), você fecharia em {1}, USD {2} a menos.',
 '🔭 Armá tu forecast {0}':'🔭 Monte sua previsão {0}',
 'Ya podés armar tu forecast de {0}':'Já dá para montar sua previsão de {0}',
 'Cómo viene el año con tus números de {0}':'Como vem o ano com seus números de {0}',
@@ -649,4 +689,33 @@ trSumar({en:{
 'No hay comercios para identificar':'Não há estabelecimentos para identificar',
 'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'Você confirmou todos os que eu tinha. Se houver mais, aparecem na próxima atualização.',
 'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Tudo o que você pagou com cartão até {0} já tem categoria.'
+}});
+trSumar({en:{
+
+
+
+
+
+
+
+
+
+
+
+
+
+},pt:{
+
+
+
+
+
+
+
+
+
+
+
+
+
 }});

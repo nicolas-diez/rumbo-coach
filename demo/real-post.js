@@ -56,7 +56,7 @@ try{var vv=sessionStorage.getItem('rumbo-volver');if(vv){sessionStorage.removeIt
     '<li><span>'+t('<b>El trofeo 🏆</b> es tu próxima meta: el arranque del nivel que sigue.')+'</span></li>'+
     (L.anterior?'<li><span>'+t('<b>La rayita</b> es dónde estabas en {0}.',mesN(L.anterior.mes))+(G('med-cmp')&&L.inicio?t(' Tocá el medidor y pasa a compararte con {0}; tocalo de nuevo y vuelve.',mesN(L.inicio.mes)):'')+'</span></li>':'')+'</ul>'+
    (L.anterior&&L.anterior.estimado?'<p class="nota">'+t('Los meses anteriores están calculados con la renta de cada mes. Desde diciembre queda guardado el número real.')+'</p>':'')+
-   '<p class="nota">'+t('Los cortes de color son una guía de Rumbo, no una regla del método.')+'</p>'+ok+'</div>'+
+   '<p class="nota">'+t('Los cortes de color son una guía de Rumbo Coach, no una regla del método.')+'</p>'+ok+'</div>'+
   '<div data-h="a-ponen"><h3>'+t('Lo que pone plata')+'</h3>'+
    p(t('<b>Un activo te paga sin que trabajes.</b> Acá están los tuyos y cuánto deja cada uno.'))+
    p('<b>'+t('Cómo crece esta lista:')+'</b>')+
@@ -133,14 +133,15 @@ ACT=RU.casa.base;TC=RU.tc;casa();
  L=['','una','dos','tres','cuatro','cinco','seis','siete','ocho'];
  if(p&&n>1)p.textContent=t('Deslizá para ver las {0} tarjetas. Mantené apretada una para ordenarlas.',L[n]?t(L[n]):n)})();
 RESP={};
-var IN=RU.indemnizacion,LI=RU.libertad,M=RU.meses,UC=RU.ultimo_cerrado,PV=RU.previsto,mi=IN?M.indexOf(IN.mes):UC+1,
+var IN=RU.indemnizacion,LI=RU.libertad,M=RU.meses,UC=RU.ultimo_cerrado,PV=RU.previsto,
+    mi=IN&&M.indexOf(IN.mes)>=0?M.indexOf(IN.mes):UC+1,INA=IN&&M.indexOf(IN.mes)>=0,
     aho=RU.anio.ahorro_mes.slice(0,mi).filter(function(x){return x!=null}),mDesde=mesN(RU.rojo_desde),mUC=mesN(M[UC]);
 var porMes=function(x){return t('{0} por mes',x)};
 DORSO={};
-if(IN)DORSO[t('Indemnización')]='<span class="et">'+t('De dónde sale')+'</span><div>'+L(t('Liquidación neta, {0}',mesN(IN.mes)),U(IN.neto))+L(t('Salió, de {0} a {1}',mDesde,mUC),U(IN.salio))+L(t('Queda'),U(IN.queda))+L(t('Ritmo'),porMes(U(RU.rojo)))+'</div><p>'+t('Del recibo de la liquidación, al dólar de {0}. Cuando vuelva un sueldo, además recuperás el ahorro de antes: unos {1} por mes.',mesN(IN.mes),U(Math.round(RU.ahorro_antes/100)*100))+'</p>';
+if(IN)DORSO[t('Indemnización')]='<span class="et">'+t('De dónde sale')+'</span><div>'+L(t('Liquidación neta, {0}',mesAnio(IN.mes)),U(IN.neto))+L(t('Salió, de {0} a {1}',IN.salio_desde?mesAnio(IN.salio_desde):mDesde,mUC),U(IN.salio))+L(t('Queda'),U(IN.queda))+L(t('Ritmo'),porMes(U(RU.rojo)))+'</div><p>'+t('Del recibo de la liquidación, al dólar de {0}. Cuando vuelva un sueldo, además recuperás el ahorro de antes: unos {1} por mes.',mesN(IN.mes),U(Math.round(RU.ahorro_antes/100)*100))+'</p>';
 DORSO[t('Colchón')]='<span class="et">'+t('Sobre qué lo medís')+'</span><div class="colb">'+(IN?'<b data-col="indem">'+t('La indemnización')+'</b>':'')+'<b data-col="liq">'+t('Lo líquido')+'</b><b data-col="tot">'+t('Todos los activos')+'</b></div><p>'+(IN?t('Cuánto dura al ritmo de hoy: salen {0} por mes más de lo que entra. Si además se cortaran la renta y los otros ingresos, duraría la mitad.',U(RU.rojo)):t('Cuántos meses de gasto cubre si se cortara todo ingreso: gastan {0} por mes.',U(RU.gasto_promedio)))+'</p>';
 DORSO[t('Libertad')]='<span class="et">'+t('Cuánto falta')+'</span><div>'+L(t('Renta'),U(LI.renta))+L(t('Fondos de liquidez'),U(LI.fondos))+L(t('Cupones de bonos'),U(LI.cupones))+L(t('Falta cubrir'),porMes(U(LI.falta)))+'</div><p>'+t('Las acciones y la cripto no cuentan: no pagan renta.')+'</p>';
-DORSO[t('Ahorro')]='<span class="et">'+t('Mes a mes')+'</span><div>'+L(t('Entró en el año'),U(RU.anio.entro))+L(t('Salió'),U(RU.anio.salio))+L(t('Quedó'),U(RU.anio.quedo))+'</div><p>'+t('De {0} a {1} ahorraste entre {2} y {3}.',mesN(M[0]),mesN(M[mi-1]),pc(Math.min.apply(null,aho)),pc(Math.max.apply(null,aho)))+(IN?t(' {0} es la liquidación. Desde {1}, cada mes da negativo.',cap(mesN(IN.mes)),mDesde):'')+'</p>';
+DORSO[t('Ahorro')]='<span class="et">'+t('Mes a mes')+'</span><div>'+L(t('Entró en el año'),U(RU.anio.entro))+L(t('Salió'),U(RU.anio.salio))+L(t('Quedó'),U(RU.anio.quedo))+'</div><p>'+t('De {0} a {1} ahorraste entre {2} y {3}.',mesN(M[0]),mesN(M[mi-1]),pc(Math.min.apply(null,aho)),pc(Math.max.apply(null,aho)))+(INA?t(' {0} es la liquidación. Desde {1}, cada mes da negativo.',cap(mesN(IN.mes)),mDesde):'')+'</p>';
 if(PV!=null){var e=RU.ingresos[PV],s=RU.egresos[PV];
  DORSO[cap(mesN(M[PV]))]='<span class="et">'+t('Entra y sale')+'</span><div>'+L(t('Renta'),S(RU.renta[PV]))+L(t('Otros ingresos'),S(e-RU.renta[PV]))+L(t('Gasto previsto'),S(-s))+L(t('Queda'),S(e-s))+'</div><p>'+TXT.dorsoPrev+'</p>'}
 var C=RU.colchon;
@@ -155,8 +156,11 @@ FC[anio]={t:t('{0} · lo que gastaste cada mes',anio),
  aho:RU.anio.ahorro_mes.map(function(x){return x==null?0:Math.round(x*100)}),
  k1:t('Gastaste hasta {0}',mUC),v1:U(RU.anio.gastado_cerrado),k2:t('Ahorro del año'),v2:pc(RU.anio.ahorro),
  n:t('De tu planilla.')+(PV!=null?t(' {0} es lo previsto.',cap(mesN(M[PV]))):'')+t(' Falta leer lo previsto de los otros meses para compararlo.'),
- an:t('Ahorro de cada mes sobre lo que entró.')+(IN?t(' {0} es la liquidación; desde {1}, sin sueldo, da negativo.',cap(mesN(IN.mes)),mDesde):'')+(PV!=null?t(' {0} es lo previsto.',cap(mesN(M[PV]))):'')};
+ an:t('Ahorro de cada mes sobre lo que entró.')+(INA?t(' {0} es la liquidación; desde {1}, sin sueldo, da negativo.',cap(mesN(IN.mes)),mDesde):'')+(PV!=null?t(' {0} es lo previsto.',cap(mesN(M[PV]))):'')};
 if(FC[+anio+1])FC[+anio+1].t=t('{0} · previsto (datos de ejemplo)',+anio+1);
+(function(){var PA=RU.plan_del_anio,R=PA&&PA.revision;if(!R||!FC[anio])return;var d=R.diferencia;
+ FC[anio].n+=' '+(Math.abs(d)<1?t('Contra el plan del 1 de enero ({0}), vas igual.',U(R.plan))
+  :t(d>0?'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} más.':'Contra el plan del 1 de enero ({0}), cerrarías {1}, USD {2} menos.',U(R.plan),U(R.cierre_estimado),fm(d)))})();
 (function(){var F=RU.forecast,box=G('fc-esc');if(!F||!box)return;var y=F.anio,g=F.gasto,MESL=[0,1,2,3,4,5,6,7,8,9,10,11].map(tr.mes),
   tot=g.reduce(function(s,x){return s+x},0),ESC='base',
   extra=(F.no_se_repite||[]).reduce(function(s,x){return s+x.usd},0),
@@ -206,6 +210,13 @@ if(FC[+anio+1])FC[+anio+1].t=t('{0} · previsto (datos de ejemplo)',+anio+1);
   '#fc-coach[hidden]{display:none}#fc-coach img{flex:0 0 44px;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}'+
   '#fc-coach .et{color:rgba(255,255,255,.75)}#fc-coach p{margin:2px 0 8px;font-size:14.5px;line-height:1.35}'+
   '#fc-coach button{all:unset;cursor:pointer;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;background:#fff;color:#1D2040}'+
+  '#fc-coach>div{flex:1;min-width:0}#fc-coach button.rt-sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}'+
+  '#fc-coach .rt-mon button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);border-radius:10px;padding:6px 12px}'+
+  '#fc-coach .rt-dot{padding:9px 3px;background:transparent;border-radius:0;touch-action:manipulation}'+
+  '#fc-coach .rt-dot:before{content:"";display:block;width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3);transition:width .2s}'+
+  '#fc-coach .rt-dot.ok:before{background:rgba(255,255,255,.75)}#fc-coach .rt-dot.on:before{width:20px;background:#fff}'+
+  '#fc-coach .rt-dot:focus-visible:before{outline:2px solid #fff;outline-offset:2px}#fc-coach{touch-action:pan-y}'+
+  '#fc-coach .rt-mon button.on{background:#fff;color:#1D2040}#fc-coach .rt-mon{display:flex;gap:6px}#fc-coach input,#fc-coach select{color:#1D2040}'+
   '.oculto #esc2-g input{filter:blur(6px)}';document.head.appendChild(s)})();
  function pintarCoachFc(){var c=G('fc-coach'),fa=(EX?EX[EI].faltan:F.faltan)||[],co=window.coachElegido?window.coachElegido():null,k=co?co.k:COA();if(!c)return;
   if(!fa.length||!k){c.hidden=true;return}
@@ -216,9 +227,76 @@ if(FC[+anio+1])FC[+anio+1].t=t('{0} · previsto (datos de ejemplo)',+anio+1);
   var et=c.querySelector('.et');et.textContent=t('Tu coach {0} · forecast {1}',nom,y);
   if(window.coachCabeceras){et.setAttribute('data-coach-mes',t('forecast {0}',y));window.coachCabeceras()}
   c.querySelector('p').textContent=t(it.length===1?'Me falta un dato para cerrar tu forecast: {1}.':'Me faltan {0} datos para cerrar tu forecast: {1}.',it.length,lista);
-  var b=c.querySelector('button');b.textContent=t('Contestarle a {0}',nom);
-  b.onclick=function(){if(window.preguntar)window.preguntar(t('Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.',y))};
+  var b=c.querySelector('button');b.textContent=t('Completarlo ahora');
+  b.onclick=function(){ritual(c,fa,nom)};
   c.hidden=false}
+ function ritual(c,fa,nom){
+  var P=[];fa.forEach(function(a){P.push({k:'monto',a:a})});P.push({k:'otro'});if(!F.plan&&EX)P.push({k:'esc'});
+  var i=-1,hechos=0,cuerpo=c.querySelector('div');
+  function titulo(x){return x.k==='monto'?x.a.texto:x.k==='otro'?t('Otro viaje o compra grande en {0}',y):t('Con qué escenario se guarda el plan')}
+  function el(h){cuerpo.innerHTML=h;if(window.coachCabeceras)window.coachCabeceras()}
+  function cab(){return '<span class="et" data-coach-mes="'+esc(t('forecast {0}',y))+'">'+esc(t('Tu coach {0} · forecast {1}',nom,y))+'</span>'}
+  function esc(s){var d=document.createElement('span');d.textContent=s==null?'':String(s);return d.innerHTML}
+  function mon(def){return '<div class="seg rt-mon" style="margin:8px 0 0"><button type="button" data-m="ARS"'+(def!=='USD'?' class="on"':'')+'>'+t('Pesos')+'</button><button type="button" data-m="USD"'+(def==='USD'?' class="on"':'')+'>'+t('Dólares')+'</button></div>'}
+  function meses(id,sel){return '<select id="'+id+'" style="'+CAMPO+'">'+MESL.map(function(m,k){return '<option value="'+(k+1)+'"'+(k+1===sel?' selected':'')+'>'+esc(cap(m))+'</option>'}).join('')+'</select>'}
+  function enlazarMon(){[].forEach.call(cuerpo.querySelectorAll('.rt-mon button'),function(x){x.onclick=function(){[].forEach.call(x.parentNode.children,function(z){z.classList.toggle('on',z===x)})}})}
+  function moneda(){var on=cuerpo.querySelector('.rt-mon .on');return on?on.dataset.m:'ARS'}
+  function aviso(s){var n=cuerpo.querySelector('.rt-err');if(n)n.textContent=s}
+  function mandar(o,listo){aviso('');fetch('/api/rumbo/ritual',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+   .then(function(r){if(!r.ok||!r.j.ok){aviso(r.j&&r.j.error?r.j.error:t('No se pudo guardar. Probá de nuevo.'));return}hechos++;listo()})
+   .catch(function(){aviso(t('No hay conexión con tu Mac. Probá de nuevo en un rato.'))})}
+  function sig(){LISTO[i]=1;i++;paso()}
+  var LISTO={};
+  function puntos(){return '<div class="rt-dots" style="display:flex;align-items:center;gap:2px;margin:4px 0 2px">'+
+   '<button type="button" class="rt-dot'+(i<0?' on':' ok')+'" data-i="-1" aria-label="'+esc(t('Lo que te voy a preguntar'))+'"'+(i<0?' aria-current="step"':'')+'></button>'+
+   P.map(function(x,k){
+    return '<button type="button" class="rt-dot'+(k===i?' on':LISTO[k]?' ok':'')+'" data-i="'+k+'" aria-label="'+esc(t('Paso {0} de {1}: {2}',k+1,P.length,titulo(x)))+'"'+(k===i?' aria-current="step"':'')+'></button>'}).join('')+
+   (i<0?'':'<small style="margin-left:6px;opacity:.75">'+esc(t('{0} de {1}',i+1,P.length))+'</small>')+'</div>'}
+  function ir(k){if(k<-1||k>=P.length||k===i)return;i=k;if(i<0)anticipo();else paso()}
+  cuerpo.addEventListener('click',function(e){var d=e.target.closest('.rt-dot');if(d)ir(+d.dataset.i)});
+  (function(){var x0=null,y0=0;
+   c.onpointerdown=function(e){if(e.target.closest('input,select,button')||!cuerpo.querySelector('.rt-dots')){x0=null;return}x0=e.clientX;y0=e.clientY};
+   c.onpointerup=function(e){if(x0==null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;if(dx>0)ir(i-1);else ir(i+1)}})();
+  function anticipo(){el(cab()+puntos()+'<p>'+esc(P.length===1?t('Te voy a preguntar una cosa:'):t('Te voy a preguntar {0} cosas, de a una:',P.length))+'</p>'+
+    '<ol style="margin:0 0 10px 18px;padding:0;font-size:14px;line-height:1.45">'+P.map(function(x){return '<li>'+esc(titulo(x))+'</li>'}).join('')+'</ol>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rt-ok">'+esc(t('Empezar'))+'</button><button type="button" class="rt-chat rt-sec">'+esc(t('Prefiero charlarlo con {0}',nom))+'</button></div>');
+   cuerpo.querySelector('.rt-ok').onclick=function(){ir(0)};
+   cuerpo.querySelector('.rt-chat').onclick=function(){if(window.preguntar)window.preguntar(t('Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.',y))}}
+  function paso(){if(i>=P.length)return fin();var x=P[i],n=puntos();
+   if(x.k==='monto'){var a=x.a,total=!!a.evento;
+    el(cab()+n+'<p><b>'+esc(a.texto)+'</b></p>'+(a.nota?'<p style="font-size:13px;opacity:.8">'+esc(a.nota)+'</p>':'')+
+     '<label style="font-size:13px">'+esc(total?t('¿Cuánto sale en total?'):t('¿Cuánto es por mes?'))+'<input class="rt-u" inputmode="decimal" style="'+CAMPO+'"></label>'+mon(a.moneda)+
+     (a.desde?'':'<label style="font-size:13px;display:block;margin-top:8px">'+esc(t('¿Desde qué mes?'))+meses('rt-d',3)+'</label>')+
+     '<p class="rt-err" style="color:#FFD4CC;font-size:13px;min-height:1em;margin:6px 0"></p>'+
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rt-ok">'+esc(t('Guardar'))+'</button>'+
+     (total?'':'<button type="button" class="rt-cero rt-sec">'+esc(t('No cambia'))+'</button>')+'<button type="button" class="rt-skip rt-sec">'+esc(t('Después'))+'</button></div>');
+    enlazarMon();
+    function cuerpoMonto(m){var o={tipo:'monto',texto:a.texto,monto:m,moneda:moneda()};if(!a.desde)o.desde=+G('rt-d').value;return o}
+    cuerpo.querySelector('.rt-ok').onclick=function(){var m=num(cuerpo.querySelector('.rt-u').value);if(!(m>0)){aviso(t('Escribí el monto, o tocá «Después».'));return}mandar(cuerpoMonto(m),sig)};
+    var z=cuerpo.querySelector('.rt-cero');if(z)z.onclick=function(){mandar(cuerpoMonto(0),sig)};
+    cuerpo.querySelector('.rt-skip').onclick=sig;return}
+   if(x.k==='otro'){el(cab()+n+'<p><b>'+esc(t('¿Hay otro viaje o compra grande en {0}?',y))+'</b></p>'+
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rt-si">'+esc(t('Sí, sumar uno'))+'</button><button type="button" class="rt-no rt-sec">'+esc(t('No, ninguno'))+'</button></div>');
+    cuerpo.querySelector('.rt-no').onclick=sig;
+    cuerpo.querySelector('.rt-si').onclick=function(){
+     el(cab()+n+'<label style="font-size:13px">'+esc(t('¿Qué es?'))+'<input class="rt-q" maxlength="80" placeholder="'+esc(t('Ej.: Viaje a Bariloche'))+'" style="'+CAMPO+'"></label>'+
+      '<label style="font-size:13px;display:block;margin-top:8px">'+esc(t('¿En qué mes?'))+meses('rt-m',7)+'</label>'+
+      '<label style="font-size:13px;display:block;margin-top:8px">'+esc(t('¿Cuánto sale en total?'))+'<input class="rt-u" inputmode="decimal" style="'+CAMPO+'"></label>'+mon('USD')+
+      '<p class="rt-err" style="color:#FFD4CC;font-size:13px;min-height:1em;margin:6px 0"></p>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rt-ok">'+esc(t('Guardar'))+'</button><button type="button" class="rt-skip rt-sec">'+esc(t('Después'))+'</button></div>');
+     enlazarMon();cuerpo.querySelector('.rt-skip').onclick=sig;
+     cuerpo.querySelector('.rt-ok').onclick=function(){var q=cuerpo.querySelector('.rt-q').value.trim(),m=num(cuerpo.querySelector('.rt-u').value);
+      if(q.length<3){aviso(t('Contame qué es, en pocas palabras.'));return}if(!(m>0)){aviso(t('Escribí el monto, o tocá «Después».'));return}
+      mandar({tipo:'gasto_grande',texto:q,mes:+G('rt-m').value,monto:m,moneda:moneda()},paso)}};return}
+   el(cab()+n+'<p><b>'+esc(t('¿Con qué escenario guardamos el plan de {0}?',y))+'</b></p><p style="font-size:13px;opacity:.8">'+esc(t('Se congela el 1 de enero y desde ahí ves cuánto te apartás.'))+'</p>'+
+    '<div style="display:flex;flex-direction:column;gap:8px">'+ORD.map(function(k){var e=EX[k];return '<button type="button" class="rt-esc'+(e.id==='mercado'?'':' rt-sec')+'" data-k="'+k+'">'+esc(NOMBRE(k))+' · '+esc(U(e.total))+'</button>'}).join('')+'</div>'+
+    '<p class="rt-err" style="color:#FFD4CC;font-size:13px;min-height:1em;margin:6px 0"></p>');
+   [].forEach.call(cuerpo.querySelectorAll('.rt-esc'),function(x){x.onclick=function(){mandar({tipo:'escenario',escenario:EX[+x.dataset.k].id},sig)}})}
+  function fin(){el(cab()+'<p>'+esc(hechos?t('Listo. En un minuto tu forecast suma lo que cargaste.'):t('Listo. Lo que quedó para después te lo vuelvo a preguntar.'))+'</p>'+
+    '<button type="button" class="rt-ok">'+esc(t('Cerrar'))+'</button>');cuerpo.querySelector('.rt-ok').onclick=function(){c.hidden=true}}
+  anticipo()}
  function ingresos(){var u=num(G('esc2-u').value),d=+G('esc2-m').value;
   return g.map(function(_,i){return ESC==='mes'?aUSD(INGM[i],i):F.ingreso_base+(ESC==='nuevo'&&i>=d?aUSD(u,i):0)})}
  function notaIng(){var n=G('esc2-n');if(!n)return;
@@ -879,22 +957,24 @@ function notaDup(c){var p=parDe(c.id);if(!p)return '';var o=p.a.id===c.id?p.b:p.
  return '<p class="nota">'+esc(p.codigo==='pago'?t('Ese pago ya lo tenía del mail. Cuento uno solo.'):t('Es el mismo gasto que {0} del {1}. Lo cuento una sola vez.',o.comercio||t('Sin nombre del comercio'),o.fecha?ddmmm(o.fecha):t('Sin fecha')))+'</p>'+
   '<button type="button" id="tk-dup" style="all:unset;display:block;width:100%;text-align:center;padding:4px 0 10px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer">'+t('Ver los dos')+' ›</button>'}
 function origenDe(x){return x.origen==='mail'?t('Pago leído del mail'):x.origen==='manual'?t('Cargado a mano'):t('Ticket')}
-function porQueDup(p){return p.certeza!=='segura'?t('Tienen el mismo monto y día, pero otro comercio. Por ahora cuento los dos.'):
+function porQueDup(p){return p.certeza!=='segura'?t('Tienen el mismo monto y día, pero otro comercio. Por ahora cuento los dos.')+' '+t('Si es el mismo, quedate con uno y borro el otro.'):
  p.codigo==='archivo'?t('Es la misma foto subida 2 veces. Cuento uno solo.'):p.codigo==='pago'?t('Ese pago ya lo tenía del mail. Cuento uno solo.'):
  p.codigo==='confirmado'?t('Me dijiste que es el mismo gasto. Cuento uno solo.'):t('Tienen el mismo comercio, monto y día. Cuento uno solo.')}
 function tituloDup(p){return p.certeza!=='segura'?t('¿Es el mismo gasto?'):p.codigo==='pago'?t('Esto parece cargado 2 veces'):t('Cargaste 2 veces el mismo gasto')}
 function pantallaPar(p){if(!p)return;var seg=p.certeza==='segura';
  var it=function(x){return '<div class="it"><div class="ic">'+(x.origen==='mail'?'✉️':'🧾')+'</div><div class="tx"><b>'+esc(x.comercio||t('Sin nombre del comercio'))+'</b><span>'+(x.fecha?ddmmm(x.fecha):t('Sin fecha'))+' · '+origenDe(x)+'</span>'+(p.sale===x.id?'<span class="det">'+t('No suma')+'</span>':'')+'</div><div class="mt">'+plata(x.total,x.moneda)+'</div></div>'};
  pantalla(t('Tickets'),tituloDup(p),'<div class="blanca lista" style="box-shadow:none">'+it(p.a)+it(p.b)+'</div><p class="nota">'+esc(porQueDup(p))+'</p>'+
-  (seg?'<button class="btn" id="dp-no" style="background:var(--ink)">'+t('No es un duplicado')+'</button>'
-      :'<button class="btn" id="dp-si">'+t('Sí, es el mismo')+'</button><button class="btn" id="dp-no" style="background:var(--ink)">'+t('No, son dos gastos')+'</button>'),
+  (seg?'<button class="btn" id="dp-borrar" data-cual="'+esc(p.sale||p.b.id)+'">'+t('Borrar el repetido')+'</button><button class="btn" id="dp-no" style="background:var(--ink)">'+t('No es un duplicado')+'</button>'
+      :'<button class="btn" data-cual="'+esc(p.b.id)+'" data-queda="'+esc(p.a.comercio||'')+'">'+esc(t('Quedarme con {0}',p.a.comercio||t('Sin nombre del comercio')))+'</button>'+
+       '<button class="btn" data-cual="'+esc(p.a.id)+'" data-queda="'+esc(p.b.comercio||'')+'">'+esc(t('Quedarme con {0}',p.b.comercio||t('Sin nombre del comercio')))+'</button>'+
+       '<button class="btn" id="dp-no" style="background:var(--ink)">'+t('No, son dos gastos')+'</button>'),
   function(){modo(false);pintarListas()});
  G('dp-no').addEventListener('click',function(){decidirPar(p,'distintos')});
- if(G('dp-si'))G('dp-si').addEventListener('click',function(){decidirPar(p,'iguales')})}
-function decidirPar(p,d){
- api('/api/rumbo/decidir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.a.id,con:p.b.id,decision:d})}).then(function(r){
+ [].forEach.call(G('tk-det').querySelectorAll('[data-cual]'),function(b){b.addEventListener('click',function(){decidirPar(p,'borrar',b.dataset.cual,b.dataset.queda)})})}
+function decidirPar(p,d,cual,queda){var cuerpo={id:p.a.id,con:p.b.id,decision:d};if(cual)cuerpo.cual=cual;
+ api('/api/rumbo/decidir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)}).then(function(r){
   if(!r.ok){aviso(r._st===409?t('Eso ya estaba resuelto.'):t('No pude guardarlo. Probá de nuevo en un rato.'));refrescar(pintarListas);return}
-  aviso(d==='iguales'?t('Listo, cuento uno solo.'):t('Listo, ahora cuento los dos.'));refrescar(pintarListas)
+  aviso(d==='borrar'?(queda?t('Listo, me quedé con {0}.',queda):t('Listo, borré el repetido.')):d==='iguales'?t('Listo, cuento uno solo.'):t('Listo, ahora cuento los dos.'));refrescar(pintarListas)
  }).catch(function(){aviso(t('No pude guardarlo. Probá de nuevo en un rato.'))})}
 function fila(c,click){var L=c.lectura||{},rp=rubroDe(c),dq=dondeQuedo(c);
  return '<div class="it" data-carga="'+esc(c.id)+'" style="cursor:pointer"><div class="ic">'+(rp?esc(rp.icono):'🧾')+'</div><div class="tx"><b>'+esc(L.comercio||t('Sin nombre del comercio'))+' ›</b><span>'+(L.fecha?ddmmm(L.fecha):t('Sin fecha'))+' · '+(rp?esc(rp.rubro):t('Falta el rubro'))+(click&&c.quien?t(' · subió {0}',esc(c.quien)):'')+'</span>'+(dq?'<span class="det">'+esc(dq)+'</span>':'')+'</div><div class="mt">'+plata(L.total,L.moneda)+'</div></div>'}
@@ -1211,7 +1291,7 @@ function pintarCoach(){CARA.src='coaches/'+CO.k+'.jpg';
   n.innerHTML='<svg class="co-escudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'+
    '<path d="M9 12l2 2 4-4"/></svg><span><b></b> <i></i></span>';
   n.querySelector('b').textContent=t('Tus datos son tuyos.');
-  n.querySelector('i').textContent=t('Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.')}
+  n.querySelector('i').textContent=t('Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo Coach no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo Coach; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.')}
  var cc=G('cc-cara');if(cc)cc.src=CARA.src;
  window.coachCabeceras();avisarCoach()}
 (function(){var s=document.createElement('script');s.src='coach-elegir.js?v='+Date.now();document.head.appendChild(s)})();

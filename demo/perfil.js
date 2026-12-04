@@ -21,7 +21,7 @@ var TR={en:{
  'Idioma':'Language','Notificaciones':'Notifications','{0} de {1} activadas':'{0} of {1} on',
  'Miembros del hogar':'Household members','Lucía y Martín':'Lucía and Martín',
  'Supuestos':'Assumptions','Dólar de referencia, valor del metro, inflación':'Reference dollar, cost per square meter, inflation',
- 'Ayuda':'Help','Preguntas cortas y cómo pensamos Rumbo':'Short questions and how we think about Rumbo',
+ 'Ayuda':'Help','Preguntas cortas y cómo pensamos Rumbo Coach':'Short questions and how we think about Rumbo Coach',
  '‹ Mi perfil':'‹ My profile',
  'El de tu celular: {0}':'Your phone’s language: {0}',
  'La app entera cambia de idioma. Lo que sale de tus datos, como comercios, rubros y notas de tu planilla, sigue en español.':'The whole app switches language. What comes from your data, like stores, categories and notes in your spreadsheet, stays in Spanish.',
@@ -53,7 +53,7 @@ var TR={en:{
  '¿De dónde salen los números?':'Where do the numbers come from?',
  'Acá son de ejemplo. En tu versión salen de tus resúmenes, tus tickets y lo que cargues.':'Here they are samples. In your version they come from your statements, your receipts and what you enter.',
  'De tu planilla, los resúmenes de tus tarjetas y el balance de tus inversiones.':'From your spreadsheet, your card statements and your investment balance.',
- 'Cómo pensamos Rumbo':'How we think about Rumbo','El método y de dónde sale, en la página de Rumbo':'The method and where it comes from, on the Rumbo website'
+ 'Cómo pensamos Rumbo Coach':'How we think about Rumbo Coach','El método y de dónde sale, en la página de Rumbo Coach':'The method and where it comes from, on the Rumbo Coach website'
 },pt:{
  'Inicio':'Início','Activos':'Ativos','Coach':'Coach','Mes':'Mês','Invertir':'Investir',
  'Activos y pasivos':'Ativos e passivos','A lo Padre Rico':'No estilo Pai Rico',
@@ -73,7 +73,7 @@ var TR={en:{
  'Idioma':'Idioma','Notificaciones':'Notificações','{0} de {1} activadas':'{0} de {1} ativadas',
  'Miembros del hogar':'Membros da casa','Lucía y Martín':'Lucía e Martín',
  'Supuestos':'Premissas','Dólar de referencia, valor del metro, inflación':'Dólar de referência, valor do metro, inflação',
- 'Ayuda':'Ajuda','Preguntas cortas y cómo pensamos Rumbo':'Perguntas curtas e como pensamos o Rumbo',
+ 'Ayuda':'Ajuda','Preguntas cortas y cómo pensamos Rumbo Coach':'Perguntas curtas e como pensamos o Rumbo Coach',
  '‹ Mi perfil':'‹ Meu perfil',
  'El de tu celular: {0}':'O do seu celular: {0}',
  'La app entera cambia de idioma. Lo que sale de tus datos, como comercios, rubros y notas de tu planilla, sigue en español.':'O app inteiro muda de idioma. O que vem dos seus dados, como lojas, categorias e notas da sua planilha, continua em espanhol.',
@@ -105,7 +105,7 @@ var TR={en:{
  '¿De dónde salen los números?':'De onde vêm os números?',
  'Acá son de ejemplo. En tu versión salen de tus resúmenes, tus tickets y lo que cargues.':'Aqui são de exemplo. Na sua versão vêm das suas faturas, dos seus recibos e do que você lançar.',
  'De tu planilla, los resúmenes de tus tarjetas y el balance de tus inversiones.':'Da sua planilha, das faturas dos seus cartões e do balanço dos seus investimentos.',
- 'Cómo pensamos Rumbo':'Como pensamos o Rumbo','El método y de dónde sale, en la página de Rumbo':'O método e de onde ele vem, no site do Rumbo'
+ 'Cómo pensamos Rumbo Coach':'Como pensamos o Rumbo Coach','El método y de dónde sale, en la página de Rumbo Coach':'O método e de onde ele vem, no site do Rumbo Coach'
 }};
 trSumar(TR);
 var t=window.t,traducir=window.traducir,lengua=window.tr.lengua;
@@ -158,6 +158,7 @@ var PINTAR={
     return fila(a[1],t(a[2]),t(a[3]),'<button type="button" class="llave" role="switch" data-av="'+a[0]+'" aria-checked="'+r[a[0]]+'" aria-label="'+esc(t(a[2]))+'"></button>')}).join(''))+
    '<p class="nota">'+esc(t('Todavía no llegan a tu celular: van a llegar con la app de iPhone. Lo que elijas ya queda guardado en este celular.'))+'</p>'},
  hogar:function(){
+  if(window.PuertaRumbo&&window.PuertaRumbo.hoja)return window.PuertaRumbo.hoja(cabeza);
   var HG=window.RUMBO&&window.RUMBO.hogar,MB=HG?HG.miembros:[{nombre:'Lucía',rol:'Administra el hogar'},{nombre:'Martín',rol:'Miembro'}];
   return cabeza('Miembros del hogar','Invitá a quien comparta los gastos de la casa.')+lista(MB.map(function(m){return fila(m.nombre[0],m.nombre,t(m.rol))}).join(''))+
    '<button type="button" class="btn gris" id="pf-inv">'+esc(t('Invitar con un link'))+'</button>'+
@@ -174,7 +175,7 @@ var PINTAR={
    ['¿Qué mide «Libertad»?','Qué parte de tus gastos pagan tus activos. Al 100%, vivís sin depender del sueldo.'],
    ['¿De dónde salen los números?',real?'De tu planilla, los resúmenes de tus tarjetas y el balance de tus inversiones.':'Acá son de ejemplo. En tu versión salen de tus resúmenes, tus tickets y lo que cargues.']];
   return cabeza('Ayuda')+lista(P.map(function(p){return '<details><summary>'+esc(t(p[0]))+'</summary><p>'+esc(t(p[1]))+'</p></details>'}).join(''))+
-   lista('<a class="it" href="'+LANDING+'" target="_blank" rel="noopener"><div class="ic">🧭</div><div class="tx"><b>'+esc(t('Cómo pensamos Rumbo'))+'</b><span>'+esc(t('El método y de dónde sale, en la página de Rumbo'))+'</span></div><div class="mt">↗</div></a>')}
+   lista('<a class="it" href="'+LANDING+'" target="_blank" rel="noopener"><div class="ic">🧭</div><div class="tx"><b>'+esc(t('Cómo pensamos Rumbo Coach'))+'</b><span>'+esc(t('El método y de dónde sale, en la página de Rumbo Coach'))+'</span></div><div class="mt">↗</div></a>')}
 };
 Object.keys(PINTAR).forEach(function(k){var d=document.createElement('div');d.dataset.h='p-'+k;d.className='pf';H.appendChild(d)});
 function caja(k){return H.querySelector('[data-h="p-'+k+'"]')}

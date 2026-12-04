@@ -1,6 +1,6 @@
  
 (function(){var F=[
-["Rumbo · prototipo · todos los números son de ejemplo","Rumbo · prototype · all numbers are examples","Rumbo · protótipo · todos os números são de exemplo"],
+["Rumbo Coach · prototipo · todos los números son de ejemplo","Rumbo Coach · prototype · all numbers are examples","Rumbo Coach · protótipo · todos os números são de exemplo"],
 ["Avisos","Alerts","Avisos"],
 ["Ocultar los valores","Hide amounts","Ocultar os valores"],
 ["Mostrar los valores","Show amounts","Mostrar os valores"],
@@ -35,7 +35,7 @@
 ["{0} de {1}","{0} of {1}","{0} de {1}"],
 ["EFMAMJJASOND","JFMAMJJASOND","JFMAMJJASOND"],
 ["E","J","J"],
-["En este ejemplo el coach no está conectado. En tu Rumbo contesta con tus propios números.","In this example the coach isn't connected. In your Rumbo it answers with your own numbers.","Neste exemplo o coach não está conectado. No seu Rumbo ele responde com os seus próprios números."],
+["En este ejemplo el coach no está conectado. En tu Rumbo Coach contesta con tus propios números.","In this example the coach isn't connected. In your Rumbo Coach it answers with your own numbers.","Neste exemplo o coach não está conectado. No seu Rumbo Coach ele responde com os seus próprios números."],
 ["En la app real te contesto con tus números y te digo de dónde salen. Esto es un ejemplo.","In the real app I answer with your numbers and tell you where they come from. This is an example.","No app real eu respondo com os seus números e digo de onde eles saem. Isto é um exemplo."],
 ["Preguntaste vos · recién","You asked · just now","Você perguntou · agora"],
 ["¿Puedo cambiar el auto este año?","Can I get a new car this year?","Posso trocar de carro este ano?"],

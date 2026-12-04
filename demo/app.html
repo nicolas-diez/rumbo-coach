@@ -6,10 +6,10 @@
 <script> 
 ['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
 document.addEventListener('touchmove',function(ev){if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{passive:false});</script>
-<title>Rumbo</title>
+<title>Rumbo Coach</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rumbo">
+<meta name="apple-mobile-web-app-title" content="Rumbo Coach">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#22264B">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -169,7 +169,7 @@ header{padding-left:58px!important;min-height:66px}
 [data-tema="oscuro"] .dock{background:rgba(28,32,50,.78);border-color:rgba(255,255,255,.14)}
 [data-tema="oscuro"] .seg{background:rgba(255,255,255,.08)}
 [data-tema="oscuro"] .bal tr.tot td{border-top-color:var(--ink)}
-.refr{all:unset;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;border:1.5px solid var(--ink3);color:var(--ink2);font-size:17px;cursor:pointer}
+.refr{all:unset;box-sizing:border-box;flex:0 0 34px;align-self:center;width:34px;height:34px;min-height:34px;max-height:34px;aspect-ratio:1;border-radius:50%;display:inline-grid;place-items:center;line-height:1;border:1.5px solid var(--ink3);color:var(--ink2);font-size:17px;cursor:pointer}
 .refr.gira2{animation:vuelta .7s linear}
 .refr.gira3{animation:vuelta 1s linear infinite;opacity:.7}
 @keyframes vuelta{to{transform:rotate(360deg)}}
@@ -188,6 +188,9 @@ header{padding-left:58px!important;min-height:66px}
 .tresm .num{font-size:24px;white-space:nowrap;margin:4px 0 0}
 
 .aviso{padding-top:calc(7px + env(safe-area-inset-top))!important}
+
+.sin-aviso{padding-top:env(safe-area-inset-top)}
+.sin-aviso .yo,.sin-aviso .camp{top:calc(env(safe-area-inset-top) + 20px)}
 .evo{padding:6px 0 4px;border-top:1px dashed var(--linea)}.evo .evt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
 .evo .meses{height:120px}.evo .meses u{text-decoration:none;font-size:10.5px;font-weight:700;color:var(--accent)}
 .evo .nota{margin:6px 0 4px}
@@ -345,7 +348,7 @@ header{padding-right:112px!important}
 <body>
 
 <script>if(1)document.documentElement.classList.add('cargando')</script>
-<div class="aviso">Rumbo · prototipo · todos los números son de ejemplo</div>
+<div class="aviso">Rumbo Coach · prototipo · todos los números son de ejemplo</div>
 <div class="yo" id="yo" aria-label="Tu perfil">L</div>
 <div class="camp" id="camp" aria-label="Avisos" data-tr-aria>🔔<b>3</b></div>
 <div class="camp ojo" id="ojo" role="button" aria-label="Ocultar los valores" data-tr-aria><svg viewBox="0 0 24 24"><path class="ab" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle class="ab" cx="12" cy="12" r="3"/><path class="ce" d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.7M6.2 7.6C3.8 9.4 2.5 12 2.5 12S6 18 12 18c1.3 0 2.5-.3 3.6-.7"/></svg></div>
@@ -476,7 +479,7 @@ header{padding-right:112px!important}
    <div class="it" data-p="idioma"><div class="ic">🌐</div><div class="tx"><b data-tr>Idioma</b><span id="pf-s-idioma">Español</span></div><div class="mt">›</div></div>
    <div class="it" data-p="notif"><div class="ic">🔔</div><div class="tx"><b data-tr>Notificaciones</b><span id="pf-s-notif"></span></div><div class="mt">›</div></div>
    <div class="it" data-p="hogar"><div class="ic">👥</div><div class="tx"><b data-tr>Miembros del hogar</b><span data-tr>Lucía y Martín</span></div><div class="mt">›</div></div>
-   <div class="it" data-p="ayuda"><div class="ic">💬</div><div class="tx"><b data-tr>Ayuda</b><span data-tr>Preguntas cortas y cómo pensamos Rumbo</span></div><div class="mt">›</div></div>
+   <div class="it" data-p="ayuda"><div class="ic">💬</div><div class="tx"><b data-tr>Ayuda</b><span data-tr>Preguntas cortas y cómo pensamos Rumbo Coach</span></div><div class="mt">›</div></div>
   </div></div>
  <div data-h="anotar"><h3 data-tr>Cargá un gasto o un ingreso</h3><p data-tr>Contalo como te salga, uno o varios juntos. Lo ordeno yo y te muestro qué entendí antes de guardar.</p>
   <label data-tr>Qué pasó<textarea id="cg-t" placeholder="Ej.: ayer 18 mil en la verdulería en efectivo, 45 mil de nafta con la Visa, y me devolvieron 30 mil del asado" data-tr-ph></textarea></label>
@@ -512,7 +515,7 @@ var DEMO=true;
 if(DEMO){REAL=true;(function(f){window.fetch=function(u,o){
  var url=String(u&&u.url||u),coach=/\/api\/rumbo\/coach/.test(url)&&o&&o.method==='POST';
  if(/\/api\//.test(url))return Promise.resolve(new Response(JSON.stringify(coach?{ok:true,demo:true,fuentes:[],
-   texto:t('En este ejemplo el coach no está conectado. En tu Rumbo contesta con tus propios números.')}
+   texto:t('En este ejemplo el coach no está conectado. En tu Rumbo Coach contesta con tus propios números.')}
    :{ok:false,demo:true}),
    {status:200,headers:{'Content-Type':'application/json'}}));
  return f.apply(this,arguments)}})(window.fetch);
@@ -545,7 +548,9 @@ idioma();
 var V='?v='+Date.now();
 var IDIOMA_JS=['idioma.js','tr-pre.js','tr-post.js','tr-demo.js'];
 document.write(IDIOMA_JS.map(function(f){return '<script src="'+f+V+'"><\/script>'}).join(''));
-if(REAL)document.write('<script src="'+DATOS_JS+V+'"><\/script><script src="real-pre.js'+V+'"><\/script>');
+var DATOS_APP=false;
+if(REAL&&!DEMO&&window.RUMBO_DATOS_TXT){try{(0,eval)(window.RUMBO_DATOS_TXT);DATOS_APP=!!window.RUMBO}catch(e){}}
+if(REAL)document.write((DATOS_APP?'':'<script src="'+DATOS_JS+V+'"><\/script>')+'<script src="real-pre.js'+V+'"><\/script>');
 </script>
 <script>
 function ver(v){
@@ -762,5 +767,7 @@ window.addEventListener('load',listo);
 </script>
 
 <script>document.write('<script src="perfil.js'+V+'"><\/script>')</script>
+
+<script>if(window.Capacitor)document.write(['gmail-filtro-datos.js','gmail-conector.js','gmail-boton.js'].map(function(f){return '<script src="'+f+V+'"><\/script>'}).join(''))</script>
 </body>
 </html>
