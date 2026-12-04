@@ -466,4 +466,11 @@
 ["Elegí una pregunta para ver un ejemplo de respuesta.","Pick a question to see a sample answer.","Escolha uma pergunta para ver um exemplo de resposta."]
 ],en={},pt={};
 F.forEach(function(r){en[r[0]]=r[1];pt[r[0]]=r[2]});
-trSumar({en:en,pt:pt})})();
+trSumar({en:en,pt:pt});
+if(!window.t||window.tr.lengua()==='es')return;
+function uno(e){if(e&&e.textContent.trim())e.textContent=t(e.textContent.trim())}
+[].forEach.call(document.querySelectorAll('[data-tr-aria]'),function(e){e.setAttribute('aria-label',t(e.getAttribute('aria-label')))});
+[].forEach.call(document.querySelectorAll('[data-tr-ph]'),function(e){e.placeholder=t(e.placeholder)});
+['mon-t','m2-f','m2-d','esc-m','esc-t','resp'].forEach(function(i){uno(document.getElementById(i))});
+['.aviso','#v-inv .refr-t'].forEach(function(s){uno(document.querySelector(s))});
+var tira=document.querySelector('#v-inicio .tira');if(tira)uno(tira.nextElementSibling)})();

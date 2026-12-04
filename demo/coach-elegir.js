@@ -45,6 +45,21 @@
     "background:linear-gradient(135deg,#F08A2F,#D9452B);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(217,69,43,.4)}" +
     "#ce .elegir.ya{background:rgba(255,255,255,.14);box-shadow:none}" +
     "#ce.elegido .fig.ce-centro img{animation:ce-salto .5s ease-out}" +
+    "#ce.entra{animation:ce-fundido .55s ease-out both}" +
+    "#ce.entra .fig.ce-centro img{animation:ce-aparece 1s cubic-bezier(.2,.8,.2,1) both,ce-respira 3.2s ease-in-out 1s infinite}" +
+    "#ce.entra .fig.izq img,#ce.entra .fig.der img{animation:ce-fundido .9s .35s both}" +
+    "#ce.entra .ficha,#ce.entra .caritas,#ce.entra .elegir{animation:ce-sube .7s .45s cubic-bezier(.2,.8,.2,1) both}" +
+    "#ce.sale{animation:ce-sale .32s ease-in forwards}" +
+    "#ce .ce-chispa{position:absolute;z-index:4;color:#F6C445;pointer-events:none;line-height:1;" +
+    "text-shadow:0 0 8px #F08A2F,0 0 18px #F6C445;animation:ce-chispa 1.3s ease-out forwards}" +
+    "@keyframes ce-fundido{from{opacity:0}to{opacity:1}}" +
+    "@keyframes ce-aparece{0%{opacity:0;transform:scale(.35) translateY(40px);filter:blur(10px) brightness(2.4)}" +
+    "55%{opacity:1;transform:scale(1.06);filter:blur(0) brightness(1.5)}100%{transform:none;filter:none}}" +
+    "@keyframes ce-sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}" +
+    "@keyframes ce-sale{to{opacity:0;transform:scale(1.04)}}" +
+    "@keyframes ce-chispa{0%{opacity:0;transform:scale(.2) rotate(0)}25%{opacity:1;transform:scale(1.25) rotate(45deg)}" +
+    "100%{opacity:0;transform:translateY(-46px) scale(.3) rotate(150deg)}}" +
+    "@media (prefers-reduced-motion:reduce){#ce.entra,#ce.entra *,#ce.sale{animation:none!important}#ce .ce-chispa{display:none}}" +
     "@keyframes ce-respira{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.012)}}" +
     "@keyframes ce-sombra{0%,100%{opacity:.9;transform:translateX(-50%) scale(1)}50%{opacity:.6;transform:translateX(-50%) scale(.9)}}" +
     "@keyframes ce-salto{0%{transform:translateY(0)}40%{transform:translateY(-26px) scale(1.04)}100%{transform:translateY(0)}}" +
@@ -107,7 +122,9 @@
       b.type = "button";
       b.setAttribute("aria-label", c.n);
       b.innerHTML = '<img alt="">';
-      b.querySelector("img").src = "coaches/" + c.k + ".jpg";
+      var mini = b.querySelector("img");
+      mini.onerror = function () { mini.onerror = null; mini.src = "coaches/" + c.k + ".jpg?r=" + Date.now(); };   
+      mini.src = "coaches/" + c.k + ".jpg";
       b.addEventListener("click", function () { ir(i); });
       car.appendChild(b);
     });
@@ -130,10 +147,27 @@
     el.textContent = es ? c.n + " es tu coach" : "Elegir a " + c.n;
     el.classList.toggle("ya", !!es);
   }
+  function chispas(n, cerca) {
+    var esc = raiz.querySelector(".escena");
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("span");
+      s.className = "ce-chispa";
+      s.textContent = Math.random() < 0.7 ? "✦" : "✧";
+      var x = cerca ? 30 + Math.random() * 40 : 8 + Math.random() * 84;
+      var y = cerca ? 15 + Math.random() * 60 : 5 + Math.random() * 85;
+      s.style.left = x + "%";
+      s.style.top = y + "%";
+      s.style.fontSize = (10 + Math.random() * 16) + "px";
+      s.style.animationDelay = (Math.random() * 0.6) + "s";
+      esc.appendChild(s);
+      setTimeout(function (el) { return function () { el.remove(); }; }(s), 2100);
+    }
+  }
   function elegir() {
     var c = lista[idx];
     if (actual && actual.k === c.k) { cerrar(); return; }
     actual = c;
+    chispas(16, true);
     raiz.classList.add("elegido");
     ir(idx);
     setTimeout(function () {
@@ -143,8 +177,13 @@
     }, 520);
   }
   function cerrar() {
-    raiz.classList.remove("on");
-    document.body.style.overflow = "";
+    if (!raiz.classList.contains("on") || raiz.classList.contains("sale")) return;
+    raiz.classList.remove("entra");
+    raiz.classList.add("sale");
+    setTimeout(function () {
+      raiz.classList.remove("on", "sale");
+      document.body.style.overflow = "";
+    }, 320);
   }
   window.RumboElegirCoach = function (coaches, act, cb) {
     if (!raiz) armar();
@@ -155,7 +194,10 @@
     var i = 0;
     lista.forEach(function (c, j) { if (actual && c.k === actual.k) i = j; });
     ir(i);
-    raiz.classList.add("on");
+    raiz.classList.remove("sale");
+    raiz.classList.add("on", "entra");
+    chispas(22, false);
+    setTimeout(function () { raiz.classList.remove("entra"); }, 1300);
     document.body.style.overflow = "hidden";
   };
 })();

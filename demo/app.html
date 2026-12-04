@@ -543,10 +543,6 @@ document.write(IDIOMA_JS.map(function(f){return '<script src="'+f+V+'"><\/script
 if(REAL)document.write('<script src="'+DATOS_JS+V+'"><\/script><script src="real-pre.js'+V+'"><\/script>');
 </script>
 <script>
-document.querySelectorAll('[data-tr-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('aria-label')))});
-document.querySelectorAll('[data-tr-ph]').forEach(function(e){e.placeholder=t(e.placeholder)});
-['mon-t','m2-f','m2-d','esc-m','esc-t','resp'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=t(e.textContent)});
-if(!REAL)['.aviso','.refr-t'].forEach(function(s){var e=document.querySelector(s);if(e)e.textContent=t(e.textContent)});
 function ver(v){
  document.querySelectorAll('.dock button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
  document.querySelectorAll('.vista').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
@@ -690,7 +686,7 @@ function colchon(k){var c=ficha('Colchón'),d=COL[k]||COL.liq;if(!c)return;
  [].forEach.call(c.querySelectorAll('[data-col]'),function(b){b.classList.toggle('on',b.dataset.col===k)});
  try{localStorage.setItem('rumbo-colchon',k)}catch(e){}}
 dorsos();colchon(colGuardado());
-var notaT=tira.nextElementSibling,notaTxt=t(notaT.textContent),sup=false;notaT.textContent=notaTxt;
+var notaT=tira.nextElementSibling,notaTxt=notaT.textContent,sup=false;
 function clave(c){var e=c.querySelector('.et');return (e._es||e.textContent).split(/[ ,·]/)[0]}
 function ordenAplicar(){try{JSON.parse(localStorage.getItem('rumbo-orden')||'[]').forEach(function(k){var c=ficha(k);if(c)tira.appendChild(c)})}catch(e){}}
 function ordenar(si){tira.classList.toggle('orden',si);

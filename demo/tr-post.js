@@ -226,10 +226,13 @@ trSumar({en:{
 'el cercano':'the friendly one','Te explica todo simple, un paso por vez.':'He explains everything simply, one step at a time.','la entrenadora':'the trainer','Pone a prueba tus ideas con datos.':'She tests your ideas with data.',
 'la optimista':'the optimist','Te empuja hacia tus metas, siempre con freno.':'She pushes you toward your goals, always with brakes.','el analista':'the analyst','Te muestra el dato que más dice y vos decidís.':'He shows you the most telling number and you decide.',
 'Elegí tu coach':'Choose your coach','Cambia cómo te habla. Tus números son los mismos.':'It changes how they talk to you. Your numbers stay the same.',
-'Tu coach es {0}. Mantené apretada la cara para cambiarlo.':'Your coach is {0}. Press and hold the face to change it.','Te acompaña {0}, {1}. Mantené apretada su cara para cambiar de coach. ':'{0}, {1}, is with you. Press and hold their face to change coaches. ',
+'Tu coach es {0}. Mantené apretada la cara para cambiarlo.':'Your coach is {0}. Press and hold the face to change it.',
 'Seguir la conversación ›':'Continue the conversation ›',
 'No pudimos conectar con {0}.':'We couldn\'t connect to {0}.',' Lo que ves es del {0}.':' What you see is from {0}.','No pudimos {0}. ':'We couldn\'t {0}. ','Lo que ves es del {0}.':'What you see is from {0}.',
-'Probar de nuevo':'Try again',
+'Probar de nuevo':'Try again','Tu coach · {0}':'Your coach · {0}',
+'Auto: nafta y peajes':'Car: gas and tolls','Casa, chicos y otros':'Home, kids and other','Delivery':'Delivery','Donaciones':'Donations','Impuestos y comisiones':'Taxes and fees',
+'Indumentaria y moda':'Clothing and fashion','Internet y celular':'Internet and phone','Restaurantes y cafés':'Restaurants and cafes','Salud y farmacia':'Health and pharmacy','Seguros':'Insurance',
+'Supermercado y carnicería':'Groceries and butcher','Suscripciones y apps':'Subscriptions and apps','Uber, Cabify y transporte':'Uber, Cabify and transportation','Viajes':'Travel',
 },pt:{
 'Probar un precio':'Testar um preço','Tenés {0}. Poné un precio por acción y mirá cuánto valdrían.':'Você tem {0}. Coloque um preço por ação e veja quanto valeriam.',
 '{0} acciones':'{0} ações','Precio por acción, en dólares':'Preço por ação, em dólares','Valdrían':'Valeriam',
@@ -457,10 +460,13 @@ trSumar({en:{
 'el cercano':'o próximo','Te explica todo simple, un paso por vez.':'Explica tudo de forma simples, um passo de cada vez.','la entrenadora':'a treinadora','Pone a prueba tus ideas con datos.':'Põe suas ideias à prova com dados.',
 'la optimista':'a otimista','Te empuja hacia tus metas, siempre con freno.':'Empurra você rumo às suas metas, sempre com freio.','el analista':'o analista','Te muestra el dato que más dice y vos decidís.':'Mostra o dado que mais diz e você decide.',
 'Elegí tu coach':'Escolha seu coach','Cambia cómo te habla. Tus números son los mismos.':'Muda como ele fala com você. Seus números são os mesmos.',
-'Tu coach es {0}. Mantené apretada la cara para cambiarlo.':'Seu coach é {0}. Mantenha o rosto pressionado para trocar.','Te acompaña {0}, {1}. Mantené apretada su cara para cambiar de coach. ':'Quem acompanha você é {0}, {1}. Mantenha o rosto pressionado para trocar de coach. ',
+'Tu coach es {0}. Mantené apretada la cara para cambiarlo.':'Seu coach é {0}. Mantenha o rosto pressionado para trocar.',
 'Seguir la conversación ›':'Continuar a conversa ›',
 'No pudimos conectar con {0}.':'Não conseguimos conectar com {0}.',' Lo que ves es del {0}.':' O que você vê é de {0}.','No pudimos {0}. ':'Não conseguimos {0}. ','Lo que ves es del {0}.':'O que você vê é de {0}.',
-'Probar de nuevo':'Tentar de novo',
+'Probar de nuevo':'Tentar de novo','Tu coach · {0}':'Seu coach · {0}',
+'Auto: nafta y peajes':'Carro: gasolina e pedágios','Casa, chicos y otros':'Casa, filhos e outros','Delivery':'Delivery','Donaciones':'Doações','Impuestos y comisiones':'Impostos e tarifas',
+'Indumentaria y moda':'Roupas e moda','Internet y celular':'Internet e celular','Restaurantes y cafés':'Restaurantes e cafés','Salud y farmacia':'Saúde e farmácia','Seguros':'Seguros',
+'Supermercado y carnicería':'Supermercado e açougue','Suscripciones y apps':'Assinaturas e apps','Uber, Cabify y transporte':'Uber, Cabify e transporte','Viajes':'Viagens',
 }});
 trSumar({en:{
 'Ver el reintegro ›':'See the refund ›','Ver los {0} reintegros ›':'See the {0} refunds ›','Ocultar el detalle':'Hide the details',
@@ -492,4 +498,15 @@ trSumar({en:{
 '💡 1 oportunidad':'💡 1 oportunidade','💡 {0} oportunidades':'💡 {0} oportunidades',
 'Abrir el análisis':'Abrir a análise','Plegar el análisis':'Recolher a análise',
 'Tu coach miró {0} y tiene algo nuevo':'Seu coach olhou {0} e encontrou algo novo'
+}});
+trSumar({en:{
+'Tus datos son tuyos.':'Your data is yours.',
+'Contesto solo con lo que cargaste en Rumbo: tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá, en privado.':'I only answer with what you added to Rumbo: your cards, your accounts and your spreadsheet. Your conversations stay saved here, privately.',
+'Mantené apretada mi cara para elegir otro coach.':'Press and hold my face to pick another coach.',
+'Cerrar':'Close'
+},pt:{
+'Tus datos son tuyos.':'Seus dados são seus.',
+'Contesto solo con lo que cargaste en Rumbo: tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá, en privado.':'Respondo só com o que você lançou no Rumbo: seus cartões, suas contas e sua planilha. Suas conversas ficam salvas aqui, em privado.',
+'Mantené apretada mi cara para elegir otro coach.':'Mantenha meu rosto pressionado para escolher outro coach.',
+'Cerrar':'Fechar'
 }});
