@@ -24,7 +24,7 @@ var TR={en:{
  'Ayuda':'Help','Preguntas cortas y cómo pensamos Rumbo':'Short questions and how we think about Rumbo',
  '‹ Mi perfil':'‹ My profile',
  'El de tu celular: {0}':'Your phone’s language: {0}',
- 'En inglés y portugués ya cambian el menú de abajo, los títulos de cada pantalla y Mi perfil. El resto sigue en español.':'In English and Portuguese, the bottom menu, the screen titles and My profile are already translated. The rest is still in Spanish.',
+ 'La app entera cambia de idioma. Lo que sale de tus datos, como comercios, rubros y notas de tu planilla, sigue en español.':'The whole app switches language. What comes from your data, like stores, categories and notes in your spreadsheet, stays in Spanish.',
  'Tus metas todavía se leen en español.':'Your goals are still shown in Spanish.',
  'Elegí qué avisos querés recibir.':'Choose which alerts you want to get.',
  'Vencimientos de tarjeta':'Card due dates','Antes de que venza cada tarjeta':'Before each card is due',
@@ -76,7 +76,7 @@ var TR={en:{
  'Ayuda':'Ajuda','Preguntas cortas y cómo pensamos Rumbo':'Perguntas curtas e como pensamos o Rumbo',
  '‹ Mi perfil':'‹ Meu perfil',
  'El de tu celular: {0}':'O do seu celular: {0}',
- 'En inglés y portugués ya cambian el menú de abajo, los títulos de cada pantalla y Mi perfil. El resto sigue en español.':'Em inglês e português já mudam o menu de baixo, os títulos de cada tela e Meu perfil. O resto continua em espanhol.',
+ 'La app entera cambia de idioma. Lo que sale de tus datos, como comercios, rubros y notas de tu planilla, sigue en español.':'O app inteiro muda de idioma. O que vem dos seus dados, como lojas, categorias e notas da sua planilha, continua em espanhol.',
  'Tus metas todavía se leen en español.':'Suas metas ainda aparecem em espanhol.',
  'Elegí qué avisos querés recibir.':'Escolha quais avisos você quer receber.',
  'Vencimientos de tarjeta':'Vencimentos do cartão','Antes de que venza cada tarjeta':'Antes de cada cartão vencer',
@@ -149,7 +149,7 @@ function supuestos(){var RU=window.REAL&&window.RUMBO||null,v=G('m2-v'),e=RU&&RU
 var PINTAR={
  idioma:function(){var el=idiomaElegido(),ops=[['auto',t('Automático'),t('El de tu celular: {0}',IDIOMAS[idiomaDelCelular()])],['es','Español'],['en','English'],['pt','Português']];
   return cabeza('Idioma')+lista(ops.map(function(o){return '<div class="it" data-idi="'+o[0]+'" role="button" aria-pressed="'+(o[0]===el)+'"><div class="tx"><b>'+esc(o[1])+'</b>'+(o[2]?'<span>'+esc(o[2])+'</span>':'')+'</div><div class="mt tilde">'+(o[0]===el?'✓':'')+'</div></div>'}).join(''))+
-   '<p class="nota">'+esc(t('En inglés y portugués ya cambian el menú de abajo, los títulos de cada pantalla y Mi perfil. El resto sigue en español.'))+'</p>'},
+   '<p class="nota">'+esc(t('La app entera cambia de idioma. Lo que sale de tus datos, como comercios, rubros y notas de tu planilla, sigue en español.'))+'</p>'},
  metas:function(){var v=G('v-metas'),c=document.createElement('div');c.innerHTML=v?v.innerHTML:'';
   var h=c.querySelector('header');if(h)h.remove();[].forEach.call(c.querySelectorAll('.ej'),function(x){x.remove()});
   return cabeza('Tus metas',lengua()==='es'?'':'Tus metas todavía se leen en español.')+'<div class="pf-metas">'+c.innerHTML+'</div>'},

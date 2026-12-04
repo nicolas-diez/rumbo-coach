@@ -554,3 +554,15 @@ trSumar({en:{
  'Rumbo · ejemplo con una familia inventada':'Rumbo · exemplo com uma família inventada',
  'Rumbo · tus números reales, a {0}':'Rumbo · seus números reais, até {0}'
 }});
+
+trSumar({en:{
+ 'Sin cambios, los ahorros alcanzan todo el año.':'With no changes, savings last the whole year.',
+ 'Bonos en IOL':'Bonds at IOL',
+ 'Si viajás, lo que tengas anotado puede convenir comprarlo allá':'If you travel, what you have on your list may be cheaper there',
+ 'Hoy no conviene: una cuota nueva acorta el colchón de 15 a 12 meses. Si esperan a marzo, entra en la regla del 30%.':'Not a good idea today: a new installment shortens the cushion from 15 to 12 months. If you wait until March, it fits the 30% rule.'
+},pt:{
+ 'Sin cambios, los ahorros alcanzan todo el año.':'Sem mudanças, as economias duram o ano todo.',
+ 'Bonos en IOL':'Títulos na IOL',
+ 'Si viajás, lo que tengas anotado puede convenir comprarlo allá':'Se você viajar, pode valer a pena comprar lá o que tiver anotado',
+ 'Hoy no conviene: una cuota nueva acorta el colchón de 15 a 12 meses. Si esperan a marzo, entra en la regla del 30%.':'Hoje não convém: uma parcela nova encurta a reserva de 15 para 12 meses. Se esperarem até março, entra na regra dos 30%.'
+}});
