@@ -2,7 +2,7 @@
 
 Página de presentación de **Rumbo**, una app de finanzas personales para llevar el control de gastos sin planilla, ver qué parte de tus gastos ya cubre lo que tenés y avanzar, nivel por nivel, hacia tu libertad económica.
 
-**Verla:** https://nicolas-diez.github.io/rumbo-finanzas-personales/
+**Verla:** https://nicolas-diez.github.io/rumbo-coach/
 
 ## Qué hay acá
 
