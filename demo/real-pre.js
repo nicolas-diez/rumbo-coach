@@ -88,7 +88,7 @@ R('v-inicio',`
 </div>
 <p class="nota" id="tj-n">${t('Deslizá para ver las tarjetas. Mantené apretada una para ordenarlas.')}</p>
 <div class="coach">
- <span class="et">${t('Tu coach · {0}',mUC)}</span>
+ <span class="et" data-coach-mes="${mUC}">${t('Tu coach · {0}',mUC)}</span>
  <p>${t(RU.ingresos[UC]<RU.egresos[UC]?'{0} cerró en rojo: entraron {1} y salieron {2}.':'{0} cerró en verde: entraron {1} y salieron {2}.',cap(mUC),U(RU.ingresos[UC]),N(RU.egresos[UC]))} ${RU.rojo>0?t('Desde {0}, el ahorro pone unos {1} por mes.',mesN(RU.rojo_desde),U(RU.rojo)):t('Desde {0}, quedan unos {1} por mes.',mesN(RU.rojo_desde),U(-RU.rojo))}</p>
  <div class="pasos">
   ${INV?`<div><b>1.</b> ${t(invRend<0?'Lo invertido pierde {0}% en el año ({1}USD {2}).':'Lo invertido gana {0}% en el año ({1}USD {2}).',dc(invRend*100,1),invRes<0?'− ':'+ ',fm(invRes))} ${TXT.coachInv}</div>`:''}

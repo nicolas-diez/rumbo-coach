@@ -89,8 +89,8 @@ trSumar({en:{
 'Lo que pagás en pesos te sale casi lo mismo en dólares que en {0}.':'What you pay in pesos costs you almost the same in dollars as in {0}.',
 'Lo que pagás en pesos te sale, en promedio, {0} más caro en dólares que en {1}.':'What you pay in pesos costs you, on average, {0} more in dollars than in {1}.',
 'Lo que pagás en pesos te sale, en promedio, {0} más barato en dólares que en {1}.':'What you pay in pesos costs you, on average, {0} less in dollars than in {1}.',
-'Inflación y dólar':'Inflation and dollar','Mercado':'Market','Plan del año':'Plan for the year','Ingresos':'Income','Sigo buscando':'Still looking','Sigue igual':'Stays the same',
-'Con ingreso nuevo':'With new income','Desde':'From','Dólares por mes':'Dollars a month','La indemnización alcanza':'The severance lasts','Tus ahorros líquidos alcanzan':'Your liquid savings last',
+'Mercado':'Market','Plan del año':'Plan for the year','Ingresos':'Income','Sigue igual':'Stays the same',
+'Desde':'From','La indemnización alcanza':'The severance lasts','Tus ahorros líquidos alcanzan':'Your liquid savings last',
 'Todo {0}':'All of {0}','Hasta {0}':'Until {0}','Son {0} mes':'That\'s {0} month','Son {0} meses':'That\'s {0} months',' contando desde {0}':' counting from {0}',
 '. En {0} de {1} ya no cubre el mes.':'. In {0} {1} it no longer covers the month.','Usás {0} hasta que empieza el ingreso. ':'You use {0} until the income starts. ',
 'Desde {0} entra más de lo que sale y te quedan {1} de la indemnización.':'From {0} more comes in than goes out, and you have {1} of the severance left.',
@@ -102,7 +102,7 @@ trSumar({en:{
 '. Le suma lo que cambia por inflación y dólar':'. It adds what changes with inflation and the dollar','lo que espera el mercado':'what the market expects',
 ' y los cambios que ya se saben. La cuenta de cada mes, abajo.':' and the changes already known. Each month\'s math is below.',
 'Lo que queda de cada mes sobre lo que entra, con la opción elegida arriba.':'What\'s left each month as a share of what comes in, with the option chosen above.',
-' Sin un ingreso nuevo, todos los meses dan negativo.':' Without new income, every month is negative.',
+
 'Se guarda solo el 1 de enero, tal como esté este forecast ese día. Desde ahí, cada mes ves cuánto se aparta.':'It\'s saved automatically on January 1, as this forecast stands that day. From then on, each month you see how far it drifts.',
 'por inflación y dólar':'from inflation and the dollar','por cambios que se sumaron':'from changes that were added','por lo que ya gastaste':'from what you already spent',
 'Guardado el {0} de {1}: {2}. ':'Saved on {1} {0}: {2}. ','Hoy se prevé lo mismo.':'Today the forecast is the same.','Hoy se prevé {0}, USD {1} más':'Today the forecast is {0}, USD {1} more',
@@ -230,7 +230,7 @@ trSumar({en:{
 'Seguir la conversación ›':'Continue the conversation ›',
 'No pudimos conectar con {0}.':'We couldn\'t connect to {0}.',' Lo que ves es del {0}.':' What you see is from {0}.','No pudimos {0}. ':'We couldn\'t {0}. ','Lo que ves es del {0}.':'What you see is from {0}.',
 'Probar de nuevo':'Try again','Tu coach · {0}':'Your coach · {0}',
-'Auto: nafta y peajes':'Car: gas and tolls','Casa, chicos y otros':'Home, kids and other','Delivery':'Delivery','Donaciones':'Donations','Impuestos y comisiones':'Taxes and fees',
+'Auto: nafta y peajes':'Car: gas and tolls','Delivery':'Delivery','Donaciones':'Donations','Impuestos y comisiones':'Taxes and fees',
 'Indumentaria y moda':'Clothing and fashion','Internet y celular':'Internet and phone','Restaurantes y cafés':'Restaurants and cafes','Salud y farmacia':'Health and pharmacy','Seguros':'Insurance',
 'Supermercado y carnicería':'Groceries and butcher','Suscripciones y apps':'Subscriptions and apps','Uber, Cabify y transporte':'Uber, Cabify and transportation','Viajes':'Travel',
 },pt:{
@@ -323,8 +323,8 @@ trSumar({en:{
 'Lo que pagás en pesos te sale casi lo mismo en dólares que en {0}.':'O que você paga em pesos custa quase o mesmo em dólares que em {0}.',
 'Lo que pagás en pesos te sale, en promedio, {0} más caro en dólares que en {1}.':'O que você paga em pesos custa, em média, {0} mais caro em dólares que em {1}.',
 'Lo que pagás en pesos te sale, en promedio, {0} más barato en dólares que en {1}.':'O que você paga em pesos custa, em média, {0} mais barato em dólares que em {1}.',
-'Inflación y dólar':'Inflação e dólar','Mercado':'Mercado','Plan del año':'Plano do ano','Ingresos':'Receitas','Sigo buscando':'Sigo procurando','Sigue igual':'Continua igual',
-'Con ingreso nuevo':'Com nova renda','Desde':'A partir de','Dólares por mes':'Dólares por mês','La indemnización alcanza':'A indenização dura','Tus ahorros líquidos alcanzan':'Sua poupança líquida dura',
+'Mercado':'Mercado','Plan del año':'Plano do ano','Ingresos':'Receitas','Sigue igual':'Continua igual',
+'Desde':'A partir de','La indemnización alcanza':'A indenização dura','Tus ahorros líquidos alcanzan':'Sua poupança líquida dura',
 'Todo {0}':'Todo {0}','Hasta {0}':'Até {0}','Son {0} mes':'São {0} mês','Son {0} meses':'São {0} meses',' contando desde {0}':' contando a partir de {0}',
 '. En {0} de {1} ya no cubre el mes.':'. Em {0} de {1} já não cobre o mês.','Usás {0} hasta que empieza el ingreso. ':'Você usa {0} até a renda começar. ',
 'Desde {0} entra más de lo que sale y te quedan {1} de la indemnización.':'A partir de {0} entra mais do que sai e sobram {1} da indenização.',
@@ -336,7 +336,7 @@ trSumar({en:{
 '. Le suma lo que cambia por inflación y dólar':'. Soma o que muda por inflação e dólar','lo que espera el mercado':'o que o mercado espera',
 ' y los cambios que ya se saben. La cuenta de cada mes, abajo.':' e as mudanças já conhecidas. A conta de cada mês, abaixo.',
 'Lo que queda de cada mes sobre lo que entra, con la opción elegida arriba.':'O que sobra de cada mês sobre o que entra, com a opção escolhida acima.',
-' Sin un ingreso nuevo, todos los meses dan negativo.':' Sem uma nova renda, todos os meses ficam negativos.',
+
 'Se guarda solo el 1 de enero, tal como esté este forecast ese día. Desde ahí, cada mes ves cuánto se aparta.':'É salvo sozinho em 1º de janeiro, do jeito que esta previsão estiver nesse dia. A partir daí, cada mês você vê quanto ela se afasta.',
 'por inflación y dólar':'por inflação e dólar','por cambios que se sumaron':'por mudanças que entraram','por lo que ya gastaste':'pelo que você já gastou',
 'Guardado el {0} de {1}: {2}. ':'Salvo em {0} de {1}: {2}. ','Hoy se prevé lo mismo.':'Hoje a previsão é a mesma.','Hoy se prevé {0}, USD {1} más':'Hoje a previsão é {0}, USD {1} a mais',
@@ -464,16 +464,16 @@ trSumar({en:{
 'Seguir la conversación ›':'Continuar a conversa ›',
 'No pudimos conectar con {0}.':'Não conseguimos conectar com {0}.',' Lo que ves es del {0}.':' O que você vê é de {0}.','No pudimos {0}. ':'Não conseguimos {0}. ','Lo que ves es del {0}.':'O que você vê é de {0}.',
 'Probar de nuevo':'Tentar de novo','Tu coach · {0}':'Seu coach · {0}',
-'Auto: nafta y peajes':'Carro: gasolina e pedágios','Casa, chicos y otros':'Casa, filhos e outros','Delivery':'Delivery','Donaciones':'Doações','Impuestos y comisiones':'Impostos e tarifas',
+'Auto: nafta y peajes':'Carro: gasolina e pedágios','Delivery':'Delivery','Donaciones':'Doações','Impuestos y comisiones':'Impostos e tarifas',
 'Indumentaria y moda':'Roupas e moda','Internet y celular':'Internet e celular','Restaurantes y cafés':'Restaurantes e cafés','Salud y farmacia':'Saúde e farmácia','Seguros':'Seguros',
 'Supermercado y carnicería':'Supermercado e açougue','Suscripciones y apps':'Assinaturas e apps','Uber, Cabify y transporte':'Uber, Cabify e transporte','Viajes':'Viagens',
 }});
 trSumar({en:{
 'Ver el reintegro ›':'See the refund ›','Ver los {0} reintegros ›':'See the {0} refunds ›','Ocultar el detalle':'Hide the details',
-'Te sugiero: {0}':'My suggestion: {0}','Rubro':'Category','¿Te acordás qué fue? Opcional':'Do you remember what it was? Optional',
+'Rubro':'Category','¿Te acordás qué fue? Opcional':'Do you remember what it was? Optional',
 'Por ejemplo: el kiosco de la esquina':'For example: the corner store','Listo':'Done','Guardando…':'Saving…',
 'No pude guardarlo. Probá de nuevo en un rato.':'I couldn\'t save it. Try again in a bit.',
-'Listo: queda en {0}. Los totales se ajustan en la próxima actualización.':'Done: it goes to {0}. Totals update on the next refresh.',
+
 'No pude guardarlo: la app no está conectada. Probá de nuevo en un rato.':'I couldn\'t save it: the app isn\'t connected. Try again in a bit.',
 
 
@@ -482,13 +482,19 @@ trSumar({en:{
 '👍 Qué bueno':'👍 Nice','💡 Oportunidad':'💡 Opportunity','👍 1 cosa bien':'👍 1 thing went well','👍 {0} cosas bien':'👍 {0} things went well',
 '💡 1 oportunidad':'💡 1 opportunity','💡 {0} oportunidades':'💡 {0} opportunities',
 'Abrir el análisis':'Open the analysis','Plegar el análisis':'Collapse the analysis',
-'Tu coach miró {0} y tiene algo nuevo':'Your coach looked at {0} and found something new'
+'Tu coach miró {0} y tiene algo nuevo':'Your coach looked at {0} and found something new',
+'Hogar':'Home','Chicos':'Kids','Otros':'Other','Listo: {0} va en {1}.':'Done: {0} goes to {1}.','Deshacer':'Undo',
+'Para confirmar · {0} de {1}':'To confirm · {0} of {1}','Guardar':'Save','Volver':'Back','Sí, va en {0}':'Yes, it goes to {0}',
+'Elegir otro rubro':'Pick another category','También podés deslizarla: derecha acepta, izquierda elige otro.':'You can also swipe it: right accepts, left picks another.',
+'No pude deshacerlo. Probá de nuevo en un rato.':'I couldn\'t undo it. Try again in a bit.',
+'Tu coach {0} · {1}':'Your coach {0} · {1}','Tu coach {0}':'Your coach {0}',
+'Tarjeta y sin tarjeta':'Card and non-card','{0} sin tarjeta, {1}':'{0} without card, {1}','Con tarjeta, {0}':'By card, {0}'
 },pt:{
 'Ver el reintegro ›':'Ver o reembolso ›','Ver los {0} reintegros ›':'Ver os {0} reembolsos ›','Ocultar el detalle':'Ocultar os detalhes',
-'Te sugiero: {0}':'Minha sugestão: {0}','Rubro':'Categoria','¿Te acordás qué fue? Opcional':'Lembra o que foi? Opcional',
+'Rubro':'Categoria','¿Te acordás qué fue? Opcional':'Lembra o que foi? Opcional',
 'Por ejemplo: el kiosco de la esquina':'Por exemplo: a banca da esquina','Listo':'Pronto','Guardando…':'Salvando…',
 'No pude guardarlo. Probá de nuevo en un rato.':'Não consegui salvar. Tente de novo daqui a pouco.',
-'Listo: queda en {0}. Los totales se ajustan en la próxima actualización.':'Pronto: fica em {0}. Os totais se ajustam na próxima atualização.',
+
 'No pude guardarlo: la app no está conectada. Probá de nuevo en un rato.':'Não consegui salvar: o app não está conectado. Tente de novo daqui a pouco.',
 
 
@@ -497,7 +503,13 @@ trSumar({en:{
 '👍 Qué bueno':'👍 Que bom','💡 Oportunidad':'💡 Oportunidade','👍 1 cosa bien':'👍 1 coisa deu certo','👍 {0} cosas bien':'👍 {0} coisas deram certo',
 '💡 1 oportunidad':'💡 1 oportunidade','💡 {0} oportunidades':'💡 {0} oportunidades',
 'Abrir el análisis':'Abrir a análise','Plegar el análisis':'Recolher a análise',
-'Tu coach miró {0} y tiene algo nuevo':'Seu coach olhou {0} e encontrou algo novo'
+'Tu coach miró {0} y tiene algo nuevo':'Seu coach olhou {0} e encontrou algo novo',
+'Hogar':'Casa','Chicos':'Filhos','Otros':'Outros','Listo: {0} va en {1}.':'Pronto: {0} vai para {1}.','Deshacer':'Desfazer',
+'Para confirmar · {0} de {1}':'Para confirmar · {0} de {1}','Guardar':'Salvar','Volver':'Voltar','Sí, va en {0}':'Sim, vai para {0}',
+'Elegir otro rubro':'Escolher outra categoria','También podés deslizarla: derecha acepta, izquierda elige otro.':'Você também pode deslizar: direita aceita, esquerda escolhe outra.',
+'No pude deshacerlo. Probá de nuevo en un rato.':'Não consegui desfazer. Tente de novo daqui a pouco.',
+'Tu coach {0} · {1}':'Seu coach {0} · {1}','Tu coach {0}':'Seu coach {0}',
+'Tarjeta y sin tarjeta':'Cartão e sem cartão','{0} sin tarjeta, {1}':'{0} sem cartão, {1}','Con tarjeta, {0}':'No cartão, {0}'
 }});
 trSumar({en:{
 'Tus datos son tuyos.':'Your data is yours.',
@@ -509,4 +521,49 @@ trSumar({en:{
 'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'O que você conecta (cartões, contas, planilha) fica no seu app: o Rumbo não guarda isso nos servidores dele nem consegue ver. Se você apagar o app, a cópia do Rumbo vai junto; seus arquivos originais não são tocados. Suas conversas também ficam aqui, em privado.',
 'Mantené apretada mi cara para elegir otro coach.':'Mantenha meu rosto pressionado para escolher outro coach.',
 'Cerrar':'Fechar'
+}});
+trSumar({en:{
+'Escenario':'Scenario','Optimista':'Optimistic','Moderado':'Moderate','Pesimista':'Pessimistic',
+'Lo que espera el mercado. ':'What the market expects. ','escenario {0}':'{0} scenario',
+'Ingresos que suponés':'Income you assume','Como hoy':'Same as now','Ingreso nuevo':'New income','Mes a mes':'Month by month',
+'Cada mes entra lo mismo que en {0}: {1}.':'Each month brings in the same as {0}: {1}.',
+'Se suma a lo de hoy, {0} por mes.':'Added to what comes in now, {0} a month.',
+'Escribí lo que esperás que entre cada mes.':'Type what you expect to come in each month.',
+' Los pesos suben con la inflación y pasan al dólar de cada mes.':' Pesos rise with inflation and convert at each month\'s dollar rate.',
+'Moneda':'Currency','Dólares':'Dollars','Pesos':'Pesos','Por mes':'Per month',
+' Todos los meses dan negativo.':' Every month comes out negative.',
+'Tu coach {0} · forecast {1}':'Your coach {0} · {1} forecast','forecast {0}':'{0} forecast',
+'Me falta un dato para cerrar tu forecast: {1}.':'I need one more thing to finish your forecast: {1}.',
+'Me faltan {0} datos para cerrar tu forecast: {1}.':'I need {0} more things to finish your forecast: {1}.',
+'{0} y {1}':'{0} and {1}','{0}, {1} y {2} más':'{0}, {1} and {2} more',
+'Contestarle a {0}':'Answer {0}',
+'Quiero completar lo que le falta al forecast de {0}. Preguntame de a un dato.':'I want to fill in what\'s missing in the {0} forecast. Ask me one thing at a time.',
+'🔭 Armá tu forecast {0}':'🔭 Build your {0} forecast',
+'Ya podés armar tu forecast de {0}':'Your {0} forecast is ready to build',
+'Cómo viene el año con tus números de {0}':'How the year looks with your {0} numbers',
+'Tu forecast ya suma lo que le contaste a {0}.':'Your forecast now includes what you told {0}.',
+'Tu forecast ya suma lo que le contaste al coach.':'Your forecast now includes what you told your coach.',
+'Ver el forecast':'See the forecast'
+},pt:{
+'Escenario':'Cenário','Optimista':'Otimista','Moderado':'Moderado','Pesimista':'Pessimista',
+'Lo que espera el mercado. ':'O que o mercado espera. ','escenario {0}':'cenário {0}',
+'Ingresos que suponés':'Renda que você supõe','Como hoy':'Como hoje','Ingreso nuevo':'Renda nova','Mes a mes':'Mês a mês',
+'Cada mes entra lo mismo que en {0}: {1}.':'Todo mês entra o mesmo que em {0}: {1}.',
+'Se suma a lo de hoy, {0} por mes.':'Soma-se ao que entra hoje, {0} por mês.',
+'Escribí lo que esperás que entre cada mes.':'Escreva o que você espera que entre em cada mês.',
+' Los pesos suben con la inflación y pasan al dólar de cada mes.':' Os pesos sobem com a inflação e passam ao dólar de cada mês.',
+'Moneda':'Moeda','Dólares':'Dólares','Pesos':'Pesos','Por mes':'Por mês',
+' Todos los meses dan negativo.':' Todos os meses ficam negativos.',
+'Tu coach {0} · forecast {1}':'Seu coach {0} · previsão {1}','forecast {0}':'previsão {0}',
+'Me falta un dato para cerrar tu forecast: {1}.':'Falta um dado para fechar sua previsão: {1}.',
+'Me faltan {0} datos para cerrar tu forecast: {1}.':'Faltam {0} dados para fechar sua previsão: {1}.',
+'{0} y {1}':'{0} e {1}','{0}, {1} y {2} más':'{0}, {1} e mais {2}',
+'Contestarle a {0}':'Responder a {0}',
+'Quiero completar lo que le falta al forecast de {0}. Preguntame de a un dato.':'Quero completar o que falta na previsão de {0}. Me pergunte um dado por vez.',
+'🔭 Armá tu forecast {0}':'🔭 Monte sua previsão {0}',
+'Ya podés armar tu forecast de {0}':'Já dá para montar sua previsão de {0}',
+'Cómo viene el año con tus números de {0}':'Como vem o ano com seus números de {0}',
+'Tu forecast ya suma lo que le contaste a {0}.':'Sua previsão já inclui o que você contou para {0}.',
+'Tu forecast ya suma lo que le contaste al coach.':'Sua previsão já inclui o que você contou ao coach.',
+'Ver el forecast':'Ver a previsão'
 }});

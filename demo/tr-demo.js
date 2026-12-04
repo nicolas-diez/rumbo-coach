@@ -383,7 +383,7 @@
 ["Qué se desalineó","What got off track","O que saiu do rumo"],
 
 ["Lo que viene","What's ahead","O que vem por aí"],
-["Sigo buscando","Still looking","Sigo procurando"],
+
 ["Trabajo en marzo","Job in March","Trabalho em março"],
 ["La indemnización alcanza","The severance lasts","A indenização dura"],
 ["Sin límite","No limit","Sem limite"],
