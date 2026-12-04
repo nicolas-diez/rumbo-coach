@@ -230,20 +230,92 @@
     });
   });
 
+  /* Países para el WhatsApp: código y cuántos dígitos tiene el número sin el código de país.
+     Es una tabla chica a propósito (la página no tiene dependencias). Si algún día hace falta
+     validar todos los países, la referencia pública es libphonenumber-js (MIT). */
+  var PAISES = [
+    ["AR", "🇦🇷", "Argentina", "54", [10], "11 2345 6789"],
+    ["UY", "🇺🇾", "Uruguay", "598", [8], "94 123 456"],
+    ["CL", "🇨🇱", "Chile", "56", [9], "9 1234 5678"],
+    ["BR", "🇧🇷", "Brasil", "55", [10, 11], "11 91234 5678"],
+    ["PY", "🇵🇾", "Paraguay", "595", [9], "981 123 456"],
+    ["BO", "🇧🇴", "Bolivia", "591", [8], "7123 4567"],
+    ["PE", "🇵🇪", "Perú", "51", [9], "912 345 678"],
+    ["CO", "🇨🇴", "Colombia", "57", [10], "312 345 6789"],
+    ["MX", "🇲🇽", "México", "52", [10], "55 1234 5678"],
+    ["ES", "🇪🇸", "España", "34", [9], "612 34 56 78"],
+    ["US", "🇺🇸", "Estados Unidos", "1", [10], "212 555 0123"],
+    ["CA", "🇨🇦", "Canadá", "1", [10], "416 555 0123"],
+    ["GB", "🇬🇧", "Reino Unido", "44", [10], "7400 123456"],
+    ["IT", "🇮🇹", "Italia", "39", [9, 10], "312 345 6789"],
+    ["DE", "🇩🇪", "Alemania", "49", [10, 11], "1512 3456789"],
+    ["FR", "🇫🇷", "Francia", "33", [9], "6 12 34 56 78"],
+    ["NL", "🇳🇱", "Países Bajos", "31", [9], "6 12345678"],
+    ["XX", "🌐", "Otro país", "", [6, 7, 8, 9, 10, 11, 12, 13], "Con el código del país"]
+  ];
+  var opciones = PAISES.map(function (p, i) {
+    return '<option value="' + i + '">' + p[1] + " " + (p[3] ? "+" + p[3] + " " : "") + p[2] + "</option>";
+  }).join("");
+
   /* Ventana de invitación y de demo */
   var caja = document.createElement("dialog");
   caja.innerHTML =
-    '<form class="dentro" method="dialog">' +
+    '<form class="dentro" method="dialog" novalidate>' +
     '<h3 id="d-titulo">Pedí tu invitación</h3>' +
     '<p id="d-texto">Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.</p>' +
-    '<label for="d-nombre">Tu nombre</label><input id="d-nombre" name="nombre" autocomplete="name" required>' +
-    '<label for="d-contacto">Mail o WhatsApp</label><input id="d-contacto" name="contacto" required>' +
+    '<label for="d-nombre">Tu nombre</label><input id="d-nombre" name="nombre" autocomplete="name">' +
+    '<p class="error" id="e-nombre"></p>' +
+    '<p class="etiqueta" id="d-via-t">¿Por dónde te escribimos?</p>' +
+    '<div class="elige" role="radiogroup" aria-labelledby="d-via-t">' +
+    '<label><input type="radio" name="via" value="mail" checked><span>Mail</span></label>' +
+    '<label><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label></div>' +
+    '<div id="d-mail"><label for="d-correo">Tu mail</label>' +
+    '<input id="d-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com"></div>' +
+    '<div id="d-wa" hidden><label for="d-numero">Tu WhatsApp</label><div class="fila-tel">' +
+    '<select id="d-pais" name="pais" aria-label="País">' + opciones + '</select>' +
+    '<input id="d-numero" name="numero" type="tel" autocomplete="tel-national" inputmode="tel"></div></div>' +
+    '<p class="error" id="e-contacto"></p>' +
     '<div class="acciones"><button type="button" class="btn borde" id="d-cerrar">Ahora no</button>' +
     '<button type="submit" class="btn oscuro" id="d-enviar">Enviar por mail</button></div>' +
     '<p class="aviso" id="d-aviso" role="status"></p></form>';
   document.body.appendChild(caja);
   var titulo = caja.querySelector("#d-titulo"), texto = caja.querySelector("#d-texto");
   var pedido = "invitacion", aviso = caja.querySelector("#d-aviso");
+  var errNombre = caja.querySelector("#e-nombre"), errContacto = caja.querySelector("#e-contacto");
+  var bloqueMail = caja.querySelector("#d-mail"), bloqueWa = caja.querySelector("#d-wa");
+  var selPais = caja.querySelector("#d-pais"), numero = caja.querySelector("#d-numero");
+
+  /* Elegir mail o WhatsApp muestra solo el campo que corresponde */
+  function via() { return caja.querySelector('input[name="via"]:checked').value; }
+  function mostrarVia() {
+    var wa = via() === "whatsapp";
+    bloqueMail.hidden = wa;
+    bloqueWa.hidden = !wa;
+    errContacto.textContent = "";
+  }
+  caja.querySelectorAll('input[name="via"]').forEach(function (r) { r.addEventListener("change", mostrarVia); });
+  function ejemplo() { numero.placeholder = PAISES[+selPais.value][5]; errContacto.textContent = ""; }
+  selPais.addEventListener("change", ejemplo);
+  ejemplo();
+
+  /* Valida el mail: algo, arroba, dominio con punto */
+  caja.mailValido = function (m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.trim()); };
+  /* Valida el WhatsApp y lo devuelve en formato internacional (solo dígitos), o "" si no sirve */
+  caja.whatsapp = function (indice, texto) {
+    var p = PAISES[indice], d = String(texto).replace(/\D/g, "");
+    if (!p[3]) { return d.length >= 8 && d.length <= 15 ? d : ""; }
+    /* El número sin el código de país: saca el 0 de larga distancia y, en Argentina, el 9 de celular */
+    function nacional(x) {
+      x = x.replace(/^0+/, "");
+      if (p[0] === "AR" && x.length === 11 && x.charAt(0) === "9") { x = x.slice(1); }
+      if (p[0] === "MX" && x.length === 11 && x.charAt(0) === "1") { x = x.slice(1); }
+      return p[4].indexOf(x.length) !== -1 ? x : "";
+    }
+    var n = nacional(d);
+    if (!n && d.indexOf(p[3]) === 0) { n = nacional(d.slice(p[3].length)); }
+    if (!n) { return ""; }
+    return p[3] + (p[0] === "AR" ? "9" : "") + n;
+  };
   /* Por cada pedido: título, texto de la ventana, asunto del mail y frase del mensaje */
   var TEXTOS = {
     invitacion: ["Pedí tu invitación", "Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.", "Pedido de invitación", "Quiero una invitación para usar Rumbo."],
@@ -257,6 +329,8 @@
       titulo.textContent = TEXTOS[pedido][0];
       texto.textContent = TEXTOS[pedido][1];
       aviso.textContent = "";
+      errNombre.textContent = "";
+      errContacto.textContent = "";
       caja.showModal();
     });
   });
@@ -264,8 +338,27 @@
   caja.addEventListener("click", function (e) { if (e.target === caja) { caja.close(); } });
   caja.querySelector("form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target;
-    window.location.href = caja.armar(f.nombre.value, f.contacto.value, pedido);
+    var f = e.target, ok = true, contacto;
+    var nombre = f.nombre.value.trim();
+    errNombre.textContent = "";
+    errContacto.textContent = "";
+    aviso.textContent = "";
+    if (nombre.length < 2) { errNombre.textContent = "Escribí tu nombre."; ok = false; }
+    if (via() === "mail") {
+      if (!caja.mailValido(f.correo.value)) { errContacto.textContent = "Revisá el mail: tiene que ser como nombre@ejemplo.com."; ok = false; }
+      else { contacto = "mail: " + f.correo.value.trim(); }
+    } else {
+      var n = caja.whatsapp(+selPais.value, numero.value);
+      if (!n) {
+        var p = PAISES[+selPais.value];
+        errContacto.textContent = p[3]
+          ? "Revisá el número. En " + p[2] + " es así: " + p[5] + (p[0] === "AR" ? ", sin el 0 ni el 15." : ".")
+          : "Revisá el número: escribilo con el código del país, por ejemplo 598 94 123 456.";
+        ok = false;
+      } else { contacto = "WhatsApp: +" + n; }
+    }
+    if (!ok) { (errNombre.textContent ? f.nombre : (via() === "mail" ? f.correo : numero)).focus(); return; }
+    window.location.href = caja.armar(nombre, contacto, pedido);
     aviso.textContent = "Se abrió tu correo con el mensaje listo. Tocá enviar y te escribimos.";
   });
   /* Arma el mail: lo usa el envío y se puede probar sin abrir el correo */
@@ -273,7 +366,7 @@
     var t = TEXTOS[cual] || TEXTOS.invitacion;
     var asunto = "Rumbo · " + t[2] + " · " + nombre;
     var cuerpo = "Hola, soy " + nombre + ".\n" + t[3] + "\n\n" +
-      "Me pueden escribir a: " + contacto + "\n";
+      "Me pueden escribir por " + contacto + "\n";
     return "mailto:" + DESTINO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
   };
 })();
