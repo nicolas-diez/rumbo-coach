@@ -331,7 +331,7 @@ R('v-mes',`
 <div class="atajo" data-ver="forecast"><span>${t('🔭 Ver el forecast del año')}</span><span>›</span></div>
 <h2>${t('Viajes del año')}</h2>
 <div class="blanca">
- <div class="fila" style="margin-bottom:4px"><span class="et">${t('En {0}, {1} viajes',M[0].slice(0,4),pal(RU.viajes.length))}</span><b class="mt">${U(RU.viajes.reduce(function(s,v){return s+v.usd},0))}</b></div>
+ <div class="fila" style="margin-bottom:4px"><span class="et">${RU.viajes.length===1?t('En {0}, uno viajes',M[0].slice(0,4)):t('En {0}, {1} viajes',M[0].slice(0,4),pal(RU.viajes.length))}</span><b class="mt">${U(RU.viajes.reduce(function(s,v){return s+v.usd},0))}</b></div>
  ${RU.viajes.map(function(v){var ic={'Praia do Forte':'🏖️','Ushuaia':'🏔️','Mendoza':'🍷'}[v.nombre]||'✈️';
   return '<details class="viaje"><summary><div class="ic">'+ic+'</div><div class="tx"><b>'+v.nombre+'</b><span>'+v.cuando+'</span></div><div class="mt">'+U(v.usd)+'</div></summary>'+
   '<table class="bal">'+v.detalle.map(function(d){return '<tr><td>'+d[0]+'</td><td>'+N(d[1])+'</td></tr>'}).join('')+'</table>'+
@@ -389,63 +389,63 @@ ${tesis('trading')}${tesis('core')}${tesis('defensivos')}
  <div class="fila" style="align-items:flex-start">
   <div class="dona" style="background:conic-gradient(${cono})"><div>USD<br><b>${N(INV.total)}</b></div></div>
   <div class="lista" style="flex:1;font-size:14px">
-   ${grp.map(function(g){return '<div class="fila ley2"><span><i style="background:'+g.c+'"></i>'+g.n+'</span><b>'+pc(g.p)+'</b></div>'}).join('')}
+   ${grp.map(function(g){return '<div class="fila ley2"><span><i style="background:'+g.c+'"></i>'+t(g.n)+'</span><b>'+pc(g.p)+'</b></div>'}).join('')}
   </div>
  </div>
 </div>
-<h2 class="si">Por bloque</h2>
+<h2 class="si">${t('Por bloque')}</h2>
 <div class="blanca lista si">
- ${grp.map(function(g,i){var r=(g.r<0?'− ':'+ ')+'USD '+fm(g.r);return '<div class="it"><div class="ic">'+g.ic+'</div><div class="tx"><b>'+g.n+'</b><span>'+pc(g.p)+'</span></div><div class="mt">'+U(g.v)+'<span class="'+clase(g.r)+'">'+(i===0?r:pc(g.rend,1)+' · '+r)+'</span></div></div>'}).join('')}
+ ${grp.map(function(g,i){var r=(g.r<0?'− ':'+ ')+'USD '+fm(g.r);return '<div class="it"><div class="ic">'+g.ic+'</div><div class="tx"><b>'+t(g.n)+'</b><span>'+pc(g.p)+'</span></div><div class="mt">'+U(g.v)+'<span class="'+clase(g.r)+'">'+(i===0?r:pc(g.rend,1)+' · '+r)+'</span></div></div>'}).join('')}
 </div>
-${rp?`<h2>Acciones de tu empresa</h2>
+${rp?`<h2>${t('Acciones de tu empresa')}</h2>
 <div class="blanca" data-hoja="s-opciones" style="cursor:pointer">
- <div class="fila"><div><span class="et">Lo que pagaste</span><div class="num" style="font-size:30px">${U(rp.costo_usd)}</div></div><span class="chip al">Sin precio de mercado</span></div>
+ <div class="fila"><div><span class="et">${t('Lo que pagaste')}</span><div class="num" style="font-size:30px">${U(rp.costo_usd)}</div></div><span class="chip al">${t('Sin precio de mercado')}</span></div>
  <table class="bal" style="margin-top:6px">
-  <tr><td>Acciones${rp.por_confirmar?'<small>Por confirmar</small>':''}</td><td>${N(rp.acciones)}</td></tr>
-  <tr><td>Precio al que las ejerciste${rp.por_confirmar?'<small>Por confirmar</small>':''}</td><td>USD ${rp.precio_ejercicio.toFixed(2).replace('.',',')}</td></tr>
-  <tr><td>Lo que pagaste<small>${rp.por_confirmar?'Según el comprobante de la transferencia':'Acciones por precio'}</small></td><td>${U(rp.costo_usd)}</td></tr>
-  <tr><td>Impuesto descontado<small>No se calcula ninguno</small></td><td>USD 0</td></tr>
-  <tr><td>Valor en tu planilla<small>El que suma en Activos</small></td><td>${U(RU.opciones_planilla)}</td></tr>
-  <tr><td>Se pueden vender desde</td><td>${(function(m){return m?m[1].slice(0,3)+'. '+m[2]:'Sin dato'})((rp.bloqueo_hasta||'').match(/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/))}</td></tr>
+  <tr><td>${t('Acciones')}${rp.por_confirmar?'<small>'+t('Por confirmar')+'</small>':''}</td><td>${N(rp.acciones)}</td></tr>
+  <tr><td>${t('Precio al que las ejerciste')}${rp.por_confirmar?'<small>'+t('Por confirmar')+'</small>':''}</td><td>USD ${dc(rp.precio_ejercicio,2)}</td></tr>
+  <tr><td>${t('Lo que pagaste')}<small>${t(rp.por_confirmar?'Según el comprobante de la transferencia':'Acciones por precio')}</small></td><td>${U(rp.costo_usd)}</td></tr>
+  <tr><td>${t('Impuesto descontado')}<small>${t('No se calcula ninguno')}</small></td><td>USD 0</td></tr>
+  <tr><td>${t('Valor en tu planilla')}<small>${t('El que suma en Activos')}</small></td><td>${U(RU.opciones_planilla)}</td></tr>
+  <tr><td>${t('Se pueden vender desde')}</td><td>${(function(m){return m?tr.mes(MESES.indexOf(m[1])).slice(0,3)+'. '+m[2]:t('Sin dato')})((rp.bloqueo_hasta||'').match(/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/))}</td></tr>
  </table>
- <p class="nota">No entran en el total de arriba, ni en el colchón, ni en los metros de la casa. ${Math.abs(RU.opciones_planilla-rp.costo_usd)<1?'Tu planilla tiene el mismo valor que pagaste.':'Tu planilla dice '+U(Math.abs(RU.opciones_planilla-rp.costo_usd))+(RU.opciones_planilla>rp.costo_usd?' más':' menos')+' de lo que pagaste.'}${rp.por_confirmar?' Las acciones por el precio dan '+U(rp.costo_ficha_usd)+', no lo que pagaste: falta confirmar cuántas son o a qué precio.':''}</p>
- <div class="atajo" style="margin:10px 0 0"><span>Probar otro precio</span><span>›</span></div>
+ <p class="nota">${t('No entran en el total de arriba, ni en el colchón, ni en los metros de la casa.')} ${Math.abs(RU.opciones_planilla-rp.costo_usd)<1?t('Tu planilla tiene el mismo valor que pagaste.'):t(RU.opciones_planilla>rp.costo_usd?'Tu planilla dice {0} más de lo que pagaste.':'Tu planilla dice {0} menos de lo que pagaste.',U(Math.abs(RU.opciones_planilla-rp.costo_usd)))}${rp.por_confirmar?' '+t('Las acciones por el precio dan {0}, no lo que pagaste: falta confirmar cuántas son o a qué precio.',U(rp.costo_ficha_usd)):''}</p>
+ <div class="atajo" style="margin:10px 0 0"><span>${t('Probar otro precio')}</span><span>›</span></div>
 </div>`:''}
 <div class="par" style="margin-top:22px">
- <div class="blanca"><span class="et">Lo que más suma</span><div class="lista" style="font-size:14px;margin-top:6px">${INV.top.map(function(t){return '<div class="fila"><span>'+t.t.split(' ')[0]+'</span><b class="sube">'+pcs(t.pct,1)+'</b></div>'}).join('')}</div></div>
- <div class="blanca"><span class="et">Lo que más resta</span><div class="lista" style="font-size:14px;margin-top:6px">${INV.bottom.map(function(t){return '<div class="fila"><span>'+t.t.split(' ')[0]+'</span><b class="baja">'+pcs(t.pct,1)+'</b></div>'}).join('')}</div></div>
-</div>`:`<header><small>Del 1 de enero a hoy · en dólares</small><h1>Inversiones</h1></header><div class="blanca"><p style="margin:0">Sin dato: falta el balance de inversiones.</p></div><div class="seg" id="modo" hidden></div><div class="dif" id="dif" hidden></div>`);
+ <div class="blanca"><span class="et">${t('Lo que más suma')}</span><div class="lista" style="font-size:14px;margin-top:6px">${INV.top.map(function(t){return '<div class="fila"><span>'+t.t.split(' ')[0]+'</span><b class="sube">'+pcs(t.pct,1)+'</b></div>'}).join('')}</div></div>
+ <div class="blanca"><span class="et">${t('Lo que más resta')}</span><div class="lista" style="font-size:14px;margin-top:6px">${INV.bottom.map(function(t){return '<div class="fila"><span>'+t.t.split(' ')[0]+'</span><b class="baja">'+pcs(t.pct,1)+'</b></div>'}).join('')}</div></div>
+</div>`:`<header><small>Del 1 de enero a hoy · en dólares</small><h1>Inversiones</h1></header><div class="blanca"><p style="margin:0">${t('Sin dato: falta el balance de inversiones.')}</p></div><div class="seg" id="modo" hidden></div><div class="dif" id="dif" hidden></div>`);
 var rRest=rubroDe(DUC,'Restaurantes y cafés'),rDel=rubroDe(DUC,'Delivery'),emerg=RU.liquido/RU.gasto_promedio;
 R('v-metas',`
 <header><small>Largo, mediano y corto</small><h1>Tus metas</h1></header>
-<div class="glass"><span class="et">Largo plazo</span>
- <div class="it" style="border:0;padding-bottom:4px"><div class="ic">🏔️</div><div class="tx"><b>Independencia</b><span>Que los activos sostengan a la familia</span><div class="barra"><b style="width:${Math.round(LI.pct*100)}%"></b></div></div><div class="mt">${pc(LI.pct)}</div></div>
- ${CASA?`<div class="it"><div class="ic">🏡</div><div class="tx"><b>La casa</b><span>Con ${Math.round(RU.casa.pct)===50?'la mitad':'el '+Math.round(RU.casa.pct)+'%'} de lo disponible, lo invertido y ${RU.demo?'el real estate':'el departamento'}, a USD ${N(RU.casa.m2_usd)} el metro</span></div><div class="mt">${N(RU.casa.m2)} m²</div></div>`:''}
+<div class="glass"><span class="et">${t('Largo plazo')}</span>
+ <div class="it" style="border:0;padding-bottom:4px"><div class="ic">🏔️</div><div class="tx"><b>${t('Independencia')}</b><span>${t('Que los activos sostengan a la familia')}</span><div class="barra"><b style="width:${Math.round(LI.pct*100)}%"></b></div></div><div class="mt">${pc(LI.pct)}</div></div>
+ ${CASA?`<div class="it"><div class="ic">🏡</div><div class="tx"><b>${t('La casa')}</b><span>${t(RU.demo?'Con {0} de lo disponible, lo invertido y el real estate, a USD {1} el metro':'Con {0} de lo disponible, lo invertido y el departamento, a USD {1} el metro',Math.round(RU.casa.pct)===50?t('la mitad'):t('el {0}%',Math.round(RU.casa.pct)),N(RU.casa.m2_usd))}</span></div><div class="mt">${N(RU.casa.m2)} m²</div></div>`:''}
 </div>
-<h2>Mediano</h2>
+<h2>${t('Mediano')}</h2>
 <div class="blanca lista">
- ${INV?`<div class="it"><div class="ic">🌱</div><div class="tx"><b>Hacer crecer el capital</b><span>Rendimiento del año</span></div><div class="mt ${clase(INV.rend)}">${pcs(INV.rend,1).replace(/^\+ /,'+ ')}<span>${S(INV.resultado).replace(/^([+−]) /,'$1 USD ')}</span></div></div>`:''}
- <div class="it"><div class="ic">🛟</div><div class="tx"><b>Fondo de emergencia</b><span>Meses de vida sin ingresos</span><div class="barra"><b style="width:${Math.min(100,Math.round(emerg/12*100))}%;background:var(--go)"></b></div></div><div class="mt">${dc(emerg,1)} de 12</div></div>
+ ${INV?`<div class="it"><div class="ic">🌱</div><div class="tx"><b>${t('Hacer crecer el capital')}</b><span>${t('Rendimiento del año')}</span></div><div class="mt ${clase(INV.rend)}">${pcs(INV.rend,1).replace(/^\+ /,'+ ')}<span>${S(INV.resultado).replace(/^([+−]) /,'$1 USD ')}</span></div></div>`:''}
+ <div class="it"><div class="ic">🛟</div><div class="tx"><b>${t('Fondo de emergencia')}</b><span>${t('Meses de vida sin ingresos')}</span><div class="barra"><b style="width:${Math.min(100,Math.round(emerg/12*100))}%;background:var(--go)"></b></div></div><div class="mt">${t('{0} de 12',dc(emerg,1))}</div></div>
 </div>
-<h2>Corto</h2>
+<h2>${t('Corto')}</h2>
 <div class="blanca lista">
- <div class="it"><div class="ic">🐖</div><div class="tx"><b>Ahorrar 30% o más</b><span>${pc(RU.anio.ahorro)} en el año${IN?', por la liquidación':''}</span></div><div class="mt ${clase(ahoInd[UC])}">${pc(ahoInd[UC])}<span>en ${mUC}</span></div></div>
- ${IN?`<div class="it"><div class="ic">🧭</div><div class="tx"><b>Cuidar la indemnización</b><span>Queda ${pc(IN.queda_pct)} · ${U(IN.queda)}</span></div><div class="mt">${mesesTxt(IN.meses)}</div></div>`:''}
+ <div class="it"><div class="ic">🐖</div><div class="tx"><b>${t('Ahorrar 30% o más')}</b><span>${t(IN?'{0} en el año, por la liquidación':'{0} en el año',pc(RU.anio.ahorro))}</span></div><div class="mt ${clase(ahoInd[UC])}">${pc(ahoInd[UC])}<span>${t('en {0}',mUC)}</span></div></div>
+ ${IN?`<div class="it"><div class="ic">🧭</div><div class="tx"><b>${t('Cuidar la indemnización')}</b><span>${t('Queda {0} · {1}',pc(IN.queda_pct),U(IN.queda))}</span></div><div class="mt">${mesesTxt(IN.meses)}</div></div>`:''}
 </div>
-<h2>Propuesta de este mes</h2>
+<h2>${t('Propuesta de este mes')}</h2>
 <div class="blanca lista">
- ${DUC&&DUC.comision_con_iva?`<div class="it"><div class="ic">💸</div><div class="tx"><b>Comisión de la tarjeta</b><span>Pedir que la bonifiquen</span></div><div class="mt">${P(DUC.comision_con_iva)}<span class="chip al">Reclamar</span></div></div>`:''}
- ${rRest?`<div class="it"><div class="ic">🍽️</div><div class="tx"><b>Restaurantes y cafés</b><span>${rRest.consumos} consumos en el mes. ${TXT.restaurantes}</span></div><div class="mt">${P(rRest.ars)}<span class="chip inv">Reducir</span></div></div>`:''}
- ${rDel?`<div class="it"><div class="ic">🛵</div><div class="tx"><b>Delivery</b><span>En tu índice: reducir consumo</span></div><div class="mt">${P(rDel.ars)}<span class="chip inv">Reducir</span></div></div>`:''}
- <div class="it"><div class="ic">🛒</div><div class="tx"><b>Supermercado y carnicería</b><span>Esencial</span></div><div class="mt"><span class="chip">No se toca</span></div></div>
+ ${DUC&&DUC.comision_con_iva?`<div class="it"><div class="ic">💸</div><div class="tx"><b>${t('Comisión de la tarjeta')}</b><span>${t('Pedir que la bonifiquen')}</span></div><div class="mt">${P(DUC.comision_con_iva)}<span class="chip al">${t('Reclamar')}</span></div></div>`:''}
+ ${rRest?`<div class="it"><div class="ic">🍽️</div><div class="tx"><b>${t('Restaurantes y cafés')}</b><span>${t('{0} consumos en el mes.',rRest.consumos)} ${TXT.restaurantes}</span></div><div class="mt">${P(rRest.ars)}<span class="chip inv">${t('Reducir')}</span></div></div>`:''}
+ ${rDel?`<div class="it"><div class="ic">🛵</div><div class="tx"><b>${t('Delivery')}</b><span>${t('En tu índice: reducir consumo')}</span></div><div class="mt">${P(rDel.ars)}<span class="chip inv">${t('Reducir')}</span></div></div>`:''}
+ <div class="it"><div class="ic">🛒</div><div class="tx"><b>${t('Supermercado y carnicería')}</b><span>${t('Esencial')}</span></div><div class="mt"><span class="chip">${t('No se toca')}</span></div></div>
 </div>
-<p class="nota">Sale de los resúmenes que vencen en ${DUC?mesN(DUC.resumen):'Sin dato'} y de las prioridades que ya habías puesto en tu índice.</p>
-${RU.rojo>0?`<div class="coach"><span class="et">Qué se desalineó</span>
- <p>Desde ${mesN(RU.rojo_desde)} salen unos ${U(RU.rojo)} por mes del ahorro${INV?', y lo invertido '+(INV.rend<0?'bajó':'subió')+' '+dc(INV.rend*100,1)+'% en el año':''}. Las dos cosas alejan la independencia.</p></div>`
- :`<div class="coach"><span class="et">Qué va bien</span>
- <p>Desde ${mesN(RU.rojo_desde)} quedan unos ${U(-RU.rojo)} por mes${INV?', y lo invertido '+(INV.rend<0?'bajó':'subió')+' '+dc(INV.rend*100,1)+'% en el año':''}. Lo que se invierte de ese ahorro acerca la independencia.</p></div>`}`);
+<p class="nota">${t('Sale de los resúmenes que vencen en {0} y de las prioridades que ya habías puesto en tu índice.',DUC?mesN(DUC.resumen):t('Sin dato'))}</p>
+${RU.rojo>0?`<div class="coach"><span class="et">${t('Qué se desalineó')}</span>
+ <p>${t('Desde {0} salen unos {1} por mes del ahorro',mesN(RU.rojo_desde),U(RU.rojo))}${INV?t(INV.rend<0?', y lo invertido bajó {0}% en el año':', y lo invertido subió {0}% en el año',dc(INV.rend*100,1)):''}. ${t('Las dos cosas alejan la independencia.')}</p></div>`
+ :`<div class="coach"><span class="et">${t('Qué va bien')}</span>
+ <p>${t('Desde {0} quedan unos {1} por mes',mesN(RU.rojo_desde),U(-RU.rojo))}${INV?t(INV.rend<0?', y lo invertido bajó {0}% en el año':', y lo invertido subió {0}% en el año',dc(INV.rend*100,1)):''}. ${t('Lo que se invierte de ese ahorro acerca la independencia.')}</p></div>`}`);
 document.getElementById('v-coach').insertAdjacentHTML('afterbegin',EJ);
-document.getElementById('v-forecast').insertAdjacentHTML('afterbegin','<div class="ej">'+M[0].slice(0,4)+' es real. '+(+M[0].slice(0,4)+1)+' se arma con lo que salió este año</div>');
-document.querySelector('.aviso').textContent=RU.demo?'Rumbo · ejemplo con una familia inventada':'Rumbo · tus números reales, a '+mUC;
+document.getElementById('v-forecast').insertAdjacentHTML('afterbegin','<div class="ej">'+t('{0} es real. {1} se arma con lo que salió este año',M[0].slice(0,4),+M[0].slice(0,4)+1)+'</div>');
+document.querySelector('.aviso').textContent=RU.demo?t('Rumbo · ejemplo con una familia inventada'):t('Rumbo · tus números reales, a {0}',mUC);
 document.title='Rumbo';
 }
