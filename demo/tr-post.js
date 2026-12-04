@@ -501,12 +501,12 @@ trSumar({en:{
 }});
 trSumar({en:{
 'Tus datos son tuyos.':'Your data is yours.',
-'Contesto solo con lo que cargaste en Rumbo: tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá, en privado.':'I only answer with what you added to Rumbo: your cards, your accounts and your spreadsheet. Your conversations stay saved here, privately.',
+'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'What you connect (cards, accounts, spreadsheet) stays in your app: Rumbo doesn\'t keep it on its servers and can\'t see it. If you delete the app, Rumbo\'s copy goes with it; your original files aren\'t touched. Your conversations stay here too, privately.',
 'Mantené apretada mi cara para elegir otro coach.':'Press and hold my face to pick another coach.',
 'Cerrar':'Close'
 },pt:{
 'Tus datos son tuyos.':'Seus dados são seus.',
-'Contesto solo con lo que cargaste en Rumbo: tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá, en privado.':'Respondo só com o que você lançou no Rumbo: seus cartões, suas contas e sua planilha. Suas conversas ficam salvas aqui, em privado.',
+'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'O que você conecta (cartões, contas, planilha) fica no seu app: o Rumbo não guarda isso nos servidores dele nem consegue ver. Se você apagar o app, a cópia do Rumbo vai junto; seus arquivos originais não são tocados. Suas conversas também ficam aqui, em privado.',
 'Mantené apretada mi cara para elegir otro coach.':'Mantenha meu rosto pressionado para escolher outro coach.',
 'Cerrar':'Fechar'
 }});

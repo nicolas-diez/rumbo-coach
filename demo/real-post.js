@@ -981,7 +981,7 @@ function pintarCoach(){CARA.src='coaches/'+CO.k+'.jpg';
   n.innerHTML='<svg class="co-escudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'+
    '<path d="M9 12l2 2 4-4"/></svg><span><b></b> <i></i></span>';
   n.querySelector('b').textContent=t('Tus datos son tuyos.');
-  n.querySelector('i').textContent=t('Contesto solo con lo que cargaste en Rumbo: tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá, en privado.')}
+  n.querySelector('i').textContent=t('Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.')}
  var cc=G('cc-cara');if(cc)cc.src=CARA.src}
 (function(){var s=document.createElement('script');s.src='coach-elegir.js?v='+Date.now();document.head.appendChild(s)})();
 function abrirHoja(){cerrarTip();
