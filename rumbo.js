@@ -167,9 +167,16 @@
     COACHES.forEach(function (c, i) {
       var f = document.createElement("div"), im = document.createElement("img");
       f.className = "eq-fig";
-      im.alt = ""; im.draggable = false; im.loading = "lazy";
-      im.onerror = function () { im.onerror = null; im.src = CARPETA + c.k + ".jpg"; };
-      im.src = CARPETA + c.k + "-cuerpo.jpg";
+      /* Si el cuerpo entero no carga, se reintenta dos veces antes de mostrar la cara: con la cara sola el personaje se
+         ve cortado (04-dic, Juno en un iPhone) */
+      var intentos = 0, cuerpo = CARPETA + c.k + "-cuerpo.jpg";
+      im.alt = ""; im.draggable = false;
+      im.onerror = function () {
+        intentos++;
+        if (intentos <= 2) { setTimeout(function () { im.src = cuerpo + "?r=" + Date.now(); }, 700 * intentos); return; }
+        im.onerror = null; f.classList.add("solo-cara"); im.src = CARPETA + c.k + ".jpg";
+      };
+      im.src = cuerpo;
       f.appendChild(im); escena.appendChild(f); figs.push(f);
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-label", c.n + ", " + c.a.toLowerCase());

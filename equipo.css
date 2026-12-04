@@ -45,6 +45,9 @@
 .eq-fig img{height:100%;display:block;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 58%,transparent 100%)}
 .eq-fig.centro{z-index:2}
+/* si solo cargó la cara, va chica y redonda, no estirada como un cuerpo cortado */
+.eq-fig.solo-cara{height:46%;bottom:30%}
+.eq-fig.solo-cara img{border-radius:50%;-webkit-mask-image:none;mask-image:none;box-shadow:0 0 40px rgba(240,138,47,.45)}
 .eq-fig.centro img{animation:eq-respira 3.2s ease-in-out infinite}
 .eq-fig.izq{transform:translateX(-118%) scale(.6);opacity:.32;filter:blur(1px) saturate(.6)}
 .eq-fig.der{transform:translateX(18%) scale(.6);opacity:.32;filter:blur(1px) saturate(.6)}
