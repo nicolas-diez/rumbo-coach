@@ -272,7 +272,8 @@
     '<div id="d-mail"><label for="d-correo">Tu mail</label>' +
     '<input id="d-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com"></div>' +
     '<div id="d-wa" hidden><label for="d-numero">Tu WhatsApp</label><div class="fila-tel">' +
-    '<select id="d-pais" name="pais" aria-label="País">' + opciones + '</select>' +
+    '<div class="pais"><span class="pais-ver" id="d-pais-ver" aria-hidden="true"></span>' +
+    '<select id="d-pais" name="pais" aria-label="País">' + opciones + '</select></div>' +
     '<input id="d-numero" name="numero" type="tel" autocomplete="tel-national" inputmode="tel"></div></div>' +
     '<p class="error" id="e-contacto"></p>' +
     '<div class="acciones"><button type="button" class="btn borde" id="d-cerrar">Ahora no</button>' +
@@ -294,7 +295,14 @@
     errContacto.textContent = "";
   }
   caja.querySelectorAll('input[name="via"]').forEach(function (r) { r.addEventListener("change", mostrarVia); });
-  function ejemplo() { numero.placeholder = PAISES[+selPais.value][5]; errContacto.textContent = ""; }
+  /* El país elegido se ve corto (bandera y código) para que no se corte; la lista abierta trae los nombres */
+  var paisVer = caja.querySelector("#d-pais-ver");
+  function ejemplo() {
+    var p = PAISES[+selPais.value];
+    numero.placeholder = p[5];
+    paisVer.textContent = p[1] + " " + (p[3] ? "+" + p[3] : "Otro");
+    errContacto.textContent = "";
+  }
   selPais.addEventListener("change", ejemplo);
   ejemplo();
 

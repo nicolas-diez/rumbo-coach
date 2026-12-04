@@ -257,7 +257,11 @@ dialog .elige span{display:block;text-align:center;padding:9px 10px;border-radiu
 dialog .elige input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,32,43,.15)}
 dialog .elige input:focus-visible+span{outline:2px solid var(--noche);outline-offset:2px}
 dialog .fila-tel{display:flex;gap:8px}
-dialog .fila-tel select{flex:0 0 118px;width:118px;padding-right:6px}
+dialog .fila-tel .pais{position:relative;flex:0 0 108px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+dialog .fila-tel .pais:focus-within{outline:2px solid var(--noche);outline-offset:1px}
+dialog .pais-ver{display:flex;align-items:center;height:100%;padding:0 26px 0 12px;white-space:nowrap;color:var(--ink)}
+dialog .pais-ver::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg)}
+dialog .fila-tel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 dialog .fila-tel input{flex:1;min-width:0}
 dialog .error{margin:6px 0 0;font-size:13.5px;line-height:1.35;color:#B3261E;font-weight:600}
 dialog .error:empty{display:none}
