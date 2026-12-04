@@ -804,9 +804,11 @@ var ESPERAS=['Buscando en tus números','Leyendo tus resúmenes','Revisando los 
  ESPERA='Buscando en tus números…',VACIO='Tus conversaciones van a aparecer acá. Probá con una de las de arriba.',
  NOTA='Contesto con los datos de tus tarjetas, tus cuentas y tu planilla. Tus conversaciones quedan guardadas acá.',
  SIN_RED='No pude conectarme. Probá de nuevo.',CAIDO='Ahora no puedo contestar. Probá en un rato.',ocupado=false,
- CAMPO=window.CAMPO_COACH||'¿Puedo…?',HILOS=[],ACT=null,fino=!!(window.matchMedia&&window.matchMedia('(hover:hover)').matches);
+ CAMPO=window.CAMPO_COACH||'Che, coach, ¿puedo…?',HILOS=[],ACT=null,fino=!!(window.matchMedia&&window.matchMedia('(hover:hover)').matches);
 var ej=V.querySelector('.ej');if(ej)ej.remove();
-var sub=V.querySelector('header small');if(sub)sub.textContent='Sobre las finanzas del hogar';
+var sub=V.querySelector('header small');if(sub)sub.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;'+
+ 'fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-2px;margin-right:6px"><rect x="5" y="11" '+
+ 'width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tus datos son tuyos';
 var fil=G('c-fil');if(fil)fil.style.display='none';
 IN.placeholder=CAMPO;IN.maxLength=400;
 PR.innerHTML='';

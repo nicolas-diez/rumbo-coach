@@ -531,8 +531,8 @@ function idioma(k){
  if(k){try{localStorage.setItem('rumbo-idioma',k)}catch(e){}}
  var el=idiomaElegido();IDIOMA=el==='auto'?idiomaDelCelular():el;
  SALUDO=IDIOMA==='en'?'Hey':IDIOMA==='pt'?'Ei':rioplatense()?'Che':'Oye';
- CAMPO_COACH=IDIOMA==='en'?'Can I…?':IDIOMA==='pt'?'Posso…?':'¿Puedo…?';
- var tc=document.querySelector('#v-coach header h1');if(tc)tc.textContent=SALUDO+', coach';
+ CAMPO_COACH=SALUDO+(IDIOMA==='en'?', coach, can I…?':IDIOMA==='pt'?', coach, posso…?':', coach, ¿puedo…?');
+ var tc=document.querySelector('#v-coach header h1');if(tc)tc.textContent='Coach';
  document.documentElement.lang=IDIOMA;
  var i=document.getElementById('c-in');if(i)i.placeholder=CAMPO_COACH}
 idioma();
