@@ -122,6 +122,13 @@ h2.titulo strong{font-weight:800}
 .nivel.on{background:rgba(246,196,69,.2);border-color:var(--sol);transform:translateY(-6px);box-shadow:0 14px 30px -14px rgba(246,196,69,.6)}
 .nivel b{display:block;font-family:var(--titulo);font-size:22px}
 .nivel span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sol)}
+/* «Aprendé en el camino», anunciado como próximamente (Nico, 04-dic) */
+.aprende{display:flex;gap:16px;align-items:center;margin-top:26px;padding:18px 20px;border-radius:18px;border:1px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05)}
+.aprende .play{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--naranja),var(--rojo));box-shadow:0 8px 22px -8px rgba(217,69,43,.7)}
+.aprende .play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.aprende b{display:block;font-family:var(--titulo);font-size:22px;margin:2px 0}
+.aprende p{margin:0;opacity:.85}
+.aprende .pronto{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#14202B;background:var(--sol);border-radius:999px;padding:2px 9px;font-weight:700}
 .nivel p{margin:6px 0 0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.84)}
 .caminante{offset-path:path("M40 250 C 180 240 230 205 330 195 S 500 170 590 135 S 760 110 850 70 S 980 40 1040 26");offset-rotate:0deg;offset-distance:2%}
 .paso-a{animation:pierna .5s ease-in-out infinite alternate;transform-origin:0 -10px}
