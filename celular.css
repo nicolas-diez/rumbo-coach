@@ -31,8 +31,10 @@
   /* El teléfono asoma al final de la primera pantalla y se corta abajo */
   .hero .tel{width:270px}
   .hero .pant{height:430px}
-  .hero .wrap>div:last-child{margin-bottom:-56px}
-  .hero .puntos,.hero .ejemplo{display:none}
+  .hero .wrap>div:last-child{margin-bottom:-56px;display:flex;flex-direction:column}
+  .hero .ejemplo{display:none}
+  /* los puntos van arriba del teléfono, que en el celular se corta abajo; también se desliza con el dedo */
+  .hero .puntos{order:-1;margin:0 0 4px}
 
   .cinta{padding:11px 0}
   .cinta span{font-size:14px}
@@ -67,6 +69,9 @@
 @media (max-width:380px){
   .eyebrow{white-space:normal;font-size:10px;letter-spacing:.6px}
 }
-@media (max-width:340px){
-  h1 em{white-space:normal}
+/* En el celular, «libertad económica» puede partirse en dos renglones si no entra. Con la fuente de la Mac entra
+   en uno y no cambia nada; con una fuente más ancha (Android) se parte en vez de empujar la columna (auditoría 04-dic) */
+@media (max-width:700px){
+  h1 em{white-space:normal;overflow-wrap:break-word}
+  .hero .wrap>div{min-width:0}
 }

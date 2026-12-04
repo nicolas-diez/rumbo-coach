@@ -92,19 +92,146 @@
     if (primera) { pant.insertAdjacentHTML("beforeend", barra(primera.getAttribute("data-pantalla"))); }
   });
 
-  /* El teléfono de arriba pasa solo por las pantallas principales */
+  /* El teléfono de arriba pasa solo por las pantallas principales. Los puntos de abajo se tocan y el teléfono se
+     desliza con el dedo o arrastrando con el mouse (04-dic: antes no respondían). Después de tocar, el paso
+     automático espera un rato para no sacarte de la pantalla que elegiste. */
   var tel = document.getElementById("tel-vivo");
   if (tel) {
-    var vistas = tel.querySelectorAll(".vista"), puntos = document.querySelectorAll("#puntos i"), actual = 0;
+    var vistas = tel.querySelectorAll(".vista"), puntos = document.querySelectorAll("#puntos button"), actual = 0, reloj = null;
     var ir = function (n) {
+      n = (n % vistas.length + vistas.length) % vistas.length;
       actual = n;
       vistas.forEach(function (v, i) { v.classList.toggle("on", i === n); });
-      puntos.forEach(function (p, i) { p.classList.toggle("on", i === n); });
+      puntos.forEach(function (p, i) { p.classList.toggle("on", i === n); p.setAttribute("aria-pressed", i === n ? "true" : "false"); });
       var cual = vistas[n].getAttribute("data-pantalla");
       tel.querySelectorAll(".tabs span").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-tab") === cual); });
     };
+    var andar = function (espera) {
+      clearInterval(reloj); clearTimeout(reloj);
+      if (quieto) { return; }
+      reloj = setTimeout(function () { ir(actual + 1); reloj = setInterval(function () { ir(actual + 1); }, 3400); }, espera);
+    };
     ir(0);
-    if (!quieto) { setInterval(function () { ir((actual + 1) % vistas.length); }, 3400); }
+    andar(3400);
+    puntos.forEach(function (p, i) { p.addEventListener("click", function () { ir(i); andar(9000); }); });
+    var x0 = null;
+    tel.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    tel.addEventListener("pointerup", function (e) {
+      if (x0 === null) { return; }
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 35) { ir(actual + (dx < 0 ? 1 : -1)); andar(9000); }
+    });
+    tel.addEventListener("pointercancel", function () { x0 = null; });
+    tel.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  }
+
+  /* El coach: como en la app, a cada visitante le toca uno al azar y lo puede cambiar en «Tu equipo». Se pinta su cara
+     y su nombre donde la página lo nombra (el teléfono, «Tu coach: …», «Che, …, ¿puedo…?") */
+  var COACHES = [
+    { k: "bill", n: "Bill", a: "El sereno", d: "Tranquilo. Primero cuida lo que tenés.", p: "Para el que cuida lo que tiene." },
+    { k: "rob", n: "Rob", a: "El cercano", d: "Te explica todo simple, un paso por vez.", p: "Para el que no quiere saber de inversiones." },
+    { k: "juno", n: "Juno", a: "La entrenadora", d: "Pone a prueba tus ideas con datos.", p: "Para el que tiene ideas propias." },
+    { k: "zoe", n: "Zoe", a: "La optimista", d: "Te empuja hacia tus metas, siempre con freno.", p: "Para el que quiere crecer rápido." },
+    { k: "sam", n: "Sam", a: "El analista", d: "Te muestra el dato que más dice y vos decidís.", p: "Para el que quiere ver los datos." }
+  ];
+  var CARPETA = "demo/coaches/", miCoach = null;
+  try { miCoach = COACHES.filter(function (c) { return c.k === localStorage.getItem("rumbo-landing-coach"); })[0] || null; } catch (e) {}
+  if (!miCoach) { miCoach = COACHES[Math.floor(Math.random() * COACHES.length)]; }
+  var pintarCoach = function () {
+    document.querySelectorAll("[data-coach-cara]").forEach(function (im) { im.src = CARPETA + miCoach.k + ".jpg"; im.alt = ""; });
+    document.querySelectorAll("[data-coach-nombre]").forEach(function (s) { s.textContent = miCoach.n; });
+  };
+  pintarCoach();
+
+  /* «Tu equipo»: los cinco de cuerpo entero, como la pantalla de elegir de la app (idea de artifacts/coach-elegir.js) */
+  var esc = document.querySelector(".escenario");
+  if (esc) {
+    var escena = esc.querySelector(".eq-escena"), caritas = esc.querySelector(".eq-caritas"), ficha = esc.querySelector(".eq-ficha");
+    var boton = esc.querySelector(".eq-elegir"), figs = [], idx = COACHES.indexOf(miCoach);
+    COACHES.forEach(function (c, i) {
+      var f = document.createElement("div"), im = document.createElement("img");
+      f.className = "eq-fig";
+      im.alt = ""; im.draggable = false; im.loading = "lazy";
+      im.onerror = function () { im.onerror = null; im.src = CARPETA + c.k + ".jpg"; };
+      im.src = CARPETA + c.k + "-cuerpo.jpg";
+      f.appendChild(im); escena.appendChild(f); figs.push(f);
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", c.n + ", " + c.a.toLowerCase());
+      b.innerHTML = '<img alt="" src="' + CARPETA + c.k + '.jpg">' + c.n;
+      b.addEventListener("click", function () { mostrar(i, true); });
+      caritas.appendChild(b);
+    });
+    var chispas = function (n, cerca) {
+      if (quieto) { return; }
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement("span");
+        s.className = "eq-chispa";
+        s.textContent = Math.random() < 0.7 ? "✦" : "✧";
+        s.style.left = (cerca ? 28 + Math.random() * 44 : 6 + Math.random() * 88) + "%";
+        s.style.top = (cerca ? 12 + Math.random() * 64 : 4 + Math.random() * 88) + "%";
+        s.style.fontSize = (10 + Math.random() * 16) + "px";
+        s.style.animationDelay = (Math.random() * 0.6) + "s";
+        escena.appendChild(s);
+        setTimeout(function (el) { return function () { el.remove(); }; }(s), 2100);
+      }
+    };
+    var mostrar = function (n, tocado) {
+      var t = COACHES.length;
+      idx = (n % t + t) % t;
+      figs.forEach(function (f, i) {
+        var d = (i - idx + t) % t;
+        f.className = "eq-fig " + (d === 0 ? "centro" : d === 1 ? "der" : d === t - 1 ? "izq" : "fuera");
+      });
+      var c = COACHES[idx];
+      ficha.querySelector(".eq-nombre").textContent = c.n;
+      ficha.querySelector(".eq-apodo").textContent = c.a;
+      ficha.querySelector(".eq-como").textContent = c.d;
+      ficha.querySelector(".eq-para").textContent = c.p;
+      caritas.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+      var es = c === miCoach;
+      boton.textContent = es ? c.n + " es tu coach" : "Elegir a " + c.n;
+      boton.classList.toggle("ya", es);
+      if (tocado && !quieto) {
+        ficha.classList.remove("cambia"); void ficha.offsetWidth; ficha.classList.add("cambia");
+        chispas(6, true);
+      }
+    };
+    mostrar(idx, false);
+    esc.querySelector(".eq-flecha.a").addEventListener("click", function () { mostrar(idx - 1, true); });
+    esc.querySelector(".eq-flecha.b").addEventListener("click", function () { mostrar(idx + 1, true); });
+    boton.addEventListener("click", function () {
+      var c = COACHES[idx];
+      if (c === miCoach) { return; }
+      miCoach = c;
+      try { localStorage.setItem("rumbo-landing-coach", c.k); } catch (e) {}
+      pintarCoach();
+      chispas(16, true);
+      esc.classList.remove("salta"); void esc.offsetWidth; esc.classList.add("salta");
+      setTimeout(function () { esc.classList.remove("salta"); }, 600);
+      mostrar(idx, false);
+    });
+    var x1 = null;
+    escena.addEventListener("pointerdown", function (e) { x1 = e.clientX; });
+    escena.addEventListener("pointerup", function (e) {
+      if (x1 === null) { return; }
+      var dx = e.clientX - x1; x1 = null;
+      if (Math.abs(dx) > 40) { mostrar(idx + (dx < 0 ? 1 : -1), true); }
+    });
+    escena.addEventListener("pointercancel", function () { x1 = null; });
+    esc.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { mostrar(idx - 1, true); } else if (e.key === "ArrowRight") { mostrar(idx + 1, true); }
+    });
+    /* La aparición mágica, una vez, cuando la sección entra en pantalla */
+    if ("IntersectionObserver" in window && !quieto) {
+      var magia = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) { return; }
+        magia.disconnect();
+        esc.classList.add("entra");
+        chispas(22, false);
+        setTimeout(function () { esc.classList.remove("entra"); }, 1500);
+      }, { threshold: 0.35 });
+      magia.observe(esc);
+    }
   }
 
   /* El camino: el caminante sube y cada nivel se enciende cuando llega */

@@ -27,16 +27,23 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="redondo.css">
 <link rel="stylesheet" href="celular.css">
+<link rel="stylesheet" href="equipo.css">
 </head>
 <body>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#F6C445" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-11 4 6 2-3 6 8z"/><circle cx="17" cy="5" r="2"/></svg>Rumbo</a>
-  <ul>
-    <li><a href="#pantallas">Cómo funciona</a></li>
-    <li><a href="#camino">El camino</a></li>
-    <li><a href="#filosofia">La filosofía</a></li>
-    <li><a href="#datos">Tus datos</a></li>
+  <!-- Menú por grupos (04-dic): Producto y Método abren un submenú -->
+  <ul class="menu">
+    <li class="grupo"><a href="#pantallas">Producto</a><div class="sub">
+      <a href="#pantallas"><b>Cómo funciona</b><span>Tu plata, tu mes y tu coach</span></a>
+      <a href="#equipo"><b>Tu coach</b><span>Cinco estilos, uno es tuyo</span></a>
+      <a href="#dejas"><b>Qué dejás de hacer</b><span>Adiós a la planilla</span></a></div></li>
+    <li class="grupo"><a href="#propuesta">Método</a><div class="sub">
+      <a href="#propuesta"><b>Por qué Rumbo</b><span>Tu plata trabajando por vos</span></a>
+      <a href="#camino"><b>Los cinco niveles</b><span>De Aprendiz a Libre</span></a>
+      <a href="#filosofia"><b>Las ideas detrás</b><span>Kiyosaki, Sethi, Hill y Naval</span></a></div></li>
+    <li><a href="#privacidad">Privacidad</a></li>
     <li><a href="planes.html">Planes</a></li>
     <li><a href="#ayuda">Ayuda</a></li>
   </ul>
@@ -51,7 +58,7 @@
       <p class="eyebrow">Tu coach de finanzas personales con IA</p>
       <h1>Marcá el rumbo de tu <em>libertad económica</em>.</h1>
       <p class="hook"><span class="solo-ancho">La libertad económica es el trabajo de una vida. </span>¿Cuánto trabaja hoy tu plata por vos? Rumbo te lo muestra y te acompaña, mes a mes, hasta que pague todos tus gastos.</p>
-      <p class="confi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Vos tenés el control de tus datos: se guardan en tu celular y nadie más puede verlos.</p>
+      <p class="confi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Vos tenés el control: tus datos quedan en tu celular y Rumbo no puede verlos.</p>
       <div class="botones">
         <a class="btn primary" href="#" data-abre="invitacion">Quiero una invitación</a>
         <a class="btn" href="demo/">Probar la demo</a>
@@ -65,7 +72,8 @@
         <div class="vista" data-pantalla="activos"></div>
         <div class="vista" data-pantalla="mes"></div>
       </div></div>
-      <div class="puntos" id="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="puntos" id="puntos" role="group" aria-label="Pantallas de la app">
+        <button type="button" aria-label="Coach"></button><button type="button" aria-label="Inicio"></button><button type="button" aria-label="Activos"></button><button type="button" aria-label="Mes"></button></div>
       <p class="ejemplo"><b>Sofía es Aprendiz</b> y va camino a su libertad económica: su plata ya paga el 18% de sus gastos.</p>
     </div>
   </div>
@@ -97,7 +105,7 @@
       <h3>Tu mes, claro</h3>
       <p class="resumen">Cuánto entró, cuánto salió y cuánto quedó, sin cargar gasto por gasto.</p>
       <ul class="puntas">
-        <li><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg><div><b>Subís el resumen y listo</b><span>Rumbo lo lee y ordena cada compra en su rubro.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg><div><b>Subís tus resúmenes y listo</b><span>Rumbo los lee y ordena cada compra en su rubro. No cargás nada uno por uno.</span></div></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><div><b>El año a la vista</b><span>Ves cómo viene cada mes y si vas mejor o peor que antes.</span></div></li>
         <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><div><b>Dónde se fue, rubro por rubro</b><span>Tocás un rubro y ves las compras, los comercios y cuántas veces.</span></div></li>
       </ul>
@@ -106,20 +114,34 @@
   </div>
   <div class="bloque aparece">
     <div class="texto">
-      <h3>Un coach a tu lado</h3>
+      <h3>Un coach a tu lado <a class="mi-coach" href="#equipo"><img data-coach-cara src="demo/coaches/zoe.jpg" alt=""><span>Tu coach: <b data-coach-nombre>Zoe</b></span></a></h3>
       <p class="resumen">Le preguntás lo que quieras de tus finanzas y te contesta con tus números.</p>
       <ul class="puntas">
         <li><svg viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4z"/></svg><div><b>Preguntás como hablás</b><span>«¿Podemos cambiar el auto este año?» Y te muestra las opciones.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.500 14a4 4 0 0 0 7 0M9 10h.01M15 10h.01"/></svg><div><b>Alienta, no reta</b><span>Arranca por lo que mejoraste y respeta lo que no querés tocar.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><b>Pocas propuestas, concretas</b><span>Cada una con su monto y con el tiempo que te pide.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><div><b>Elegís quién te habla</b><span>Cinco coaches, cada uno con su estilo: más sereno, más directo o más entusiasta. Tus números son los mismos.</span>
-          <span class="coaches" aria-label="Bill, Rob, Juno, Zoe y Sam">
-            <i><img src="demo/coaches/bill.jpg" alt=""><em>Bill</em></i><i><img src="demo/coaches/rob.jpg" alt=""><em>Rob</em></i><i><img src="demo/coaches/juno.jpg" alt=""><em>Juno</em></i><i><img src="demo/coaches/zoe.jpg" alt=""><em>Zoe</em></i><i><img src="demo/coaches/sam.jpg" alt=""><em>Sam</em></i>
-          </span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.500 14a4 4 0 0 0 7 0M9 10h.01M15 10h.01"/></svg><div><b>Saca lo mejor de vos</b><span>Arranca por lo que mejoraste y trabaja sobre tus fortalezas.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 19h4v-4h4v-4h4V7h3"/></svg><div><b>Pasos chicos, hábitos que quedan</b><span>Pocas propuestas, cada una con su monto y el tiempo que te pide.</span></div></li>
       </ul>
     </div>
     <div class="marco"><div class="tel fija"><div class="pant"><div class="vista" data-pantalla="coach"></div></div></div></div>
   </div>
+</div></section>
+
+<!-- El equipo de coaches, como la pantalla de elegir de la app (04-dic): cuerpo entero, aparición mágica y chispas -->
+<section id="equipo" class="aparece"><div class="wrap">
+ <div class="escenario">
+  <div class="eq-texto">
+   <span class="insignia">Tu equipo</span>
+   <h2 class="titulo">Cinco coaches. <strong>Uno es tuyo.</strong></h2>
+   <p class="bajada">Te toca uno al azar y lo cambiás cuando quieras: mantené apretada su cara. Cambia el tono, no tus números.</p>
+   <div class="eq-ficha" aria-live="polite"><b class="eq-nombre">Zoe</b><span class="eq-apodo">La optimista</span><p class="eq-como">Te empuja hacia tus metas, siempre con freno.</p><p class="eq-para">Para el que quiere crecer rápido.</p></div>
+   <div class="eq-caritas" role="group" aria-label="Elegí un coach"></div>
+   <button type="button" class="eq-elegir">Zoe es tu coach</button>
+  </div>
+  <div class="eq-lado">
+   <div class="eq-escena" aria-hidden="true"><div class="eq-anillo"></div><div class="eq-piso"></div></div>
+   <button type="button" class="eq-flecha a" aria-label="Coach anterior">‹</button><button type="button" class="eq-flecha b" aria-label="Coach siguiente">›</button>
+  </div>
+ </div>
 </div></section>
 
 <section id="propuesta" class="aparece"><div class="wrap">
@@ -135,7 +157,7 @@
 </div></section>
 
 <section id="camino" class="aparece"><div class="wrap">
-  <span class="sobre">El camino</span>
+  <span class="sobre">Los cinco niveles</span>
   <h2 class="titulo">De aprendiz a <strong>libre</strong>, el ritmo lo marcás vos.</h2>
   <p class="bajada">La libertad económica no llega de golpe. Rumbo la convierte en un sendero con cinco paradas, y te dice siempre cuál es la próxima.</p>
   <div class="camino">
@@ -165,7 +187,7 @@
       <div class="nivel"><span>Nivel 4</span><b>Maestro</b><p>Casi todos tus gastos se pagan solos. Elegís en qué trabajar.</p></div>
       <div class="nivel"><span>Cumbre</span><b>Libre</b><p>El anillo se cerró: tu plata paga tu vida.</p></div>
     </div>
-    <!-- idea de Nico, 04-dic: contenido para aprender, ligado a lo que propone el coach. Se anuncia, todavía no existe -->
+    <!-- 04-dic: contenido para aprender, ligado a lo que propone el coach. Se anuncia, todavía no existe -->
     <div class="aprende">
       <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
       <div><span class="pronto">Próximamente</span><b>Aprendé en el camino</b><p>Cada mes, un podcast o un video corto elegido por tu coach para tu próxima parada: activos y pasivos, ahorro, inversión.</p></div>
@@ -177,7 +199,7 @@
   <span class="sobre">Qué dejás de hacer</span>
   <h2 class="titulo">Menos planilla, <strong>más decisiones</strong>.</h2>
   <p class="bajada">Rumbo reemplaza tu planilla de gastos y hace el trabajo aburrido. Vos mirás, entendés y decidís.</p>
-  <div class="cambio"><div class="antes">Cargar gasto por gasto todos los meses</div><div class="flecha">→</div><div class="ahora"><b>Subís el resumen de la tarjeta y listo</b><span>Rumbo lo lee, ordena cada compra en su rubro y te muestra lo que no reconoce.</span></div></div>
+  <div class="cambio"><div class="antes">Cargar gasto por gasto todos los meses</div><div class="flecha">→</div><div class="ahora"><b>Subís tus resúmenes y listo</b><span>Rumbo los lee, ordena cada compra en su rubro y te muestra lo que no reconoce.</span></div></div>
   <div class="cambio"><div class="antes">Guardar tickets para pasarlos después</div><div class="flecha">→</div><div class="ahora"><b>Le sacás una foto</b><span>Te muestra qué entendió antes de guardar nada.</span></div></div>
   <div class="cambio"><div class="antes">Armar el cierre del mes a mano</div><div class="flecha">→</div><div class="ahora"><b>Abrís «Mes»: entró, salió y quedó</b><span>Con el detalle de dónde se fue, rubro por rubro.</span></div></div>
   <div class="cambio"><div class="antes">Buscar un dato en la planilla</div><div class="flecha">→</div><div class="ahora"><b>Le preguntás al coach</b><span>«¿Cuánto gastamos en el súper en noviembre?» Contesta con tus números.</span></div></div>
@@ -186,7 +208,7 @@
 </div></section>
 
 <section id="filosofia" class="aparece"><div class="wrap">
-  <span class="sobre">La filosofía</span>
+  <span class="sobre">Las ideas detrás</span>
   <h2 class="titulo">Ideas probadas, <strong>puestas a trabajar</strong>.</h2>
   <p class="bajada">Rumbo toma lo que enseñan los que le cambiaron la vida a millones de personas y lo vuelve un método para que lo uses todos los meses.</p>
   <div class="autores">
@@ -236,14 +258,17 @@
   </div>
 </div></section>
 
-<section id="datos" class="aparece"><div class="wrap">
-  <span class="sobre">Tus datos</span>
+<!-- Privacidad (04-dic): Rumbo como empresa nunca ve ni se lleva los datos. Cada frase sale de la tabla
+     «Qué se puede prometer con verdad» de ONBOARDING.md; nada de «si borrás la app se borra todo» mientras la fila 11 siga abierta -->
+<section id="privacidad" class="aparece"><div class="wrap">
+  <span class="sobre">Privacidad de tus datos</span>
   <h2 class="titulo">Tus finanzas son <strong>tuyas</strong>. Ni nosotros las vemos.</h2>
-  <p class="bajada">Otras apps te piden la clave del banco y guardan todo en sus servidores. Rumbo está pensada al revés.</p>
-  <div class="grilla">
-    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Quedan en tu celular</h3><p>Tus números se guardan en tu celular, y tus archivos en tu propia nube. No hay una copia en un servidor nuestro.</p></div>
+  <p class="bajada">Otras apps te piden la clave del banco y guardan todo en sus servidores. Rumbo está pensada al revés: no tiene servidores donde guardar tus números.</p>
+  <div class="grilla cuatro-datos">
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Quedan en tu app</h3><p>Lo que conectás (tarjetas, cuentas, planilla) queda en tu app. Rumbo no lo guarda en sus servidores ni puede verlo.</p></div>
     <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Sin la clave de tu banco</h3><p>Rumbo nunca se conecta a tus cuentas ni puede mover plata. Entra lo que vos le das: un resumen, un ticket, un saldo.</p></div>
-    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Cifrado en cada consulta</h3><p>Cuando le preguntás algo al coach, la consulta viaja cifrada y directo al modelo de inteligencia artificial, solo para responderte. No pasa por nuestros servidores ni queda guardada en ellos.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 13l2 2 3-4"/></svg></div><h3>Tus archivos no se tocan</h3><p>Rumbo lee tus resúmenes y guarda solo los números. El archivo sigue donde estaba: en tu mail, tu Drive o tu iCloud.</p></div>
+    <div class="item"><div class="icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>El coach, sin intermediarios</h3><p>Al coach le llegan tu pregunta y las cifras justas, cifradas y sin pasar por nuestros servidores. El modelo no las usa para entrenar.</p></div>
   </div>
 </div></section>
 
@@ -257,7 +282,7 @@
     <div class="paso"><h3>Instalá la app</h3><p>Te llega un link para instalarla en tu iPhone con TestFlight, la app de pruebas de Apple.</p></div>
     <div class="paso"><h3>Conectá el coach</h3><p>Creás tu cuenta en Anthropic y pegás tu clave en Rumbo. Te guiamos paso a paso.</p></div>
     <div class="paso"><h3>Subí tu primer resumen</h3><p>El de tu tarjeta alcanza. En minutos ves tu mes ordenado y tu punto de partida en el camino.</p></div>
-    <div class="paso"><h3>Sumá a tu familia</h3><p>Desde tu perfil invitás a tu pareja con un link que solo ella puede usar, con su mail.</p></div>
+    <div class="paso"><h3>Sumá a tu familia</h3><p>Desde tu perfil sumás a tu pareja. Cada uno decide qué comparte con la casa.</p></div>
   </div>
   <div class="botones"><a class="btn primary" href="#" data-abre="invitacion">Quiero una invitación</a></div>
  </div>
@@ -279,7 +304,7 @@
   <details><summary>¿Rumbo me dice en qué invertir?</summary><p>No. Te muestra dónde estás parado y qué rinde lo que ya tenés. Las decisiones de inversión son tuyas.</p></details>
   <details><summary>¿Cuánto cuesta?</summary><p>Hoy es gratis para Friends and Family, con invitación. El coach usa tu propia cuenta de Anthropic, que se paga aparte: calculá entre USD 1 y 7 por mes. Más adelante va a haber planes pagos. <a href="planes.html">Ver los planes</a>.</p></details>
   <details><summary>¿Funciona en Android?</summary><p>Todavía no. Por ahora es solo para iPhone.</p></details>
-  <details><summary>¿La puedo usar con mi pareja?</summary><p>Sí. Desde tu perfil la invitás con un link que solo ella puede usar, y tiene una vista simple para mirarla de a dos.</p></details>
+  <details><summary>¿La puedo usar con mi pareja?</summary><p>Sí. Desde tu perfil sumás a tu pareja. Cada uno decide qué comparte con la casa y qué queda solo suyo.</p></details>
   <p style="margin-top:22px"><a class="btn oscuro" href="demo/">Probar la demo</a></p>
 </div></section>
 
@@ -328,12 +353,12 @@
     <div class="fila"><span>Salidas</span><b>USD 380</b></div></div>
 </template>
 <template id="p-coach">
-  <div class="cab"><img class="cara-co" src="demo/coaches/zoe.jpg" alt=""><div><small><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tus datos son tuyos</small><h4>Coach</h4></div></div>
+  <div class="cab"><img class="cara-co" data-coach-cara src="demo/coaches/zoe.jpg" alt=""><div><small><svg class="candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tus datos son tuyos</small><h4>Coach <span data-coach-nombre>Zoe</span></h4></div></div>
   <div class="burbuja yo">¿Podemos cambiar el auto este año?</div>
-  <div class="burbuja coach">¡Se puede! Con ahorros, el colchón baja de 7 a 4 meses y en unos diez lo recuperan.</div>
-  <div class="burbuja coach">Si esperan a marzo, llegan con el colchón entero. Eso sí: que no baje de 4 meses.</div>
+  <div class="burbuja coach">¡Se puede! El colchón baja de 7 a 4 meses y en unos diez lo recuperan. Si esperan a marzo, llegan con el colchón entero.</div>
   <div class="burbuja yo">¿Y cuánto gastamos en el súper?</div>
   <div class="burbuja coach">USD 920 en noviembre, 6% menos que en octubre. ¡Bien ahí!</div>
+  <div class="campo-co"><span>Che, <span data-coach-nombre>Zoe</span>, ¿puedo…?</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></div>
 </template>
 
 <script src="rumbo.js"></script>
