@@ -10,11 +10,11 @@
   nav.top .btn.chico{padding:8px 13px;font-size:13px}
 
   /* Portada */
-  .hero .wrap{gap:22px;padding-top:26px;padding-bottom:0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:26px;padding-bottom:0}
   .hero::before{background:linear-gradient(180deg,rgba(20,22,44,.9) 0%,rgba(34,38,75,.72) 46%,rgba(34,38,75,.15) 78%,rgba(20,22,44,.3) 100%)}
   .eyebrow{font-size:10.5px;letter-spacing:.9px;margin-bottom:10px;white-space:nowrap}
   .hero .tabs{display:none}
-  .hero h1{font-size:40px;line-height:1.02;margin-bottom:12px}
+  .hero h1{font-size:min(40px,9.8vw);line-height:1.02;margin-bottom:12px}
   .solo-ancho{display:none}
   .hook{font-size:17px;line-height:1.42;margin-bottom:16px}
   .hero .botones{flex-direction:column;align-items:stretch;gap:4px}
@@ -62,4 +62,11 @@
   footer.pie .wrap{flex-direction:column;gap:10px}
   .tarjetas{margin-top:-24px}
   .cabeza{padding:44px 0 56px}
+}
+/* Pantallas angostas (Android de 360 px o menos): la línea de arriba y «libertad económica» pueden partirse antes que cortarse */
+@media (max-width:380px){
+  .eyebrow{white-space:normal;font-size:10px;letter-spacing:.6px}
+}
+@media (max-width:340px){
+  h1 em{white-space:normal}
 }

@@ -2,7 +2,7 @@
   --noche:#22264B;--violeta:#6E3E7A;--rojo:#D9452B;--naranja:#F08A2F;--sol:#F6C445;
   --bg:#F3F0E8;--papel:#FBF9F4;--ink:#14202B;--ink2:rgba(20,32,43,.74);--ink3:rgba(20,32,43,.54);
   --linea:rgba(20,32,43,.12);--go:#3B7A4B;
-  --titulo:"Avenir Next Condensed","Avenir Next","Helvetica Neue",system-ui,sans-serif;
+  --titulo:"Avenir Next Condensed","Avenir Next","Helvetica Neue","sans-serif-condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
   --foto:url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Fitz_Roy_El_Chalten_sunrise-5.jpg/1920px-Fitz_Roy_El_Chalten_sunrise-5.jpg");
 }
 *{box-sizing:border-box}
