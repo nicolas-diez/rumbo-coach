@@ -4,7 +4,7 @@
 
   /* A dónde llegan los pedidos de invitación y de demo. El asunto empieza siempre con «Rumbo ·»,
      para poder filtrarlos en la bandeja. Cuando sean muchos, se cambia por un formulario. */
-  var DESTINO = "contacto@ejemplo.com";
+  var DESTINO = "greti10@yahoo.com";
 
   /* Secciones que aparecen al bajar */
   var secciones = document.querySelectorAll(".aparece");
@@ -478,6 +478,7 @@
   var TEXTOS = {
     invitacion: ["Pedí tu invitación", "Rumbo se abre de a pocas personas. Dejanos tus datos y te escribimos.", "Pedido de invitación", "Quiero una invitación para usar Rumbo."],
     demo: ["Pedí una demo", "Te la mostramos en vivo, en 15 minutos, con una familia de ejemplo.", "Pedido de demo", "Quiero ver una demo de Rumbo."],
+    contacto: ["Escribinos", "Dejanos tus datos y te contestamos. En el mail que se abre podés contarnos qué necesitás.", "Contacto", "Quiero hacer una consulta sobre Rumbo."],
     aviso: ["Te avisamos cuando salga", "Dejanos tus datos y te escribimos cuando Rumbo esté abierta para todos.", "Avisar cuando salga", "Quiero que me avisen cuando Rumbo esté abierta para todos."]
   };
   document.querySelectorAll("[data-abre]").forEach(function (b) {
