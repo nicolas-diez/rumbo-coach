@@ -46,6 +46,22 @@
     document.querySelectorAll(PIEZAS).forEach(function (el) { el.classList.add("esc"); entra.observe(el); });
   }
 
+  /* El menú del celular: las tres rayitas abren y cierran el panel. Se cierra también al tocar un link, con Escape
+     o si la pantalla se agranda hasta el menú de escritorio */
+  var barraNav = document.querySelector("nav.top"), hamb = document.querySelector(".hamb");
+  if (barraNav && hamb) {
+    var menuAbierto = function (si) {
+      barraNav.classList.toggle("abierto", si);
+      document.body.classList.toggle("menu-abierto", si);
+      hamb.setAttribute("aria-expanded", si ? "true" : "false");
+      hamb.setAttribute("aria-label", si ? "Cerrar el menú" : "Abrir el menú");
+    };
+    hamb.addEventListener("click", function () { menuAbierto(!barraNav.classList.contains("abierto")); });
+    barraNav.querySelectorAll(".menu a").forEach(function (a) { a.addEventListener("click", function () { menuAbierto(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && barraNav.classList.contains("abierto")) { menuAbierto(false); hamb.focus(); } });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) { if (m.matches) { menuAbierto(false); } });
+  }
+
   /* Las pantallas: se escriben una vez y se copian donde hagan falta */
   document.querySelectorAll("[data-pantalla]").forEach(function (hueco) {
     var molde = document.getElementById("p-" + hueco.getAttribute("data-pantalla"));

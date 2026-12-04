@@ -321,3 +321,33 @@ dialog .aviso{margin:14px 0 0;font-size:14.5px;color:var(--go);font-weight:600;m
   .cinta .pista,.estrella,.paso-a,.paso-b{animation:none}
   .vista{transition:none}
 }
+
+/* El menú en el celular (04-dic): tres rayitas que se vuelven una cruz y abren un panel con los mismos grupos del
+   menú de escritorio. En escritorio el botón no se ve */
+.hamb{display:none}
+@media (max-width:900px){
+  nav.top .wrap{gap:10px}
+  nav.top .btn.chico{margin-left:auto}
+  .hamb{display:grid;align-content:center;justify-items:center;gap:5px;flex:0 0 42px;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer;padding:0}
+  .hamb i{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+  nav.top.abierto .hamb i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.top.abierto .hamb i:nth-child(2){opacity:0}
+  nav.top.abierto .hamb i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hamb:focus-visible{outline:2px solid var(--sol);outline-offset:2px}
+  /* el panel ocupa la pantalla debajo de la barra */
+  nav.top.abierto ul.menu{display:block;position:absolute;left:0;right:0;top:100%;height:calc(100vh - 100%);height:calc(100dvh - 62px);
+    overflow-y:auto;overscroll-behavior:contain;margin:0;padding:12px 22px 40px;background:#14162c;border-top:1px solid rgba(255,255,255,.12);font-size:20px;animation:menu-entra .22s ease-out}
+  nav.top.abierto .menu>li{border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.top.abierto .menu>li>a{display:block;padding:15px 0;color:#fff;font-weight:600}
+  nav.top.abierto .grupo>a{padding-bottom:4px!important;font-size:12.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--sol)!important}
+  nav.top.abierto .grupo>a::after{display:none}
+  nav.top.abierto .sub{position:static;opacity:1;visibility:visible;transform:none;padding:0 0 10px;min-width:0;transition:none}
+  nav.top.abierto .sub::before{display:none}
+  nav.top.abierto .sub a{margin:0;padding:10px 0;border-radius:0}
+  nav.top.abierto .sub b{font-size:18px}
+  nav.top.abierto .sub span{font-size:14px}
+  body.menu-abierto{overflow:hidden}
+}
+@media (max-width:700px){nav.top.abierto ul.menu{height:calc(100dvh - 54px)}}
+@keyframes menu-entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){nav.top.abierto ul.menu{animation:none}.hamb i{transition:none}}
