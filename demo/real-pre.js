@@ -446,6 +446,10 @@ ${RU.rojo>0?`<div class="coach"><span class="et">${t('Qué se desalineó')}</spa
  <p>${t('Desde {0} quedan unos {1} por mes',mesN(RU.rojo_desde),U(-RU.rojo))}${INV?t(INV.rend<0?', y lo invertido bajó {0}% en el año':', y lo invertido subió {0}% en el año',dc(INV.rend*100,1)):''}. ${t('Lo que se invierte de ese ahorro acerca la independencia.')}</p></div>`}`);
 document.getElementById('v-coach').insertAdjacentHTML('afterbegin',EJ);
 document.getElementById('v-forecast').insertAdjacentHTML('afterbegin','<div class="ej">'+t('{0} es real. {1} se arma con lo que salió este año',M[0].slice(0,4),+M[0].slice(0,4)+1)+'</div>');
-document.querySelector('.aviso').textContent=RU.demo?t('Rumbo · ejemplo con una familia inventada'):t('Rumbo · tus números reales, a {0}',mUC);
+(function(){var av=document.querySelector('.aviso');if(!av)return;
+ if(!RU.demo){av.textContent=t('Rumbo · tus números reales, a {0}',mUC);return}
+ av.textContent='';var a=document.createElement('a');a.href='../';a.target='_top';a.textContent=t('‹ Volver');
+ a.style.cssText='color:inherit;font-weight:700;text-decoration:none;margin-right:12px;padding:4px 0';
+ av.appendChild(a);av.appendChild(document.createTextNode(t('Rumbo · ejemplo con una familia inventada')))})();
 document.title='Rumbo';
 }

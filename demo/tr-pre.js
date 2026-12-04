@@ -275,6 +275,7 @@ trSumar({en:{
  'Lo que se invierte de ese ahorro acerca la independencia.':'Whatever of those savings gets invested brings independence closer.',
  '{0} es real. {1} se arma con lo que salió este año':'{0} is real. {1} is built from what went out this year',
  'Rumbo · ejemplo con una familia inventada':'Rumbo · sample with a made-up family',
+ '‹ Volver':'‹ Back',
  'Rumbo · tus números reales, a {0}':'Rumbo · your real numbers, as of {0}'
 },pt:{
  'Esta pantalla todavía tiene datos de ejemplo':'Esta tela ainda tem dados de exemplo',
@@ -552,6 +553,7 @@ trSumar({en:{
  'Lo que se invierte de ese ahorro acerca la independencia.':'O que se investe dessa poupança aproxima a independência.',
  '{0} es real. {1} se arma con lo que salió este año':'{0} é real. {1} se monta com o que saiu este ano',
  'Rumbo · ejemplo con una familia inventada':'Rumbo · exemplo com uma família inventada',
+ '‹ Volver':'‹ Voltar',
  'Rumbo · tus números reales, a {0}':'Rumbo · seus números reais, até {0}'
 }});
 

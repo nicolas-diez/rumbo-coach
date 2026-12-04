@@ -269,7 +269,7 @@
 
 
 
-
+["Compras","Shopping","Compras"],
 
 
 ["Comidas","Meals","Refeições"],

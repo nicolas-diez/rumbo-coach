@@ -131,7 +131,7 @@ trSumar({en:{
 'Pagado {0} · previsto {1}':'Paid {0} · planned {1}','1 comprobante':'1 receipt','{0} comprobantes':'{0} receipts','Previsto':'Planned','{0} por {1} de {2} previstos':'{0} for {1} of {2} planned',
 'Con comprobante':'With receipt',' · estaba previsto {0}':' · {0} was planned','{0} por {1}, más que lo previsto ({2})':'{0} for {1}, more than planned ({2})',
 'Tarjeta':'Card','{0} consumo':'{0} purchase','{0} consumos':'{0} purchases','varias en cuotas':'several in installments','ya descontada la devolución':'return already deducted',
-'Reintegros':'Refunds','Lo que te devolvieron por compras con tarjeta · ya restado del total':'What you got back on card purchases · already subtracted from the total',
+'Reintegros':'Refunds',
 'Todo lo que salió en {0}':'Everything that went out in {0}','Todo lo que sale en {0}':'Everything going out in {0}','Todo lo que saldría en {0}':'Everything that would go out in {0}',
 'Tarjetas que vencen en {0}':'Cards due in {0}','Efectivo, débito y transferencias':'Cash, debit and transfers',' · en dólares, a {0}':' · in dollars, at {0}',
 'Con tarjeta, {0}: los resúmenes que se pagan en {1}':'By card, {0}: the statements paid in {1}',', casi todo compras de {0}':', mostly purchases from {0}',
@@ -141,7 +141,7 @@ trSumar({en:{
 ' Ya están restados {0} de reintegros.':' {0} in refunds is already subtracted.','Lo que recuperaste en {0}':'What you got back in {0}',
 'Por compras con tarjeta, {0}: ya restados de lo que salió.':'On card purchases, {0}: already subtracted from what went out.',
 'Por compras con dinero en cuenta, {0}: tu planilla ya los descuenta de lo que va sin tarjeta.':'On purchases with account money, {0}: your spreadsheet already deducts them from what goes without a card.',
-'Es el total que cargaste en tu planilla. El detalle de cada reintegro empieza en julio.':'It\'s the total you entered in your spreadsheet. The detail of each refund starts in July.',
+
 'con tarjeta':'by card','con dinero en cuenta':'with account money','Sin rubro todavía':'No category yet','Todavía no hay datos cargados para armar el año.':'There\'s no data yet to build the year.',
 'Con tarjeta, {0} de {1} resumen':'By card, {0} from {1} statement','Con tarjeta, {0} de {1} resúmenes':'By card, {0} from {1} statements',
 'Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes.':'Without a card, {0}: the plan in your spreadsheet, adjusted with your receipts.',
@@ -150,8 +150,8 @@ trSumar({en:{
 '{0} movimientos de {1} tarjeta':'{0} transactions on {1} card','{0} movimientos de {1} tarjetas':'{0} transactions on {1} cards',': más o menos {0} del gasto del mes':': roughly {0} of the month\'s spending',
 'Con los dólares a $ {0}, el total es $ {1}. ':'With dollars at $ {0}, the total is $ {1}. ','El porcentaje y la barra de cada rubro son su parte de ese total. Tocá un rubro para abrirlo.':'Each category\'s percentage and bar are its share of that total. Tap a category to open it.',
 '* Incluye comercios que tu índice todavía no tenía: los ubiqué por el nombre y falta que los confirmes. Sin eso, el {0} de la plata quedaba sin rubro.':'* Includes merchants your index didn\'t have yet: I placed them by name and you still need to confirm them. Without that, {0} of the money had no category.',
-'Quedó 1 comercio sin rubro en {1}, por {2}':'1 merchant without a category in {1}, for {2}','Quedaron {0} comercios sin rubro en {1}, por {2}':'{0} merchants without a category in {1}, for {2}',
-'. Acá van los {0} de más monto':'. Here are the {0} largest',' Hay más de meses anteriores: te los voy mostrando de a 5 cuando estos estén resueltos.':' There are more from previous months: I\'ll show them 5 at a time once these are sorted.',
+
+
 '{0} es lo previsto: {1}.':'{0} is the plan: {1}.','{0}: {1}, igual que {2}.':'{0}: {1}, the same as {2}.','{0}: {1}, {2} menos que {3}.':'{0}: {1}, {2} less than {3}.','{0}: {1}, {2} más que {3}.':'{0}: {1}, {2} more than {3}.',
 'Igual al promedio del año.':'Same as the yearly average.','{0} por debajo del promedio del año, {1}.':'{0} below the yearly average, {1}.','{0} por encima del promedio del año, {1}.':'{0} above the yearly average, {1}.',
 'Tocá un mes para verlo.':'Tap a month to see it.',
@@ -192,6 +192,19 @@ trSumar({en:{
 'No, descartalo':'No, discard it','Elegí un rubro de la lista.':'Pick a category from the list.','Listo, quedó guardado.':'Done, it\'s saved.','Ese ticket ya estaba resuelto.':'That receipt was already handled.',
 'Listo, lo descarté.':'Done, I discarded it.','Listo, quedó en {0}. El próximo ticket de este comercio sale con ese rubro.':'Done, it\'s in {0}. The next receipt from this merchant will get that category.',
 'Ya está en tu {0}':'Already on your {0}','Pagado en efectivo':'Paid in cash','Pagado sin tarjeta':'Paid without a card','No vino en la tarjeta':'Not on the card','Todavía no vino en la tarjeta':'Not on the card yet',
+'Cargado 2 veces: no suma':'Entered twice: not counted','Ese pago ya lo tenía del mail. Cuento uno solo.':'I already had that payment from email. I count just one.',
+'Es el mismo gasto que {0} del {1}. Lo cuento una sola vez.':'It\'s the same expense as {0} on {1}. I count it only once.','Ver los dos':'See both',
+'Pago leído del mail':'Payment read from email','Cargado a mano':'Entered by hand','Ticket':'Receipt',
+'Tienen el mismo monto y día, pero otro comercio. Por ahora cuento los dos.':'Same amount and day, but a different store. For now I count both.',
+'Es la misma foto subida 2 veces. Cuento uno solo.':'It\'s the same photo uploaded twice. I count just one.',
+'Me dijiste que es el mismo gasto. Cuento uno solo.':'You told me it\'s the same expense. I count just one.',
+'Tienen el mismo comercio, monto y día. Cuento uno solo.':'Same store, amount and day. I count just one.',
+'¿Es el mismo gasto?':'Is it the same expense?','Esto parece cargado 2 veces':'This looks entered twice','Cargaste 2 veces el mismo gasto':'You entered the same expense twice',
+'No suma':'Not counted','No es un duplicado':'It\'s not a duplicate','Sí, es el mismo':'Yes, it\'s the same','No, son dos gastos':'No, they\'re two expenses',
+'Eso ya estaba resuelto.':'That was already resolved.','Listo, cuento uno solo.':'Done, I count just one.','Listo, ahora cuento los dos.':'Done, now I count both.',
+'1 gasto estaba cargado 2 veces: lo cuento una sola vez.':'1 expense was entered twice: I count it only once.',
+'{0} gastos estaban cargados 2 veces: los cuento una sola vez.':'{0} expenses were entered twice: I count them only once.',
+'{0} · {1} · lo cuento una sola vez':'{0} · {1} · I count it only once','{0} y {1} · {2} · {3}':'{0} and {1} · {2} · {3}',
 'Es el mismo gasto que «{0}» del {1} en tu {2}. Lo cuento una sola vez.':'It\'s the same charge as “{0}” on {1} on your {2}. I count it only once.',
 'Parece el mismo gasto que «{0}» del {1} en tu {2}. Lo cuento una sola vez.':'It looks like the same charge as “{0}” on {1} on your {2}. I count it only once.',
 'Lo pagaste en efectivo: lo cuento aparte de las tarjetas.':'You paid in cash: I count it separately from the cards.','Lo pagaste sin tarjeta: lo cuento aparte de las tarjetas.':'You paid without a card: I count it separately from the cards.',
@@ -231,7 +244,7 @@ trSumar({en:{
 'No pudimos conectar con {0}.':'We couldn\'t connect to {0}.',' Lo que ves es del {0}.':' What you see is from {0}.','No pudimos {0}. ':'We couldn\'t {0}. ','Lo que ves es del {0}.':'What you see is from {0}.',
 'Probar de nuevo':'Try again','Tu coach · {0}':'Your coach · {0}',
 'Auto: nafta y peajes':'Car: gas and tolls','Delivery':'Delivery','Donaciones':'Donations','Impuestos y comisiones':'Taxes and fees',
-'Indumentaria y moda':'Clothing and fashion','Internet y celular':'Internet and phone','Restaurantes y cafés':'Restaurants and cafes','Salud y farmacia':'Health and pharmacy','Seguros':'Insurance',
+'Compras, indumentaria y moda':'Shopping, clothing and fashion','Internet y celular':'Internet and phone','Restaurantes y cafés':'Restaurants and cafes','Salud y farmacia':'Health and pharmacy','Seguros':'Insurance',
 'Supermercado y carnicería':'Groceries and butcher','Suscripciones y apps':'Subscriptions and apps','Uber, Cabify y transporte':'Uber, Cabify and transportation','Viajes':'Travel',
 },pt:{
 'Probar un precio':'Testar um preço','Tenés {0}. Poné un precio por acción y mirá cuánto valdrían.':'Você tem {0}. Coloque um preço por ação e veja quanto valeriam.',
@@ -365,7 +378,7 @@ trSumar({en:{
 'Pagado {0} · previsto {1}':'Pago {0} · previsto {1}','1 comprobante':'1 comprovante','{0} comprobantes':'{0} comprovantes','Previsto':'Previsto','{0} por {1} de {2} previstos':'{0} por {1} de {2} previstos',
 'Con comprobante':'Com comprovante',' · estaba previsto {0}':' · estava previsto {0}','{0} por {1}, más que lo previsto ({2})':'{0} por {1}, mais que o previsto ({2})',
 'Tarjeta':'Cartão','{0} consumo':'{0} compra','{0} consumos':'{0} compras','varias en cuotas':'várias parceladas','ya descontada la devolución':'devolução já descontada',
-'Reintegros':'Reembolsos','Lo que te devolvieron por compras con tarjeta · ya restado del total':'O que devolveram por compras com cartão · já descontado do total',
+'Reintegros':'Reembolsos',
 'Todo lo que salió en {0}':'Tudo o que saiu em {0}','Todo lo que sale en {0}':'Tudo o que sai em {0}','Todo lo que saldría en {0}':'Tudo o que sairia em {0}',
 'Tarjetas que vencen en {0}':'Cartões que vencem em {0}','Efectivo, débito y transferencias':'Dinheiro, débito e transferências',' · en dólares, a {0}':' · em dólares, a {0}',
 'Con tarjeta, {0}: los resúmenes que se pagan en {1}':'Com cartão, {0}: as faturas pagas em {1}',', casi todo compras de {0}':', quase tudo compras de {0}',
@@ -375,7 +388,7 @@ trSumar({en:{
 ' Ya están restados {0} de reintegros.':' Já estão descontados {0} de reembolsos.','Lo que recuperaste en {0}':'O que você recuperou em {0}',
 'Por compras con tarjeta, {0}: ya restados de lo que salió.':'Por compras com cartão, {0}: já descontados do que saiu.',
 'Por compras con dinero en cuenta, {0}: tu planilla ya los descuenta de lo que va sin tarjeta.':'Por compras com dinheiro em conta, {0}: sua planilha já os desconta do que vai sem cartão.',
-'Es el total que cargaste en tu planilla. El detalle de cada reintegro empieza en julio.':'É o total que você lançou na sua planilha. O detalhe de cada reembolso começa em julho.',
+
 'con tarjeta':'com cartão','con dinero en cuenta':'com dinheiro em conta','Sin rubro todavía':'Ainda sem categoria','Todavía no hay datos cargados para armar el año.':'Ainda não há dados para montar o ano.',
 'Con tarjeta, {0} de {1} resumen':'Com cartão, {0} de {1} fatura','Con tarjeta, {0} de {1} resúmenes':'Com cartão, {0} de {1} faturas',
 'Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes.':'Sem cartão, {0}: o previsto na sua planilha, ajustado com seus comprovantes.',
@@ -384,8 +397,8 @@ trSumar({en:{
 '{0} movimientos de {1} tarjeta':'{0} lançamentos de {1} cartão','{0} movimientos de {1} tarjetas':'{0} lançamentos de {1} cartões',': más o menos {0} del gasto del mes':': mais ou menos {0} do gasto do mês',
 'Con los dólares a $ {0}, el total es $ {1}. ':'Com os dólares a $ {0}, o total é $ {1}. ','El porcentaje y la barra de cada rubro son su parte de ese total. Tocá un rubro para abrirlo.':'A porcentagem e a barra de cada categoria são a parte dela nesse total. Toque numa categoria para abri-la.',
 '* Incluye comercios que tu índice todavía no tenía: los ubiqué por el nombre y falta que los confirmes. Sin eso, el {0} de la plata quedaba sin rubro.':'* Inclui estabelecimentos que seu índice ainda não tinha: classifiquei pelo nome e falta você confirmar. Sem isso, {0} do dinheiro ficava sem categoria.',
-'Quedó 1 comercio sin rubro en {1}, por {2}':'Ficou 1 estabelecimento sem categoria em {1}, por {2}','Quedaron {0} comercios sin rubro en {1}, por {2}':'Ficaram {0} estabelecimentos sem categoria em {1}, por {2}',
-'. Acá van los {0} de más monto':'. Aqui estão os {0} de maior valor',' Hay más de meses anteriores: te los voy mostrando de a 5 cuando estos estén resueltos.':' Há mais de meses anteriores: vou mostrando de 5 em 5 quando estes estiverem resolvidos.',
+
+
 '{0} es lo previsto: {1}.':'{0} é o previsto: {1}.','{0}: {1}, igual que {2}.':'{0}: {1}, igual a {2}.','{0}: {1}, {2} menos que {3}.':'{0}: {1}, {2} a menos que {3}.','{0}: {1}, {2} más que {3}.':'{0}: {1}, {2} a mais que {3}.',
 'Igual al promedio del año.':'Igual à média do ano.','{0} por debajo del promedio del año, {1}.':'{0} abaixo da média do ano, {1}.','{0} por encima del promedio del año, {1}.':'{0} acima da média do ano, {1}.',
 'Tocá un mes para verlo.':'Toque num mês para vê-lo.',
@@ -426,6 +439,19 @@ trSumar({en:{
 'No, descartalo':'Não, descarte','Elegí un rubro de la lista.':'Escolha uma categoria da lista.','Listo, quedó guardado.':'Pronto, ficou salvo.','Ese ticket ya estaba resuelto.':'Esse cupom já estava resolvido.',
 'Listo, lo descarté.':'Pronto, descartei.','Listo, quedó en {0}. El próximo ticket de este comercio sale con ese rubro.':'Pronto, ficou em {0}. O próximo cupom deste estabelecimento vem com essa categoria.',
 'Ya está en tu {0}':'Já está no seu {0}','Pagado en efectivo':'Pago em dinheiro','Pagado sin tarjeta':'Pago sem cartão','No vino en la tarjeta':'Não veio no cartão','Todavía no vino en la tarjeta':'Ainda não veio no cartão',
+'Cargado 2 veces: no suma':'Lançado 2 vezes: não soma','Ese pago ya lo tenía del mail. Cuento uno solo.':'Esse pagamento eu já tinha do e-mail. Conto só um.',
+'Es el mismo gasto que {0} del {1}. Lo cuento una sola vez.':'É o mesmo gasto que {0} de {1}. Conto uma vez só.','Ver los dos':'Ver os dois',
+'Pago leído del mail':'Pagamento lido do e-mail','Cargado a mano':'Lançado à mão','Ticket':'Cupom',
+'Tienen el mismo monto y día, pero otro comercio. Por ahora cuento los dos.':'Mesmo valor e dia, mas outra loja. Por enquanto conto os dois.',
+'Es la misma foto subida 2 veces. Cuento uno solo.':'É a mesma foto enviada 2 vezes. Conto só uma.',
+'Me dijiste que es el mismo gasto. Cuento uno solo.':'Você me disse que é o mesmo gasto. Conto só um.',
+'Tienen el mismo comercio, monto y día. Cuento uno solo.':'Mesma loja, valor e dia. Conto só um.',
+'¿Es el mismo gasto?':'É o mesmo gasto?','Esto parece cargado 2 veces':'Isto parece lançado 2 vezes','Cargaste 2 veces el mismo gasto':'Você lançou o mesmo gasto 2 vezes',
+'No suma':'Não soma','No es un duplicado':'Não é duplicado','Sí, es el mismo':'Sim, é o mesmo','No, son dos gastos':'Não, são dois gastos',
+'Eso ya estaba resuelto.':'Isso já estava resolvido.','Listo, cuento uno solo.':'Pronto, conto só um.','Listo, ahora cuento los dos.':'Pronto, agora conto os dois.',
+'1 gasto estaba cargado 2 veces: lo cuento una sola vez.':'1 gasto estava lançado 2 vezes: conto uma vez só.',
+'{0} gastos estaban cargados 2 veces: los cuento una sola vez.':'{0} gastos estavam lançados 2 vezes: conto uma vez só.',
+'{0} · {1} · lo cuento una sola vez':'{0} · {1} · conto uma vez só','{0} y {1} · {2} · {3}':'{0} e {1} · {2} · {3}',
 'Es el mismo gasto que «{0}» del {1} en tu {2}. Lo cuento una sola vez.':'É o mesmo gasto que «{0}» de {1} no seu {2}. Conto uma vez só.',
 'Parece el mismo gasto que «{0}» del {1} en tu {2}. Lo cuento una sola vez.':'Parece o mesmo gasto que «{0}» de {1} no seu {2}. Conto uma vez só.',
 'Lo pagaste en efectivo: lo cuento aparte de las tarjetas.':'Você pagou em dinheiro: conto separado dos cartões.','Lo pagaste sin tarjeta: lo cuento aparte de las tarjetas.':'Você pagou sem cartão: conto separado dos cartões.',
@@ -465,7 +491,7 @@ trSumar({en:{
 'No pudimos conectar con {0}.':'Não conseguimos conectar com {0}.',' Lo que ves es del {0}.':' O que você vê é de {0}.','No pudimos {0}. ':'Não conseguimos {0}. ','Lo que ves es del {0}.':'O que você vê é de {0}.',
 'Probar de nuevo':'Tentar de novo','Tu coach · {0}':'Seu coach · {0}',
 'Auto: nafta y peajes':'Carro: gasolina e pedágios','Delivery':'Delivery','Donaciones':'Doações','Impuestos y comisiones':'Impostos e tarifas',
-'Indumentaria y moda':'Roupas e moda','Internet y celular':'Internet e celular','Restaurantes y cafés':'Restaurantes e cafés','Salud y farmacia':'Saúde e farmácia','Seguros':'Seguros',
+'Compras, indumentaria y moda':'Compras, roupas e moda','Internet y celular':'Internet e celular','Restaurantes y cafés':'Restaurantes e cafés','Salud y farmacia':'Saúde e farmácia','Seguros':'Seguros',
 'Supermercado y carnicería':'Supermercado e açougue','Suscripciones y apps':'Assinaturas e apps','Uber, Cabify y transporte':'Uber, Cabify e transporte','Viajes':'Viagens',
 }});
 trSumar({en:{
@@ -479,7 +505,7 @@ trSumar({en:{
 
 
 
-'👍 Qué bueno':'👍 Nice','💡 Oportunidad':'💡 Opportunity','👍 1 cosa bien':'👍 1 thing went well','👍 {0} cosas bien':'👍 {0} things went well',
+'💡 Oportunidad':'💡 Opportunity',
 '💡 1 oportunidad':'💡 1 opportunity','💡 {0} oportunidades':'💡 {0} opportunities',
 'Abrir el análisis':'Open the analysis','Plegar el análisis':'Collapse the analysis',
 'Tu coach miró {0} y tiene algo nuevo':'Your coach looked at {0} and found something new',
@@ -500,7 +526,7 @@ trSumar({en:{
 
 
 
-'👍 Qué bueno':'👍 Que bom','💡 Oportunidad':'💡 Oportunidade','👍 1 cosa bien':'👍 1 coisa deu certo','👍 {0} cosas bien':'👍 {0} coisas deram certo',
+'💡 Oportunidad':'💡 Oportunidade',
 '💡 1 oportunidad':'💡 1 oportunidade','💡 {0} oportunidades':'💡 {0} oportunidades',
 'Abrir el análisis':'Abrir a análise','Plegar el análisis':'Recolher a análise',
 'Tu coach miró {0} y tiene algo nuevo':'Seu coach olhou {0} e encontrou algo novo',
@@ -515,12 +541,24 @@ trSumar({en:{
 'Tus datos son tuyos.':'Your data is yours.',
 'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'What you connect (cards, accounts, spreadsheet) stays in your app: Rumbo doesn\'t keep it on its servers and can\'t see it. If you delete the app, Rumbo\'s copy goes with it; your original files aren\'t touched. Your conversations stay here too, privately.',
 'Mantené apretada mi cara para elegir otro coach.':'Press and hold my face to pick another coach.',
-'Cerrar':'Close'
+'Cerrar':'Close',
+
+
+
+'No hay comercios para identificar':'No merchants to identify',
+'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Everything you paid by card up to {0} already has a category.',
+'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'You confirmed all the ones I had. If there are more, they show up in the next update.'
 },pt:{
 'Tus datos son tuyos.':'Seus dados são seus.',
 'Lo que conectás (tarjetas, cuentas, planilla) queda en tu app: Rumbo no lo guarda en sus servidores ni puede verlo. Si borrás la app, se borra la copia de Rumbo; tus archivos originales no se tocan. Tus conversaciones también quedan acá, en privado.':'O que você conecta (cartões, contas, planilha) fica no seu app: o Rumbo não guarda isso nos servidores dele nem consegue ver. Se você apagar o app, a cópia do Rumbo vai junto; seus arquivos originais não são tocados. Suas conversas também ficam aqui, em privado.',
 'Mantené apretada mi cara para elegir otro coach.':'Mantenha meu rosto pressionado para escolher outro coach.',
-'Cerrar':'Fechar'
+'Cerrar':'Fechar',
+
+
+
+'No hay comercios para identificar':'Não há estabelecimentos para identificar',
+'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Tudo o que você pagou no cartão até {0} já tem categoria.',
+'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'Você já confirmou todos os que eu tinha. Se houver mais, aparecem na próxima atualização.'
 }});
 trSumar({en:{
 'Escenario':'Scenario','Optimista':'Optimistic','Moderado':'Moderate','Pesimista':'Pessimistic',
@@ -537,7 +575,10 @@ trSumar({en:{
 'Me faltan {0} datos para cerrar tu forecast: {1}.':'I need {0} more things to finish your forecast: {1}.',
 '{0} y {1}':'{0} and {1}','{0}, {1} y {2} más':'{0}, {1} and {2} more',
 'Contestarle a {0}':'Answer {0}',
-'Quiero completar lo que le falta al forecast de {0}. Preguntame de a un dato.':'I want to fill in what\'s missing in the {0} forecast. Ask me one thing at a time.',
+
+'Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.':'Let\'s plan {0}: what\'s missing, trips and big purchases, and which scenario the plan is saved with. One question at a time.',
+'Se guarda solo el 1 de enero con «{0}», tal como esté ese día. Desde ahí, cada mes ves cuánto se aparta.':'It\'s saved automatically on January 1 with "{0}", as it stands that day. From then on, each month you see how far it drifts.',
+'El que más se aparta es {0}, {1}.':'The month that drifts most is {0}, {1}.','por lo que gastaste':'because of what you spent',
 '🔭 Armá tu forecast {0}':'🔭 Build your {0} forecast',
 'Ya podés armar tu forecast de {0}':'Your {0} forecast is ready to build',
 'Cómo viene el año con tus números de {0}':'How the year looks with your {0} numbers',
@@ -559,11 +600,53 @@ trSumar({en:{
 'Me faltan {0} datos para cerrar tu forecast: {1}.':'Faltam {0} dados para fechar sua previsão: {1}.',
 '{0} y {1}':'{0} e {1}','{0}, {1} y {2} más':'{0}, {1} e mais {2}',
 'Contestarle a {0}':'Responder a {0}',
-'Quiero completar lo que le falta al forecast de {0}. Preguntame de a un dato.':'Quero completar o que falta na previsão de {0}. Me pergunte um dado por vez.',
+
+'Armemos {0}: lo que falta, los viajes y compras grandes, y con qué escenario se guarda el plan. De a una pregunta.':'Vamos montar {0}: o que falta, as viagens e compras grandes, e com qual cenário o plano é salvo. Uma pergunta por vez.',
+'Se guarda solo el 1 de enero con «{0}», tal como esté ese día. Desde ahí, cada mes ves cuánto se aparta.':'É salvo sozinho em 1º de janeiro com «{0}», do jeito que estiver nesse dia. A partir daí, cada mês você vê quanto ele se afasta.',
+'El que más se aparta es {0}, {1}.':'O mês que mais se afasta é {0}, {1}.','por lo que gastaste':'pelo que você gastou',
 '🔭 Armá tu forecast {0}':'🔭 Monte sua previsão {0}',
 'Ya podés armar tu forecast de {0}':'Já dá para montar sua previsão de {0}',
 'Cómo viene el año con tus números de {0}':'Como vem o ano com seus números de {0}',
 'Tu forecast ya suma lo que le contaste a {0}.':'Sua previsão já inclui o que você contou para {0}.',
 'Tu forecast ya suma lo que le contaste al coach.':'Sua previsão já inclui o que você contou ao coach.',
 'Ver el forecast':'Ver a previsão'
+}});
+trSumar({en:{
+'Sin tarjeta, {0}':'Without a card, {0}','{0} veces':'{0} times','{0} reintegro':'{0} refund','{0} reintegros':'{0} refunds','ya restados del total':'already taken off the total','Sin reintegros en {0}':'No refunds in {0}',
+'🏅 Reconocimiento':'🏅 Recognition','🏅 1 reconocimiento':'🏅 1 recognition','🏅 {0} reconocimientos':'🏅 {0} recognitions',
+'De la prepaga, el jardín y otros, {0}: los cargaste en tu planilla y ya bajan lo que va sin tarjeta.':'From health insurance, preschool and others, {0}: you entered them in your spreadsheet and they already lower what goes without a card.',
+'Lo del banco es el total que cargaste en tu planilla: el detalle de cada promoción empieza en julio.':'The bank part is the total you entered in your spreadsheet: the detail of each promotion starts in July.',
+'sin tarjeta, de tu planilla':'without a card, from your spreadsheet','Promociones del banco':'Bank promotions','con tarjeta · total de tu planilla':'by card · total from your spreadsheet',
+'Quedan {0} comercios por confirmar: {1} de {2} y {3} de meses anteriores.':'{0} merchants left to confirm: {1} from {2} and {3} from previous months.',
+'Queda 1 comercio por confirmar, de {1}.':'1 merchant left to confirm, from {1}.',
+'Quedan {0} comercios por confirmar, todos de {1}.':'{0} merchants left to confirm, all from {1}.',
+'En {1} ya está todo. Queda 1 comercio por confirmar de meses anteriores.':'{1} is all done. 1 merchant left to confirm from previous months.',
+'En {1} ya está todo. Quedan {0} comercios por confirmar de meses anteriores.':'{1} is all done. {0} merchants left to confirm from previous months.',
+
+
+
+
+'Para confirmar · meses anteriores':'To confirm · previous months',
+'No hay comercios para identificar':'No merchants to identify',
+'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'You confirmed all the ones I had. If there are more, they show up in the next update.',
+'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Everything you paid by card up to {0} already has a category.'
+},pt:{
+'Sin tarjeta, {0}':'Sem cartão, {0}','{0} veces':'{0} vezes','{0} reintegro':'{0} reembolso','{0} reintegros':'{0} reembolsos','ya restados del total':'já descontados do total','Sin reintegros en {0}':'Sem reembolsos em {0}',
+'🏅 Reconocimiento':'🏅 Reconhecimento','🏅 1 reconocimiento':'🏅 1 reconhecimento','🏅 {0} reconocimientos':'🏅 {0} reconhecimentos',
+'De la prepaga, el jardín y otros, {0}: los cargaste en tu planilla y ya bajan lo que va sin tarjeta.':'Do plano de saúde, da escolinha e outros, {0}: você lançou na sua planilha e já reduzem o que vai sem cartão.',
+'Lo del banco es el total que cargaste en tu planilla: el detalle de cada promoción empieza en julio.':'O do banco é o total que você lançou na sua planilha: o detalhe de cada promoção começa em julho.',
+'sin tarjeta, de tu planilla':'sem cartão, da sua planilha','Promociones del banco':'Promoções do banco','con tarjeta · total de tu planilla':'no cartão · total da sua planilha',
+'Quedan {0} comercios por confirmar: {1} de {2} y {3} de meses anteriores.':'Faltam {0} estabelecimentos para confirmar: {1} de {2} e {3} de meses anteriores.',
+'Queda 1 comercio por confirmar, de {1}.':'Falta 1 estabelecimento para confirmar, de {1}.',
+'Quedan {0} comercios por confirmar, todos de {1}.':'Faltam {0} estabelecimentos para confirmar, todos de {1}.',
+'En {1} ya está todo. Queda 1 comercio por confirmar de meses anteriores.':'Em {1} já está tudo. Falta 1 estabelecimento para confirmar de meses anteriores.',
+'En {1} ya está todo. Quedan {0} comercios por confirmar de meses anteriores.':'Em {1} já está tudo. Faltam {0} estabelecimentos para confirmar de meses anteriores.',
+
+
+
+
+'Para confirmar · meses anteriores':'Para confirmar · meses anteriores',
+'No hay comercios para identificar':'Não há estabelecimentos para identificar',
+'Ya confirmaste todos los que tenía. Si quedan más, aparecen en la próxima actualización.':'Você confirmou todos os que eu tinha. Se houver mais, aparecem na próxima atualização.',
+'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Tudo o que você pagou com cartão até {0} já tem categoria.'
 }});
