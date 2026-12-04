@@ -37,6 +37,12 @@
 .puntas svg{flex:0 0 auto;width:42px;height:42px;padding:10px;border-radius:13px;background:linear-gradient(135deg,rgba(217,69,43,.16),rgba(246,196,69,.34));fill:none;stroke:var(--rojo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .puntas b{display:block;font-size:17.5px}
 .puntas span{color:var(--ink2);font-size:15.5px}
+/* los cinco coaches, debajo de «Elegís quién te habla» (Nico, 04-dic) */
+.puntas .coaches{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.puntas .coaches i{display:flex;flex-direction:column;align-items:center;gap:5px;font-style:normal}
+.puntas .coaches img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(20,32,43,.18)}
+.puntas .coaches em{font-style:normal;font-weight:700;font-size:13px;color:var(--ink)}
+@media (max-width:700px){.puntas .coaches{gap:8px;flex-wrap:nowrap}.puntas .coaches img{width:44px;height:44px}.puntas .coaches em{font-size:12px}}
 .marco{position:relative;overflow:hidden;border-radius:var(--curva);padding:44px 24px 0;height:560px;background:#22264B}
 .marco::before{content:"";position:absolute;inset:-30px;background:var(--foto) center 40%/cover no-repeat;filter:blur(18px) saturate(1.15);transform:scale(1.1)}
 .marco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,38,75,.25),rgba(34,38,75,.05) 50%,rgba(20,22,44,.35))}

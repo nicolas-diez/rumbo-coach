@@ -7,6 +7,9 @@
 .vista>*{position:relative}
 .cab{display:flex;align-items:center;gap:10px;margin:0 2px 12px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .cab small{display:block;font-size:11px;opacity:.92}
+/* el coach del celular: su cara y el candado, como en la app (Nico, 04-dic) */
+.cab .cara-co{width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cab .candado{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-1px;margin-right:4px}
 .vista .cab h4{font:800 23px/1.05 var(--titulo);text-transform:uppercase;letter-spacing:.01em;margin:1px 0 0}
 .cab .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--titulo);background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .caja{border-radius:20px}
