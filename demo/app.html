@@ -342,10 +342,10 @@ header{padding-right:112px!important}
 <script>if(1)document.documentElement.classList.add('cargando')</script>
 <div class="aviso">Rumbo · prototipo · todos los números son de ejemplo</div>
 <div class="yo" id="yo" aria-label="Tu perfil">L</div>
-<div class="camp" id="camp" aria-label="Avisos">🔔<b>3</b></div>
-<div class="camp ojo" id="ojo" role="button" aria-label="Ocultar los valores"><svg viewBox="0 0 24 24"><path class="ab" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle class="ab" cx="12" cy="12" r="3"/><path class="ce" d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.7M6.2 7.6C3.8 9.4 2.5 12 2.5 12S6 18 12 18c1.3 0 2.5-.3 3.6-.7"/></svg></div>
+<div class="camp" id="camp" aria-label="Avisos" data-tr-aria>🔔<b>3</b></div>
+<div class="camp ojo" id="ojo" role="button" aria-label="Ocultar los valores" data-tr-aria><svg viewBox="0 0 24 24"><path class="ab" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle class="ab" cx="12" cy="12" r="3"/><path class="ce" d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.7M6.2 7.6C3.8 9.4 2.5 12 2.5 12S6 18 12 18c1.3 0 2.5-.3 3.6-.7"/></svg></div>
 
-<div id="esq" role="status" aria-label="Cargando tus números">
+<div id="esq" role="status" aria-label="Cargando tus números" data-tr-aria>
  <i style="width:38%;height:14px;margin:26px 0 0 58px"></i><i style="width:56%;height:34px;margin-left:58px"></i>
  <i style="height:170px;border-radius:22px;margin-top:18px"></i>
  <div><i style="height:88px"></i><i style="height:88px"></i></div>
@@ -367,18 +367,18 @@ header{padding-right:112px!important}
 
 <section class="vista" id="v-coach">
 <header><small>Preguntá lo que quieras</small><h1>Coach</h1></header>
-<div class="entrada"><input id="c-in" type="text" placeholder="¿Puedo gastar en…?"><button id="c-go" aria-label="Preguntar">↑</button></div>
-<div class="preg" id="c-preg" style="margin-top:12px"><span>¿Puedo cambiar el auto este año?</span><span>¿Dónde gasté de más?</span><span>¿Cuánto me puedo endeudar?</span></div>
-<div class="seg" id="c-fil" style="margin-top:14px"><button class="on" data-f="todo">Todo</button><button data-f="inf">Informes del mes</button><button data-f="con">Consultas</button></div>
+<div class="entrada"><input id="c-in" type="text" placeholder="¿Puedo gastar en…?"><button id="c-go" aria-label="Preguntar" data-tr-aria>↑</button></div>
+<div class="preg" id="c-preg" style="margin-top:12px"><span data-tr>¿Puedo cambiar el auto este año?</span><span data-tr>¿Dónde gasté de más?</span><span data-tr>¿Cuánto me puedo endeudar?</span></div>
+<div class="seg" id="c-fil" style="margin-top:14px"><button class="on" data-f="todo" data-tr>Todo</button><button data-f="inf" data-tr>Informes del mes</button><button data-f="con" data-tr>Consultas</button></div>
 <div id="c-hist">
- <div class="dia">Hoy</div>
- <div class="cq inf"><div class="q0">✦ Informe de noviembre</div><p>Buen mes para los activos: sumaste USD 2.600. El gasto subió 9% y casi todo viene de dos rubros.</p><small>Lo armé solo al cerrar el mes · tocá para abrirlo</small></div>
- <div class="dia">Noviembre</div>
- <div class="cq"><div class="q0"><u class="m">M</u>¿Llegamos bien a las vacaciones de enero?</div><p>Sí. Enero cuesta USD 5.300 y ya está previsto. Queda colchón para 14 meses después de pagarlas.</p><small>Preguntó Martín · 24-nov · con el forecast y la caja de ese día</small></div>
- <div class="cq"><div class="q0"><u>N</u>¿Me conviene pagar la tarjeta en dólares?</div><p>La parte en dólares, sí: pagándola en dólares evitás las percepciones. Los pesos, por la billetera.</p><small>Preguntaste vos · 19-nov · regla de tus tarjetas</small></div>
- <div class="dia">Octubre</div>
- <div class="cq inf"><div class="q0">✦ Informe de octubre</div><p>Mes parejo. El alquiler subió 33% y se llevó el margen de ahorro: quedó en 28%.</p><small>Informe del mes</small></div>
- <div class="cq"><div class="q0"><u>N</u>¿Cuánto gasté en el viaje?</div><p>USD 1.240 entre pasajes, hospedaje y comidas. Fue extraordinario: no cuenta en tu gasto habitual.</p><small>Preguntaste vos · 14-oct · 9 tickets y el resumen de la tarjeta</small></div>
+ <div class="dia" data-tr>Hoy</div>
+ <div class="cq inf"><div class="q0" data-tr>✦ Informe de noviembre</div><p data-tr>Buen mes para los activos: sumaste USD 2.600. El gasto subió 9% y casi todo viene de dos rubros.</p><small data-tr>Lo armé solo al cerrar el mes · tocá para abrirlo</small></div>
+ <div class="dia" data-tr>Noviembre</div>
+ <div class="cq"><div class="q0" data-tr><u class="m">M</u>¿Llegamos bien a las vacaciones de enero?</div><p data-tr>Sí. Enero cuesta USD 5.300 y ya está previsto. Queda colchón para 14 meses después de pagarlas.</p><small data-tr>Preguntó Martín · 24-nov · con el forecast y la caja de ese día</small></div>
+ <div class="cq"><div class="q0" data-tr><u>N</u>¿Me conviene pagar la tarjeta en dólares?</div><p data-tr>La parte en dólares, sí: pagándola en dólares evitás las percepciones. Los pesos, por la billetera.</p><small data-tr>Preguntaste vos · 19-nov · regla de tus tarjetas</small></div>
+ <div class="dia" data-tr>Octubre</div>
+ <div class="cq inf"><div class="q0" data-tr>✦ Informe de octubre</div><p data-tr>Mes parejo. El alquiler subió 33% y se llevó el margen de ahorro: quedó en 28%.</p><small data-tr>Informe del mes</small></div>
+ <div class="cq"><div class="q0" data-tr><u>N</u>¿Cuánto gasté en el viaje?</div><p data-tr>USD 1.240 entre pasajes, hospedaje y comidas. Fue extraordinario: no cuenta en tu gasto habitual.</p><small data-tr>Preguntaste vos · 14-oct · 9 tickets y el resumen de la tarjeta</small></div>
 </div>
 </section>
 
@@ -537,6 +537,8 @@ function idioma(k){
  var i=document.getElementById('c-in');if(i)i.placeholder=CAMPO_COACH}
 idioma();
 var V='?v='+Date.now();
+var IDIOMA_JS=['idioma.js','tr-pre.js','tr-post.js','tr-demo.js'];
+document.write(IDIOMA_JS.map(function(f){return '<script src="'+f+V+'"><\/script>'}).join(''));
 if(REAL)document.write('<script src="'+DATOS_JS+V+'"><\/script><script src="real-pre.js'+V+'"><\/script>');
 </script>
 <script>
@@ -735,7 +737,7 @@ function listo(){document.documentElement.classList.remove('cargando')}
 if(REAL)document.write('<script>listo()<\/script>');
 window.addEventListener('load',listo);
 (function(){
- var ARCH=['prototipo.html','perfil.js'].concat(REAL?[DATOS_JS,'real-pre.js','real-post.js']:[]),base=null,mirando=false;
+ var ARCH=['prototipo.html','perfil.js'].concat(IDIOMA_JS,REAL?[DATOS_JS,'real-pre.js','real-post.js']:[]),base=null,mirando=false;
  function firma(){return Promise.all(ARCH.map(function(a){
    return fetch(a+'?v='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){
      if(!r.ok)throw 0;return (r.headers.get('Last-Modified')||'')+'|'+(r.headers.get('Content-Length')||'')})})).then(function(x){return x.join(';')})}

@@ -31,6 +31,8 @@ var TR={en:{
  'Fichas para confirmar':'Items to confirm','Cuando leo algo y necesito tu sí':'When I read something and need your OK',
  'Resumen del mes':'Monthly summary','Cuando cierra el mes':'When the month closes',
  'Subas de precios':'Price increases','Cuando sube algo que pagás siempre':'When something you always pay for goes up',
+ 'Análisis nuevo del coach':'New coach insight','Cuando el coach encuentra algo nuevo en tus números':'When the coach finds something new in your numbers',
+ 'Invitá a quien comparta los gastos de la casa.':'Invite whoever shares the household expenses.',
  'Todavía no llegan a tu celular: van a llegar con la app de iPhone. Lo que elijas ya queda guardado en este celular.':'They don’t reach your phone yet: they will come with the iPhone app. Your choices are already saved on this phone.',
  'Administra el hogar':'Manages the household','Miembro':'Member',
  'Invitar con un link':'Invite with a link',
@@ -81,6 +83,8 @@ var TR={en:{
  'Fichas para confirmar':'Itens para confirmar','Cuando leo algo y necesito tu sí':'Quando leio algo e preciso do seu sim',
  'Resumen del mes':'Resumo do mês','Cuando cierra el mes':'Quando o mês fecha',
  'Subas de precios':'Aumentos de preço','Cuando sube algo que pagás siempre':'Quando sobe algo que você sempre paga',
+ 'Análisis nuevo del coach':'Nova análise do coach','Cuando el coach encuentra algo nuevo en tus números':'Quando o coach encontra algo novo nos seus números',
+ 'Invitá a quien comparta los gastos de la casa.':'Convide quem divide os gastos da casa.',
  'Todavía no llegan a tu celular: van a llegar con la app de iPhone. Lo que elijas ya queda guardado en este celular.':'Ainda não chegam ao seu celular: vão chegar com o app de iPhone. O que você escolher já fica salvo neste celular.',
  'Administra el hogar':'Administra a casa','Miembro':'Membro',
  'Invitar con un link':'Convidar com um link',
@@ -103,49 +107,8 @@ var TR={en:{
  'De tu planilla, los resúmenes de tus tarjetas y el balance de tus inversiones.':'Da sua planilha, das faturas dos seus cartões e do balanço dos seus investimentos.',
  'Cómo pensamos Rumbo':'Como pensamos o Rumbo','El método y de dónde sale, en la página de Rumbo':'O método e de onde ele vem, no site do Rumbo'
 }};
-var M_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-var M={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
-       pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']};
-var D_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-var D={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-       pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado']};
-var SAL={'Buen día':{en:'Good morning',pt:'Bom dia'},'Buenas tardes':{en:'Good afternoon',pt:'Boa tarde'},'Buenas noches':{en:'Good evening',pt:'Boa noite'}};
-var L='([A-Za-zÁÉÍÓÚáéíóúñ]+)';
-function mes(x,i){var k=M_ES.indexOf(String(x).toLowerCase());return k<0?null:M[i][k]}
-function dia(x,i){var k=D_ES.indexOf(String(x).toLowerCase());return k<0?null:D[i][k]}
-var PATRONES=[
- [/^(Buen día|Buenas tardes|Buenas noches), (.+)$/,function(m,i){return SAL[m[1]][i]+', '+m[2]}],
- [new RegExp('^'+L+' (\\d+) de '+L+' · cierre de '+L+'$'),function(m,i){var d=dia(m[1],i),a=mes(m[3],i),b=mes(m[4],i);if(!d||!a||!b)return null;
-   return i==='en'?d+', '+a+' '+m[2]+' · '+b+' close':d+', '+m[2]+' de '+a+' · fechamento de '+b}],
- [new RegExp('^Cierre de '+L+'$'),function(m,i){var a=mes(m[1],i);return a?(i==='en'?a+' close':'Fechamento de '+a):null}],
- [new RegExp('^Del 1 de enero al (\\d+) de '+L+' · en dólares$'),function(m,i){var a=mes(m[2],i);if(!a)return null;
-   return i==='en'?'January 1 to '+a+' '+m[1]+' · in dollars':'De 1º de janeiro a '+m[1]+' de '+a+' · em dólares'}]
-];
-function patron(es,i){for(var k=0;k<PATRONES.length;k++){var m=PATRONES[k][0].exec(es);if(m){var r=PATRONES[k][1](m,i);if(r)return r}}return null}
-var FALTAN={};
-function lengua(){return window.IDIOMA||'es'}
-function t(es){var i=lengua(),s=es;
- if(i!=='es'&&TR[i]){s=TR[i][es]||patron(es,i);if(!s){s=es;FALTAN[es]=1}}
- for(var k=1;k<arguments.length;k++)s=s.split('{'+(k-1)+'}').join(arguments[k]);
- return s}
-window.t=t;
-window.faltan=function(){return Object.keys(FALTAN)};
-var LUGARES='.dock button,.vista>header h1,.vista>header small,#tema button,[data-tr]';
-var ARIA=[['#yo','Tu perfil'],['#hoja .cruz','Cerrar']];
-function nodo(el){  
- if(!el.children.length)return null;
- for(var n=el.lastChild;n;n=n.previousSibling)if(n.nodeType===3&&n.nodeValue.trim())return n;
- return undefined}
-function traducir(){
- [].forEach.call(document.querySelectorAll(LUGARES),function(el){
-  if(el.closest('#v-coach header')&&el.tagName==='H1')return;  
-  var n=nodo(el);if(n===undefined)return;
-  var hoy=(n?n.nodeValue:el.textContent).trim();if(!hoy)return;
-  if(el._tr!==hoy)el._es=hoy;  
-  var sal=t(el._es);el._tr=sal;
-  if(sal!==hoy){if(n)n.nodeValue=sal;else el.textContent=sal}});
- ARIA.forEach(function(a){var e=document.querySelector(a[0]);if(e)e.setAttribute('aria-label',t(a[1]))})}
-window.traducir=traducir;
+trSumar(TR);
+var t=window.t,traducir=window.traducir,lengua=window.tr.lengua;
 var st=document.createElement('style');
 st.textContent='.hoja .atras{all:unset;display:block;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink2);padding:6px 40px 10px 0}'+
  '.pf .it{cursor:default}.pf .it[data-idi],.pf a.it{cursor:pointer}.pf a.it{color:inherit;text-decoration:none}'+
@@ -175,7 +138,8 @@ function pct(x,d){return x.toFixed(d).replace('.',',').replace(/,0$/,'')+'%'}
 var AVISOS=[['venc','💳','Vencimientos de tarjeta','Antes de que venza cada tarjeta',1],
             ['fichas','🧾','Fichas para confirmar','Cuando leo algo y necesito tu sí',1],
             ['mes','📅','Resumen del mes','Cuando cierra el mes',1],
-            ['precios','📈','Subas de precios','Cuando sube algo que pagás siempre',0]];
+            ['precios','📈','Subas de precios','Cuando sube algo que pagás siempre',1],
+            ['coach','💬','Análisis nuevo del coach','Cuando el coach encuentra algo nuevo en tus números',1]];
 function avisos(){var g={};try{g=JSON.parse(localStorage.getItem('rumbo-avisos')||'{}')||{}}catch(e){}
  var r={};AVISOS.forEach(function(a){r[a[0]]=g[a[0]]==null?!!a[4]:!!g[a[0]]});return r}
 function avisosGuardar(r){try{localStorage.setItem('rumbo-avisos',JSON.stringify(r))}catch(e){}}
@@ -195,7 +159,7 @@ var PINTAR={
    '<p class="nota">'+esc(t('Todavía no llegan a tu celular: van a llegar con la app de iPhone. Lo que elijas ya queda guardado en este celular.'))+'</p>'},
  hogar:function(){
   var HG=window.RUMBO&&window.RUMBO.hogar,MB=HG?HG.miembros:[{nombre:'Lucía',rol:'Administra el hogar'},{nombre:'Martín',rol:'Miembro'}];
-  return cabeza('Miembros del hogar')+lista(MB.map(function(m){return fila(m.nombre[0],m.nombre,t(m.rol))}).join(''))+
+  return cabeza('Miembros del hogar','Invitá a quien comparta los gastos de la casa.')+lista(MB.map(function(m){return fila(m.nombre[0],m.nombre,t(m.rol))}).join(''))+
    '<button type="button" class="btn gris" id="pf-inv">'+esc(t('Invitar con un link'))+'</button>'+
    '<p class="nota" id="pf-inv-n">'+esc(t('Todavía no manda nada: falta que cada persona pueda entrar con su usuario.'))+'</p>'},
  supuestos:function(){var s=supuestos(),v=function(x){return '<div class="mt">'+esc(x)+'</div>'},sd=t('Sin dato');
@@ -228,8 +192,9 @@ H.addEventListener('click',function(e){
  if(e.target.closest('#pf-inv')){var n=G('pf-inv-n');n.classList.remove('fuerte');void n.offsetWidth;n.classList.add('fuerte')}});
 var tm=G('tema');if(tm)tm.addEventListener('click',function(){setTimeout(traducir,0)});
 var idioma0=window.idioma;
-window.idioma=function(k){idioma0(k);FALTAN={};menu();traducir();
- var a=abierta();if(a&&a.indexOf('p-')===0&&PINTAR[a.slice(2)])pintar(a.slice(2))};
+window.idioma=function(k){var antes=lengua();idioma0(k);window.faltan.limpiar();
+ if(lengua()!==antes){try{sessionStorage.setItem('rumbo-volver-hoja','idioma')}catch(e){}location.reload();return}
+ menu();traducir();var a=abierta();if(a&&a.indexOf('p-')===0&&PINTAR[a.slice(2)])pintar(a.slice(2))};
 var espera=0,obs=new MutationObserver(function(){clearTimeout(espera);espera=setTimeout(traducir,40)});
 [].forEach.call(document.querySelectorAll('.vista'),function(v){obs.observe(v,{childList:true,subtree:true,characterData:true})});
 (function(){var HG=window.RUMBO&&window.RUMBO.hogar,s=document.querySelector('[data-p="hogar"] .tx span');
@@ -237,4 +202,7 @@ var espera=0,obs=new MutationObserver(function(){clearTimeout(espera);espera=set
  if(HG){var n=G('pf-nom'),i=G('pf-ini'),m=G('pf-mail');if(n)n.textContent=HG.nombre;if(m)m.textContent=HG.nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+'@ejemplo.com';
   if(i&&i.firstChild)i.firstChild.nodeValue=HG.nombre[0];var y=G('yo');if(y)y.textContent=HG.nombre[0]}})();
 menu();traducir();
+try{if(sessionStorage.getItem('rumbo-volver-hoja')==='idioma')
+ (function volver(){if(document.readyState!=='complete'||document.documentElement.classList.contains('cargando')){setTimeout(volver,100);return}
+  setTimeout(function(){try{sessionStorage.removeItem('rumbo-volver-hoja')}catch(e){}abrir('idioma')},150)})()}catch(e){}
 })();
