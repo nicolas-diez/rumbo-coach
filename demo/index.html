@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14162C">
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>
-if (matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) location.replace("app.html");
+if (matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)").matches) location.replace("app.html?v=" + Date.now());
 </script>
 <style>
 :root{
@@ -87,7 +87,7 @@ iframe{position:absolute;top:0;left:0;width:390px;border:0;display:block;backgro
     <div class="pantalla">
       <div class="isla" aria-hidden="true"></div>
       <div class="estado" aria-hidden="true"><span>9:41</span><span class="senal"><i></i></span></div>
-      <div class="vidrio"><iframe src="app.html" title="Rumbo, ejemplo con una familia inventada"></iframe></div>
+      <div class="vidrio"><iframe title="Rumbo, ejemplo con una familia inventada"></iframe></div>
     </div>
   </div>
 
@@ -113,6 +113,7 @@ function ajustar() {
 }
 ajustar();
 addEventListener("resize", ajustar);
+app.src = "app.html?v=" + Date.now();
 app.addEventListener("load", function () {
   try {
     var s = this.contentDocument.createElement("style");
