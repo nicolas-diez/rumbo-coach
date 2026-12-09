@@ -135,7 +135,7 @@ trSumar({en:{
 'Todo lo que salió en {0}':'Everything that went out in {0}','Todo lo que sale en {0}':'Everything going out in {0}','Todo lo que saldría en {0}':'Everything that would go out in {0}',
 'Tarjetas que vencen en {0}':'Cards due in {0}','Efectivo, débito y transferencias':'Cash, debit and transfers',' · en dólares, a {0}':' · in dollars, at {0}',
 'Con tarjeta, {0}: los resúmenes que se pagan en {1}':'By card, {0}: the statements paid in {1}',', casi todo compras de {0}':', mostly purchases from {0}',
-'. Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes. Tocá un rubro de tarjeta para abrirlo.':'. Without a card, {0}: the plan in your spreadsheet, adjusted with your receipts. Tap a card category to open it.',
+'. Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes. Tocá un rubro para abrirlo.':'. Without a card, {0}: the plan in your spreadsheet, adjusted with your receipts. Tap a category to open it.',' · abajo, cuántos comprobantes':' · below, how many receipts',' Más claro, lo que todavía es solo lo previsto en tu planilla.':' Lighter: still only the plan in your spreadsheet.','Sin pagos sin tarjeta en {0}':'No payments without a card in {0}','Resto':'Rest',
 'Previsto {0}. Con comprobantes, {1}.':'Planned {0}. With receipts, {1}.','Es lo previsto en tu planilla. Todavía no hay comprobantes de {0}.':'It\'s the plan in your spreadsheet. There are no receipts for {0} yet.',
 ' No cuenta {0} de impuesto sobre compras en dólares: no se cobra si esa parte la pagás en dólares.':' It doesn\'t count {0} of tax on dollar purchases: it isn\'t charged if you pay that part in dollars.',
 ' Ya están restados {0} de reintegros.':' {0} in refunds is already subtracted.','Lo que recuperaste en {0}':'What you got back in {0}',
@@ -225,7 +225,7 @@ trSumar({en:{
 '{0} productos subieron de precio':'{0} products went up in price','El que más, {0}: {1} ':'The biggest, {0}: {1} ','Sacar este aviso':'Remove this alert','Avisos':'Alerts',
 'Marcar todo como leído':'Mark all as read','No hay avisos nuevos.':'No new alerts.','Ya vistos':'Already seen',
 'Revisá el monto: tiene que ser un número mayor que cero.':'Check the amount: it has to be a number greater than zero.','Sí, actualizalo':'Yes, update it','No es así':'That\'s not right',
-'Vence hoy':'Due today','Vence mañana':'Due tomorrow','Vence el {0}':'Due {0}','un {0}% más que {1}':'{0}% more than {1}','un {0}% menos que {1}':'{0}% less than {1}',
+'Vence hoy':'Due today','Venció el {0}':'Was due {0}','sin tarjeta':'without a card','se paga con {0}':'paid with {0}','Sin vencimiento en {0}':'Nothing due in {0}','Vence mañana':'Due tomorrow','Vence el {0}':'Due {0}','un {0}% más que {1}':'{0}% more than {1}','un {0}% menos que {1}':'{0}% less than {1}',
 'Un {0}% más que {1}':'{0}% more than {1}','Un {0}% menos que {1}':'{0}% less than {1}','igual que {0}':'same as {0}','Igual que {0}':'Same as {0}',
 'Listo, actualizado.':'Done, updated.','Listo, descartado.':'Done, discarded.','Deshacer':'Undo',' · {0} de {1}':' · {0} of {1}','¿Cuál es el monto correcto?':'What\'s the correct amount?',
 'Guardar el monto':'Save the amount','Descartarla':'Discard it','También podés deslizarla: derecha acepta, izquierda es «No es así».':'You can also swipe it: right accepts, left is “That\'s not right”.',
@@ -247,7 +247,7 @@ trSumar({en:{
 'Probar de nuevo':'Try again','Tu coach · {0}':'Your coach · {0}',
 'Auto: nafta y peajes':'Car: gas and tolls','Delivery':'Delivery','Donaciones':'Donations','Impuestos y comisiones':'Taxes and fees',
 'Compras, indumentaria y moda':'Shopping, clothing and fashion','Internet y celular':'Internet and phone','Restaurantes y cafés':'Restaurants and cafes','Salud y farmacia':'Health and pharmacy','Seguros':'Insurance',
-'Supermercado y carnicería':'Groceries and butcher','Suscripciones y apps':'Subscriptions and apps','Uber, Cabify y transporte':'Uber, Cabify and transportation','Viajes':'Travel',
+'Supermercado y carnicería':'Groceries and butcher','Suscripciones y apps':'Subscriptions and apps','Uber, Cabify y transporte':'Uber, Cabify and transportation','Viajes':'Travel','leer tus mails':'read your emails',
 },pt:{
 'Probar un precio':'Testar um preço','Tenés {0}. Poné un precio por acción y mirá cuánto valdrían.':'Você tem {0}. Coloque um preço por ação e veja quanto valeriam.',
 '{0} acciones':'{0} ações','Precio por acción, en dólares':'Preço por ação, em dólares','Valdrían':'Valeriam',
@@ -384,7 +384,7 @@ trSumar({en:{
 'Todo lo que salió en {0}':'Tudo o que saiu em {0}','Todo lo que sale en {0}':'Tudo o que sai em {0}','Todo lo que saldría en {0}':'Tudo o que sairia em {0}',
 'Tarjetas que vencen en {0}':'Cartões que vencem em {0}','Efectivo, débito y transferencias':'Dinheiro, débito e transferências',' · en dólares, a {0}':' · em dólares, a {0}',
 'Con tarjeta, {0}: los resúmenes que se pagan en {1}':'Com cartão, {0}: as faturas pagas em {1}',', casi todo compras de {0}':', quase tudo compras de {0}',
-'. Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes. Tocá un rubro de tarjeta para abrirlo.':'. Sem cartão, {0}: o previsto na sua planilha, ajustado com seus comprovantes. Toque numa categoria de cartão para abri-la.',
+'. Sin tarjeta, {0}: lo previsto en tu planilla, ajustado con tus comprobantes. Tocá un rubro para abrirlo.':'. Sem cartão, {0}: o previsto na sua planilha, ajustado com seus comprovantes. Toque numa categoria para abri-la.',' · abajo, cuántos comprobantes':' · embaixo, quantos comprovantes',' Más claro, lo que todavía es solo lo previsto en tu planilla.':' Mais claro: ainda é só o previsto na sua planilha.','Sin pagos sin tarjeta en {0}':'Sem pagamentos sem cartão em {0}','Resto':'Resto',
 'Previsto {0}. Con comprobantes, {1}.':'Previsto {0}. Com comprovantes, {1}.','Es lo previsto en tu planilla. Todavía no hay comprobantes de {0}.':'É o previsto na sua planilha. Ainda não há comprovantes de {0}.',
 ' No cuenta {0} de impuesto sobre compras en dólares: no se cobra si esa parte la pagás en dólares.':' Não conta {0} de imposto sobre compras em dólares: não é cobrado se você pagar essa parte em dólares.',
 ' Ya están restados {0} de reintegros.':' Já estão descontados {0} de reembolsos.','Lo que recuperaste en {0}':'O que você recuperou em {0}',
@@ -474,7 +474,7 @@ trSumar({en:{
 '{0} productos subieron de precio':'{0} produtos subiram de preço','El que más, {0}: {1} ':'O que mais subiu, {0}: {1} ','Sacar este aviso':'Tirar este aviso','Avisos':'Avisos',
 'Marcar todo como leído':'Marcar tudo como lido','No hay avisos nuevos.':'Não há avisos novos.','Ya vistos':'Já vistos',
 'Revisá el monto: tiene que ser un número mayor que cero.':'Revise o valor: tem que ser um número maior que zero.','Sí, actualizalo':'Sim, atualize','No es así':'Não é isso',
-'Vence hoy':'Vence hoje','Vence mañana':'Vence amanhã','Vence el {0}':'Vence em {0}','un {0}% más que {1}':'{0}% a mais que {1}','un {0}% menos que {1}':'{0}% a menos que {1}',
+'Vence hoy':'Vence hoje','Venció el {0}':'Venceu em {0}','sin tarjeta':'sem cartão','se paga con {0}':'pago com {0}','Sin vencimiento en {0}':'Nada vence em {0}','Vence mañana':'Vence amanhã','Vence el {0}':'Vence em {0}','un {0}% más que {1}':'{0}% a mais que {1}','un {0}% menos que {1}':'{0}% a menos que {1}',
 'Un {0}% más que {1}':'{0}% a mais que {1}','Un {0}% menos que {1}':'{0}% a menos que {1}','igual que {0}':'igual a {0}','Igual que {0}':'Igual a {0}',
 'Listo, actualizado.':'Pronto, atualizado.','Listo, descartado.':'Pronto, descartado.','Deshacer':'Desfazer',' · {0} de {1}':' · {0} de {1}','¿Cuál es el monto correcto?':'Qual é o valor correto?',
 'Guardar el monto':'Salvar o valor','Descartarla':'Descartar','También podés deslizarla: derecha acepta, izquierda es «No es así».':'Você também pode deslizar: direita aceita, esquerda é «Não é isso».',
@@ -496,7 +496,7 @@ trSumar({en:{
 'Probar de nuevo':'Tentar de novo','Tu coach · {0}':'Seu coach · {0}',
 'Auto: nafta y peajes':'Carro: gasolina e pedágios','Delivery':'Delivery','Donaciones':'Doações','Impuestos y comisiones':'Impostos e tarifas',
 'Compras, indumentaria y moda':'Compras, roupas e moda','Internet y celular':'Internet e celular','Restaurantes y cafés':'Restaurantes e cafés','Salud y farmacia':'Saúde e farmácia','Seguros':'Seguros',
-'Supermercado y carnicería':'Supermercado e açougue','Suscripciones y apps':'Assinaturas e apps','Uber, Cabify y transporte':'Uber, Cabify e transporte','Viajes':'Viagens',
+'Supermercado y carnicería':'Supermercado e açougue','Suscripciones y apps':'Assinaturas e apps','Uber, Cabify y transporte':'Uber, Cabify e transporte','Viajes':'Viagens','leer tus mails':'ler seus e-mails',
 }});
 trSumar({en:{
 'Ver el reintegro ›':'See the refund ›','Ver los {0} reintegros ›':'See the {0} refunds ›','Ocultar el detalle':'Hide the details',
@@ -515,7 +515,7 @@ trSumar({en:{
 'Tu coach miró {0} y tiene algo nuevo':'Your coach looked at {0} and found something new',
 'Hogar':'Home','Chicos':'Kids','Otros':'Other','Listo: {0} va en {1}.':'Done: {0} goes to {1}.','Deshacer':'Undo',
 'Para confirmar · {0} de {1}':'To confirm · {0} of {1}','Guardar':'Save','Volver':'Back','Sí, va en {0}':'Yes, it goes to {0}',
-'Elegir otro rubro':'Pick another category','También podés deslizarla: derecha acepta, izquierda elige otro.':'You can also swipe it: right accepts, left picks another.',
+'Elegir otro rubro':'Pick another category','No sé qué es, ver otro':'Not sure what it is, show another','También podés deslizarla: derecha acepta, izquierda elige otro.':'You can also swipe it: right accepts, left picks another.',
 'No pude deshacerlo. Probá de nuevo en un rato.':'I couldn\'t undo it. Try again in a bit.',
 'Tu coach {0} · {1}':'Your coach {0} · {1}','Tu coach {0}':'Your coach {0}',
 'Tarjeta y sin tarjeta':'Card and non-card','{0} sin tarjeta, {1}':'{0} without card, {1}','Con tarjeta, {0}':'By card, {0}'
@@ -536,7 +536,7 @@ trSumar({en:{
 'Tu coach miró {0} y tiene algo nuevo':'Seu coach olhou {0} e encontrou algo novo',
 'Hogar':'Casa','Chicos':'Filhos','Otros':'Outros','Listo: {0} va en {1}.':'Pronto: {0} vai para {1}.','Deshacer':'Desfazer',
 'Para confirmar · {0} de {1}':'Para confirmar · {0} de {1}','Guardar':'Salvar','Volver':'Voltar','Sí, va en {0}':'Sim, vai para {0}',
-'Elegir otro rubro':'Escolher outra categoria','También podés deslizarla: derecha acepta, izquierda elige otro.':'Você também pode deslizar: direita aceita, esquerda escolhe outra.',
+'Elegir otro rubro':'Escolher outra categoria','No sé qué es, ver otro':'Não sei o que é, ver outro','También podés deslizarla: derecha acepta, izquierda elige otro.':'Você também pode deslizar: direita aceita, esquerda escolhe outra.',
 'No pude deshacerlo. Probá de nuevo en un rato.':'Não consegui desfazer. Tente de novo daqui a pouco.',
 'Tu coach {0} · {1}':'Seu coach {0} · {1}','Tu coach {0}':'Seu coach {0}',
 'Tarjeta y sin tarjeta':'Cartão e sem cartão','{0} sin tarjeta, {1}':'{0} sem cartão, {1}','Con tarjeta, {0}':'No cartão, {0}'
@@ -691,31 +691,99 @@ trSumar({en:{
 'Todo lo que pagaste con tarjeta hasta {0} ya tiene rubro.':'Tudo o que você pagou com cartão até {0} já tem categoria.'
 }});
 trSumar({en:{
+'Conectar Gmail':'Connect Gmail',
+'Tus resúmenes y facturas, sin bajarlos a mano':'Your statements and invoices, without downloading them by hand',
+'Rumbo Coach lee solo los mails de gastos de los últimos 30 días: resúmenes, tickets y facturas. Lo hace desde tu teléfono y no guarda los mails ni los manda a ningún lado. Lo conectás vos, y podés desconectarlo cuando quieras desde acá.':'Rumbo Coach only reads spending emails from the last 30 days: statements, receipts and invoices. It does it from your phone and doesn\'t keep the emails or send them anywhere. You connect it yourself, and you can disconnect it anytime from here.',
+'Esta versión de la app todavía no puede conectar Gmail. Va a estar en la próxima.':'This version of the app can\'t connect Gmail yet. It\'s coming in the next one.',
+'Abriendo Google…':'Opening Google…',
+
+'No encontré mails de gastos en los últimos 30 días.':'I didn\'t find spending emails in the last 30 days.',
 
 
+'conocido':'known',
 
+'No se conectó: cerraste la pantalla de Google.':'Not connected: you closed the Google screen.',
+'Todavía falta un paso de configuración de Google. Ya está anotado.':'One Google setup step is still missing. It\'s already noted.',
+'No pude conectar con Gmail. Probá de nuevo en un rato.':'I couldn\'t connect to Gmail. Try again in a while.',
+'Google cerró la conexión. Volvé a conectar Gmail.':'Google closed the connection. Connect Gmail again.',
+'Falta habilitar la Gmail API en tu proyecto de Google.':'The Gmail API still needs to be turned on in your Google project.',
+'Conectado con {0}':'Connected to {0}',
+'Desconectar':'Disconnect',
+'¿Desconectar Gmail?':'Disconnect Gmail?',
+'Rumbo Coach deja de buscar tus gastos en este Gmail. Para volver a usarlo, lo conectás de nuevo.':'Rumbo Coach stops looking for your expenses in this Gmail. To use it again, you connect it again.',
+'Sí, desconectar':'Yes, disconnect',
+'Cancelar':'Cancel',
+'Listo: desconectaste Gmail. Rumbo Coach ya no puede leer tus mails.':'Done: you disconnected Gmail. Rumbo Coach can no longer read your emails.',
+'Listo: este teléfono ya no guarda tu cuenta de Gmail. Para quitar el permiso, hacelo desde tu cuenta de Google.':'Done: this phone no longer keeps your Gmail account. To remove the permission, do it from your Google account.',
+'Conectado':'Connected',
+'Buscando…':'Searching…',
+'Buscar de nuevo':'Search again',
+'Ver los mails que encontré':'See the emails I found','Resumen de la Visa':'Visa statement','Factura de luz':'Electricity bill','Cuota del gimnasio':'Gym membership','Factura de internet':'Internet bill',
+'1 gasto encontrado':'1 expense found',
+'{0} gastos encontrados':'{0} expenses found',
+'Encontré 1 gasto en 1 mail de los últimos 30 días.':'I found 1 expense in 1 email from the last 30 days.',
+'Encontré 1 gasto en {0} mails de los últimos 30 días.':'I found 1 expense in {0} emails from the last 30 days.',
+'Encontré {0} gastos en {1} mails de los últimos 30 días.':'I found {0} expenses in {1} emails from the last 30 days.',
+'1 nuevo para confirmar en Inicio.':'1 new one to confirm in Home.',
+'{0} nuevos para confirmar en Inicio.':'{0} new ones to confirm in Home.',
+'1 ya lo tenías.':'1 you already had.',
+'{0} ya los tenías.':'{0} you already had.',
+'1 no dice el monto en el mail.':'1 doesn\'t say the amount in the email.',
+'{0} no dicen el monto en el mail.':'{0} don\'t say the amount in the email.',
+'Para confirmar en Inicio':'To confirm in Home',
+'El mail no dice el monto':'The email doesn\'t say the amount',
+'Ya está en tus tarjetas':'Already in your cards',
+'Ya está en Inicio':'Already in Home',
+'Ya está en tus tickets':'Already in your receipts',
 
-
-
-
-
-
-
-
-
-
+'{0} mails':'{0} emails',
+'Buscando tus mails de gastos. Podés cerrar esta ventana: la búsqueda sigue y el resultado te queda acá.':'Looking for your spending emails. You can close this window: the search keeps going and the result stays here.'
 },pt:{
+'Conectar Gmail':'Conectar Gmail',
+'Tus resúmenes y facturas, sin bajarlos a mano':'Seus extratos e faturas, sem baixar à mão',
+'Rumbo Coach lee solo los mails de gastos de los últimos 30 días: resúmenes, tickets y facturas. Lo hace desde tu teléfono y no guarda los mails ni los manda a ningún lado. Lo conectás vos, y podés desconectarlo cuando quieras desde acá.':'O Rumbo Coach lê só os e-mails de gastos dos últimos 30 dias: extratos, recibos e faturas. Faz isso no seu telefone e não guarda os e-mails nem os manda para lugar nenhum. Quem conecta é você, e dá para desconectar quando quiser por aqui.',
+'Esta versión de la app todavía no puede conectar Gmail. Va a estar en la próxima.':'Esta versão do app ainda não conecta o Gmail. Vai estar na próxima.',
+'Abriendo Google…':'Abrindo o Google…',
+
+'No encontré mails de gastos en los últimos 30 días.':'Não encontrei e-mails de gastos nos últimos 30 dias.',
 
 
+'conocido':'conhecido',
 
+'No se conectó: cerraste la pantalla de Google.':'Não conectou: você fechou a tela do Google.',
+'Todavía falta un paso de configuración de Google. Ya está anotado.':'Ainda falta um passo de configuração do Google. Já está anotado.',
+'No pude conectar con Gmail. Probá de nuevo en un rato.':'Não consegui conectar ao Gmail. Tente de novo daqui a pouco.',
+'Google cerró la conexión. Volvé a conectar Gmail.':'O Google fechou a conexão. Conecte o Gmail de novo.',
+'Falta habilitar la Gmail API en tu proyecto de Google.':'Falta ativar a Gmail API no seu projeto do Google.',
+'Conectado con {0}':'Conectado com {0}',
+'Desconectar':'Desconectar',
+'¿Desconectar Gmail?':'Desconectar o Gmail?',
+'Rumbo Coach deja de buscar tus gastos en este Gmail. Para volver a usarlo, lo conectás de nuevo.':'O Rumbo Coach deixa de procurar seus gastos neste Gmail. Para usar de novo, é só conectar outra vez.',
+'Sí, desconectar':'Sim, desconectar',
+'Cancelar':'Cancelar',
+'Listo: desconectaste Gmail. Rumbo Coach ya no puede leer tus mails.':'Pronto: você desconectou o Gmail. O Rumbo Coach não pode mais ler seus e-mails.',
+'Listo: este teléfono ya no guarda tu cuenta de Gmail. Para quitar el permiso, hacelo desde tu cuenta de Google.':'Pronto: este telefone não guarda mais sua conta do Gmail. Para tirar a permissão, faça isso na sua conta do Google.',
+'Conectado':'Conectado',
+'Buscando…':'Buscando…',
+'Buscar de nuevo':'Buscar de novo',
+'Ver los mails que encontré':'Ver os e-mails que encontrei','Resumen de la Visa':'Fatura do Visa','Factura de luz':'Conta de luz','Cuota del gimnasio':'Mensalidade da academia','Factura de internet':'Conta de internet',
+'1 gasto encontrado':'1 gasto encontrado',
+'{0} gastos encontrados':'{0} gastos encontrados',
+'Encontré 1 gasto en 1 mail de los últimos 30 días.':'Encontrei 1 gasto em 1 e-mail dos últimos 30 dias.',
+'Encontré 1 gasto en {0} mails de los últimos 30 días.':'Encontrei 1 gasto em {0} e-mails dos últimos 30 dias.',
+'Encontré {0} gastos en {1} mails de los últimos 30 días.':'Encontrei {0} gastos em {1} e-mails dos últimos 30 dias.',
+'1 nuevo para confirmar en Inicio.':'1 novo para confirmar no Início.',
+'{0} nuevos para confirmar en Inicio.':'{0} novos para confirmar no Início.',
+'1 ya lo tenías.':'1 você já tinha.',
+'{0} ya los tenías.':'{0} você já tinha.',
+'1 no dice el monto en el mail.':'1 não diz o valor no e-mail.',
+'{0} no dicen el monto en el mail.':'{0} não dizem o valor no e-mail.',
+'Para confirmar en Inicio':'Para confirmar no Início',
+'El mail no dice el monto':'O e-mail não diz o valor',
+'Ya está en tus tarjetas':'Já está nos seus cartões',
+'Ya está en Inicio':'Já está no Início',
+'Ya está en tus tickets':'Já está nos seus recibos',
 
-
-
-
-
-
-
-
-
-
+'{0} mails':'{0} e-mails',
+'Buscando tus mails de gastos. Podés cerrar esta ventana: la búsqueda sigue y el resultado te queda acá.':'Procurando seus e-mails de gastos. Pode fechar esta janela: a busca continua e o resultado fica aqui.'
 }});

@@ -450,6 +450,9 @@ document.getElementById('v-forecast').insertAdjacentHTML('afterbegin','<div clas
 (function(){var av=document.querySelector('.aviso');if(!av)return;
  if(!RU.demo){av.remove();document.body.classList.add('sin-aviso');return}
  av.textContent='';var a=document.createElement('a');a.href='../';a.target='_top';a.textContent=t('‹ Volver');
+ var deReal=false;try{deReal=sessionStorage.getItem('rumbo-desde-real')==='1'}catch(_){}
+ if(window.URL_REAL&&(deReal||window.Capacitor)){a.href=window.URL_REAL;a.target='_self';a.textContent=t('‹ Tus números');
+  a.addEventListener('click',function(){try{sessionStorage.removeItem('rumbo-desde-real')}catch(_){}})}
  a.style.cssText='color:inherit;font-weight:700;text-decoration:none;margin-right:12px;padding:4px 0';
  av.appendChild(a);av.appendChild(document.createTextNode(t('Rumbo Coach · ejemplo con una familia inventada')))})();
 document.title='Rumbo Coach';

@@ -12,6 +12,11 @@ var TR={en:{
  'Tus metas':'Your goals','Largo, mediano y corto':'Long, medium and short term',
  'Forecast':'Forecast','Lo que viene':'What’s ahead',
  'Tu perfil':'Your profile','Cerrar':'Close','administra el hogar':'manages the household',
+ 'Cambiar la foto':'Change photo','Elegir una foto':'Choose a photo','Quitar la foto':'Remove photo','Tu nombre':'Your name',
+ 'Nombre del hogar (opcional)':'Household name (optional)','Ej.: Casa de los Pérez':'E.g.: The Smiths','Guardar':'Save',
+ 'Cambiar de perfil':'Switch profile','Tus números':'Your numbers','Tu hogar, con tus datos':'Your household, with your data',
+ 'Ejemplo: {0}':'Sample: {0}','Una familia inventada, para mostrar la app sin tus números':'A made-up family, to show the app without your numbers',
+ 'No pude abrir esa imagen. Probá con otra.':'I couldn’t open that image. Try another one.','Listo, guardado en este celular.':'Done, saved on this phone.',
  'Largo, mediano y corto · propuesta del mes':'Long, medium and short term · this month’s proposal',
  'Apariencia':'Appearance','Claro':'Light','Oscuro':'Dark','Automático':'Automatic',
  'Automático sigue el día: claro a la mañana, cálido a la tarde, oscuro a la noche.':'Automatic follows the day: light in the morning, warm in the afternoon, dark at night.',
@@ -64,6 +69,11 @@ var TR={en:{
  'Tus metas':'Suas metas','Largo, mediano y corto':'Longo, médio e curto prazo',
  'Forecast':'Previsão','Lo que viene':'O que vem pela frente',
  'Tu perfil':'Seu perfil','Cerrar':'Fechar','administra el hogar':'administra a casa',
+ 'Cambiar la foto':'Trocar a foto','Elegir una foto':'Escolher uma foto','Quitar la foto':'Tirar a foto','Tu nombre':'Seu nome',
+ 'Nombre del hogar (opcional)':'Nome da casa (opcional)','Ej.: Casa de los Pérez':'Ex.: Casa dos Silva','Guardar':'Salvar',
+ 'Cambiar de perfil':'Trocar de perfil','Tus números':'Seus números','Tu hogar, con tus datos':'Sua casa, com seus dados',
+ 'Ejemplo: {0}':'Exemplo: {0}','Una familia inventada, para mostrar la app sin tus números':'Uma família inventada, para mostrar o app sem os seus números',
+ 'No pude abrir esa imagen. Probá con otra.':'Não consegui abrir essa imagem. Tente outra.','Listo, guardado en este celular.':'Pronto, salvo neste celular.',
  'Largo, mediano y corto · propuesta del mes':'Longo, médio e curto prazo · proposta do mês',
  'Apariencia':'Aparência','Claro':'Claro','Oscuro':'Escuro','Automático':'Automático',
  'Automático sigue el día: claro a la mañana, cálido a la tarde, oscuro a la noche.':'Automático acompanha o dia: claro de manhã, quente à tarde, escuro à noite.',
@@ -126,6 +136,7 @@ st.textContent='.hoja .atras{all:unset;display:block;cursor:pointer;font-weight:
  '.pf details p{margin:8px 0 0}'+
  '.pf .btn.gris{background:rgba(20,32,43,.1);color:var(--ink2);margin-top:12px}[data-tema="oscuro"] .pf .btn.gris{background:rgba(255,255,255,.12)}'+
  '.pf .inicial{font:800 18px var(--titulo);color:#fff;background:linear-gradient(160deg,#F08A2F,#6E3E7A)}'+
+ '.pf input[type=text]{background:#fff;color:#1B1F2E}[data-tema="oscuro"] .pf input[type=text]{background:#1B1F2E;color:var(--ink)}'+
  '.pf-metas h2{margin:18px 0 8px}.pf-metas>.glass:first-child{margin-top:8px}';
 document.head.appendChild(st);
 var H=G('hoja');
@@ -177,6 +188,45 @@ var PINTAR={
   return cabeza('Ayuda')+lista(P.map(function(p){return '<details><summary>'+esc(t(p[0]))+'</summary><p>'+esc(t(p[1]))+'</p></details>'}).join(''))+
    lista('<a class="it" href="'+LANDING+'" target="_blank" rel="noopener"><div class="ic">🧭</div><div class="tx"><b>'+esc(t('Cómo pensamos Rumbo Coach'))+'</b><span>'+esc(t('El método y de dónde sale, en la página de Rumbo Coach'))+'</span></div><div class="mt">↗</div></a>')}
 };
+var DEMO_AHORA=!!window.DEMO;
+var EN_LA_MAC=false;
+var PUEDE_REAL=!DEMO_AHORA||(!!window.URL_REAL&&(!!window.Capacitor||EN_LA_MAC||(function(){try{return sessionStorage.getItem('rumbo-desde-real')==='1'}catch(e){return false}})()));
+function pref(k){try{return localStorage.getItem('rumbo-'+k)||''}catch(e){return ''}}
+function prefPoner(k,v){try{if(v)localStorage.setItem('rumbo-'+k,v);else localStorage.removeItem('rumbo-'+k)}catch(e){}}
+function irPerfil(demo){try{sessionStorage.setItem('rumbo-desde-real',demo?'1':'')}catch(e){}
+ try{if(window.RumboNativo&&RumboNativo.anotarPerfil)RumboNativo.anotarPerfil(demo?'ejemplo':'real')}catch(e){}
+ location.href=demo?location.pathname+'?demo=1':window.URL_REAL}
+PINTAR.yo=function(){var f=pref('foto'),HG=window.RUMBO&&window.RUMBO.hogar,
+  nom=pref('nombre')||(G('pf-nom')||{}).textContent||'',ho=pref('hogar');
+ var ESTILO='width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 10px;border:1px solid var(--linea);border-radius:12px;margin:6px 0 12px';
+ return cabeza('Tu perfil')+
+  '<div style="display:flex;align-items:center;gap:14px;margin:8px 0 14px"><div class="foto" id="yo-foto" style="'+(f?'background:center/cover url('+f+');color:transparent':'')+'">'+esc((nom||'?')[0])+'</div>'+
+  '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><label class="btn gris" style="margin:0;cursor:pointer;padding:9px 14px">'+esc(t(f?'Cambiar la foto':'Elegir una foto'))+
+  '<input type="file" accept="image/*" id="yo-archivo" hidden></label>'+(f?'<button type="button" class="atras" id="yo-sinfoto" style="padding:0">'+esc(t('Quitar la foto'))+'</button>':'')+'</div></div>'+
+  '<label style="display:block;font-size:13px;color:var(--ink2)">'+esc(t('Tu nombre'))+'<input id="yo-nombre" type="text" maxlength="30" autocomplete="given-name" value="'+esc(nom)+'" style="'+ESTILO+'"></label>'+
+  '<label style="display:block;font-size:13px;color:var(--ink2)">'+esc(t('Nombre del hogar (opcional)'))+'<input id="yo-hogar" type="text" maxlength="40" placeholder="'+esc(t('Ej.: Casa de los Pérez'))+'" value="'+esc(ho)+'" style="'+ESTILO+'"></label>'+
+  '<button type="button" class="btn" id="yo-guardar" style="background:var(--accent);color:#fff;width:100%">'+esc(t('Guardar'))+'</button><p class="nota" id="yo-n" aria-live="polite"></p>'+
+  (!PUEDE_REAL?'':'<h3 style="margin:22px 0 6px">'+esc(t('Cambiar de perfil'))+'</h3>'+
+  lista('<div class="it" data-perfil="real" role="button" style="cursor:pointer"><div class="ic">🏠</div><div class="tx"><b>'+esc(t('Tus números'))+'</b><span>'+esc(t('Tu hogar, con tus datos'))+'</span></div><div class="mt tilde">'+(DEMO_AHORA?'':'✓')+'</div></div>'+
+   '<div class="it" data-perfil="demo" role="button" style="cursor:pointer"><div class="ic">🎭</div><div class="tx"><b>'+esc(t('Ejemplo: {0}',HG&&DEMO_AHORA?HG.nombre:'Lucía'))+'</b><span>'+esc(t('Una familia inventada, para mostrar la app sin tus números'))+'</span></div><div class="mt tilde">'+(DEMO_AHORA?'✓':'')+'</div></div>'))}
+function aplicarYo(){var f=pref('foto'),n=pref('nombre'),h=pref('hogar');
+ [G('pf-ini'),G('yo')].forEach(function(e){if(!e)return;e.style.background=f?'center/cover url('+f+')':'';e.style.color=f?'transparent':''});
+ if(n){var a=G('pf-nom');if(a)a.textContent=n;var i=G('pf-ini');if(i&&i.firstChild&&i.firstChild.nodeType===3)i.firstChild.nodeValue=n[0];var y=G('yo');if(y)y.textContent=n[0];
+  var s=document.querySelector('#v-inicio header h1');if(s&&/,/.test(s.textContent))s.textContent=s.textContent.replace(/,[^,]*$/,', '+n)}
+ var r=document.querySelector('#pf-nom + p > span:last-child, #pf-nom ~ p span:last-child');
+ if(r){if(!r.dataset.rol0)r.dataset.rol0=r.textContent;r.textContent=r.dataset.rol0+(h?' · '+h:'')}}
+function leerFoto(file){return new Promise(function(ok,mal){var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var L=240,c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=L;
+  c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,L,L);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.82))};
+ im.onerror=function(){URL.revokeObjectURL(u);mal()};im.src=u})}
+document.addEventListener('click',function(e){if(e.target.closest('#pf-ini')){abrir('yo');return}});
+document.addEventListener('change',function(e){if(e.target.id!=='yo-archivo'||!e.target.files[0])return;
+ leerFoto(e.target.files[0]).then(function(d){prefPoner('foto',d);aplicarYo();pintar('yo')},function(){var n=G('yo-n');if(n)n.textContent=t('No pude abrir esa imagen. Probá con otra.')})});
+H.addEventListener('click',function(e){var x;
+ if(e.target.closest('#yo-sinfoto')){prefPoner('foto','');aplicarYo();pintar('yo');return}
+ if(e.target.closest('#yo-guardar')){prefPoner('nombre',G('yo-nombre').value.trim());prefPoner('hogar',G('yo-hogar').value.trim());aplicarYo();
+  G('yo-n').textContent=t('Listo, guardado en este celular.');return}
+ if((x=e.target.closest('[data-perfil]'))){var demo=x.dataset.perfil==='demo';if(demo!==DEMO_AHORA)irPerfil(demo)}});
 Object.keys(PINTAR).forEach(function(k){var d=document.createElement('div');d.dataset.h='p-'+k;d.className='pf';H.appendChild(d)});
 function caja(k){return H.querySelector('[data-h="p-'+k+'"]')}
 function pintar(k){caja(k).innerHTML=PINTAR[k]()}
@@ -200,9 +250,9 @@ var espera=0,obs=new MutationObserver(function(){clearTimeout(espera);espera=set
 [].forEach.call(document.querySelectorAll('.vista'),function(v){obs.observe(v,{childList:true,subtree:true,characterData:true})});
 (function(){var HG=window.RUMBO&&window.RUMBO.hogar,s=document.querySelector('[data-p="hogar"] .tx span');
  if(HG&&s){s.removeAttribute('data-tr');s.textContent=HG.miembros.map(function(m){return m.nombre}).join(' y ')}
- if(HG){var n=G('pf-nom'),i=G('pf-ini'),m=G('pf-mail');if(n)n.textContent=HG.nombre;if(m)m.textContent=HG.nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+'@ejemplo.com';
+ if(HG){var n=G('pf-nom'),i=G('pf-ini'),m=G('pf-mail');if(n)n.textContent=HG.nombre;if(m)m.textContent=HG.nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+'@ejemplo.com · ';
   if(i&&i.firstChild)i.firstChild.nodeValue=HG.nombre[0];var y=G('yo');if(y)y.textContent=HG.nombre[0]}})();
-menu();traducir();
+menu();traducir();aplicarYo();
 try{if(sessionStorage.getItem('rumbo-volver-hoja')==='idioma')
  (function volver(){if(document.readyState!=='complete'||document.documentElement.classList.contains('cargando')){setTimeout(volver,100);return}
   setTimeout(function(){try{sessionStorage.removeItem('rumbo-volver-hoja')}catch(e){}abrir('idioma')},150)})()}catch(e){}

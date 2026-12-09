@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script> 
+try{(function(m){if(m==='auto'){var h=new Date().getHours();m=h>=20||h<6?'oscuro':h>=16?'tarde':'claro'}
+ if(m==='claro'||m==='oscuro'||m==='tarde')document.documentElement.dataset.tema=m})
+ (localStorage.getItem('rumbo-tema'))}catch(_){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script> 
 ['gesturestart','gesturechange','gestureend'].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
@@ -14,6 +18,8 @@ document.addEventListener('touchmove',function(ev){if(ev.touches&&ev.touches.len
 <meta name="theme-color" content="#22264B">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" type="image/png" href="icono-180.png">
+
+
 <style>
 :root{
  --bg:#F3F0E8;--ink:#14202B;--ink2:rgba(20,32,43,.74);--ink3:rgba(20,32,43,.52);
@@ -165,6 +171,10 @@ header{padding-left:58px!important;min-height:66px}
 [data-tema="oscuro"] :is(.blanca,.tesis,.cq:not(.inf),.atajo,.entrada,.preg span,.anillo>div,.dona>div,.seg button.on){background:#1B1F2E;color:var(--ink)}
 [data-tema="oscuro"] :is(.hoja input,.hoja textarea,.entrada input){background:#1B1F2E;color:var(--ink);border-color:var(--linea)}
 [data-tema="oscuro"] .ic{background:#262B3D}
+
+[data-tema="oscuro"] [style*="background:var(--ink"]{color:var(--bg)!important}
+
+[data-tema="oscuro"] [style*="background:#fff;color:inherit"]{background:#262B3D!important;border-color:var(--linea)!important}
 [data-tema="oscuro"] .acciones i{background:#F1EEE6;color:#11141E}
 [data-tema="oscuro"] .dock{background:rgba(28,32,50,.78);border-color:rgba(255,255,255,.14)}
 [data-tema="oscuro"] .seg{background:rgba(255,255,255,.08)}
@@ -190,7 +200,7 @@ header{padding-left:58px!important;min-height:66px}
 .aviso{padding-top:calc(7px + env(safe-area-inset-top))!important}
 
 .sin-aviso{padding-top:env(safe-area-inset-top)}
-.sin-aviso .yo,.sin-aviso .camp{top:calc(env(safe-area-inset-top) + 20px)}
+.sin-aviso .yo,.sin-aviso .camp{top:calc(env(safe-area-inset-top) + 8px)}
 .evo{padding:6px 0 4px;border-top:1px dashed var(--linea)}.evo .evt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
 .evo .meses{height:120px}.evo .meses u{text-decoration:none;font-size:10.5px;font-weight:700;color:var(--accent)}
 .evo .nota{margin:6px 0 4px}
@@ -232,9 +242,8 @@ header{padding-right:112px!important}
 
 .oculto .pub :is(.num,.mt,.chip,.sube,.baja,b,td,span)::before{content:none!important}
 .oculto .meses b:not(.pub *){font-size:0!important}
-.oculto .dato:not(.pub *){filter:blur(8px);user-select:none}
 .oculto #mon2-c{font-size:0!important}.oculto #mon2-c::before{content:'***';font:700 14px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:.16em}
-.oculto :is(.q small,.tj p,.coach p,.pasos,.cq p,.resp,.nota,.anillo>div,.medidor,.zonas li.aca,.dona>div,.tesis>p,#fc-b,#fc-a,#dif,#dif2,#hist-b,.barra,.graf,.glass p,.blanca>p):not(.pub *){filter:blur(9px);user-select:none}
+
 .foto{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#F08A2F,#6E3E7A);color:#fff;display:grid;place-items:center;font:800 26px var(--titulo);position:relative;flex:0 0 auto}
 .foto u{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);font-size:13px;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .fcb{display:flex;gap:5px;height:160px;margin-top:10px}
@@ -350,7 +359,7 @@ header{padding-right:112px!important}
 <script>if(1)document.documentElement.classList.add('cargando')</script>
 <div class="aviso">Rumbo Coach · prototipo · todos los números son de ejemplo</div>
 <div class="yo" id="yo" aria-label="Tu perfil">L</div>
-<div class="camp" id="camp" aria-label="Avisos" data-tr-aria>🔔<b>3</b></div>
+<div class="camp" id="camp" aria-label="Avisos" data-tr-aria>🔔<b style="display:none"></b></div>
 <div class="camp ojo" id="ojo" role="button" aria-label="Ocultar los valores" data-tr-aria><svg viewBox="0 0 24 24"><path class="ab" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle class="ab" cx="12" cy="12" r="3"/><path class="ce" d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.7M6.2 7.6C3.8 9.4 2.5 12 2.5 12S6 18 12 18c1.3 0 2.5-.3 3.6-.7"/></svg></div>
 
 <div id="esq" role="status" aria-label="Cargando tus números" data-tr-aria>
@@ -469,7 +478,7 @@ header{padding-right:112px!important}
    <div class="it"><div class="ic">⏰</div><div class="tx"><b data-tr>Vence una tarjeta en 48 horas</b><span data-tr>Mié 3 · $ 266.300</span></div></div>
   </div><button class="btn" style="background:var(--ink)" data-tr>Marcar como vistos</button></div>
  <div data-h="perfil">
-  <div class="fila" style="justify-content:flex-start;margin:6px 0 12px"><div class="foto" id="pf-ini">N<u>📷</u></div><div><h3 style="margin:0" id="pf-nom">Lucía</h3><p style="margin:0"><span id="pf-mail">lucia@ejemplo.com</span> ·<span data-tr>administra el hogar</span></p></div></div>
+  <div class="fila" style="justify-content:flex-start;margin:6px 0 12px"><div class="foto" id="pf-ini">N<u>📷</u></div><div><h3 style="margin:0" id="pf-nom">Lucía</h3><p style="margin:0"><span id="pf-mail"></span><span data-tr>Administra el hogar</span></p></div></div>
   
   <div class="blanca lista menu" style="box-shadow:none">
    <div class="it" data-p="metas"><div class="ic">🧭</div><div class="tx"><b data-tr>Tus metas</b><span data-tr>Largo, mediano y corto · propuesta del mes</span></div><div class="mt">›</div></div>
@@ -511,6 +520,7 @@ header{padding-right:112px!important}
 
 <script>
 var REAL=false;
+window.URL_REAL=null;
 var DEMO=true;
 if(DEMO){REAL=true;(function(f){window.fetch=function(u,o){
  var url=String(u&&u.url||u),coach=/\/api\/rumbo\/coach/.test(url)&&o&&o.method==='POST';
@@ -519,10 +529,11 @@ if(DEMO){REAL=true;(function(f){window.fetch=function(u,o){
    :{ok:false,demo:true}),
    {status:200,headers:{'Content-Type':'application/json'}}));
  return f.apply(this,arguments)}})(window.fetch);
- (function(P){var g=P.getItem,s=P.setItem,r=P.removeItem,es=function(x){return x===window.localStorage};
-  P.getItem=function(k){return g.call(this,es(this)?'demo:'+k:k)};
-  P.setItem=function(k,v){return s.call(this,es(this)?'demo:'+k:k,v)};
-  P.removeItem=function(k){return r.call(this,es(this)?'demo:'+k:k)}})(Storage.prototype)}
+ var COMUNES={'rumbo-tema':1,'rumbo-idioma':1,'rumbo-oculto':1,'rumbo-avisos':1,'rumbo-orden':1};
+ (function(P){var g=P.getItem,s=P.setItem,r=P.removeItem,es=function(x,k){return x===window.localStorage&&!COMUNES[k]};
+  P.getItem=function(k){return g.call(this,es(this,k)?'demo:'+k:k)};
+  P.setItem=function(k,v){return s.call(this,es(this,k)?'demo:'+k:k,v)};
+  P.removeItem=function(k){return r.call(this,es(this,k)?'demo:'+k:k)}})(Storage.prototype)}
 var DATOS_JS='demo-datos.js';
 var IDIOMAS={es:'Español',en:'English',pt:'Português'};
 function idiomaDelCelular(){
@@ -642,11 +653,16 @@ document.getElementById('pn').addEventListener('click',function(){
  ver('activos');
  setTimeout(function(){document.getElementById('balance').scrollIntoView({behavior:'smooth'})},60)});
 document.getElementById('camp').addEventListener('click',function(){hoja('avisos')});
-var RE_MONTO=/(\$|USD|US\$)\s?[\d−-]/,OBS_MONTO=new MutationObserver(function(){clearTimeout(OBS_MONTO.t);OBS_MONTO.t=setTimeout(marcarMontos,60)});
-function marcarMontos(){if(!document.body.classList.contains('oculto'))return;
- document.querySelectorAll('.it .tx span,.it .tx b,.hoja p,.hoja .it b,.evt').forEach(function(e){e.classList.toggle('dato',RE_MONTO.test(e.textContent))})}
+var RE_CIFRA=/(?:US\$|U\$S|USD|ARS|\$|€)\s?[−-]?\s?\d[\d.,]*(?:\s?(?:mil|M|k)\b)?|[+−-]?\d[\d.,]*\s?%|\b\d{1,3}(?:[.,]\d{3})+(?:,\d+)?\b|\b(?!(?:19|20)\d{2}\b)\d{4,}\b/g,
+ TAPADOS=[],OBS_MONTO=new MutationObserver(function(){clearTimeout(OBS_MONTO.t);OBS_MONTO.t=setTimeout(marcarMontos,60)});
+function marcarMontos(){if(!document.body.classList.contains('oculto'))return;OBS_MONTO.disconnect();
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;
+  return !p||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)||(p.closest&&p.closest('.pub,#ojo'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
+ while((n=w.nextNode())){RE_CIFRA.lastIndex=0;if(!RE_CIFRA.test(n.nodeValue))continue;var o=n.nodeValue,v=o.replace(RE_CIFRA,'***');TAPADOS.push([n,o,v]);n.nodeValue=v}
+ OBS_MONTO.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function destaparCifras(){TAPADOS.forEach(function(x){if(x[0].nodeValue===x[2])x[0].nodeValue=x[1]});TAPADOS=[]}
 function ocultar(si){document.body.classList.toggle('oculto',si);
- if(si){marcarMontos();OBS_MONTO.observe(document.body,{childList:true,subtree:true,characterData:true})}else OBS_MONTO.disconnect();
+ if(si)marcarMontos();else{OBS_MONTO.disconnect();destaparCifras()}
  document.getElementById('ojo').setAttribute('aria-label',si?t('Mostrar los valores'):t('Ocultar los valores'));
  try{localStorage.setItem('rumbo-oculto',si?'1':'0')}catch(e){}}
 document.getElementById('ojo').addEventListener('click',function(){ocultar(!document.body.classList.contains('oculto'))});
@@ -719,9 +735,13 @@ tira.addEventListener('click',function(e){
 tira.addEventListener('click',function(e){var b=e.target.closest('[data-col]');if(b){e.stopPropagation();colchon(b.dataset.col)}});
 document.addEventListener('click',function(e){if(tira.classList.contains('orden')&&(e.target.id==='ord-ok'||!e.target.closest('.tira')))ordenar(false)});
 document.addEventListener('click',function(e){var t=e.target.closest('#v-inicio .tj.gira');if(!t||t.id==='m2')return;t.classList.toggle('vuelta')});
-function tema(m){var t=m;if(m==='auto'){var h=new Date().getHours();t=h>=20||h<6?'oscuro':h>=16?'tarde':'claro';
-  document.getElementById('tema-n').textContent='Ahora: '+(t==='oscuro'?'noche, oscuro':t==='tarde'?'tarde, cálido':'día, claro')+'. Cambia solo con la hora.'}
- document.documentElement.dataset.tema=t}
+var TEMA_N0=document.getElementById('tema-n').textContent;
+function tema(m){var t=m,n=document.getElementById('tema-n');if(m==='auto'){var h=new Date().getHours();t=h>=20||h<6?'oscuro':h>=16?'tarde':'claro';
+  n.textContent='Ahora: '+(t==='oscuro'?'noche, oscuro':t==='tarde'?'tarde, cálido':'día, claro')+'. Cambia solo con la hora.'}else n.textContent=TEMA_N0;
+ document.documentElement.dataset.tema=t;try{localStorage.setItem('rumbo-tema',m)}catch(_){}}
+(function(){var m=null;try{m=localStorage.getItem('rumbo-tema')}catch(_){}
+ if(m!=='claro'&&m!=='oscuro'&&m!=='auto')return;
+ document.querySelectorAll('#tema button').forEach(function(x){x.classList.toggle('on',x.dataset.t===m)});tema(m)})();
 document.addEventListener('click',function(e){var b=e.target.closest('.refr');if(!b)return;e.stopPropagation();
  b.classList.remove('gira2');void b.offsetWidth;b.classList.add('gira2');
  var n=b.parentNode.querySelector('.refr-t');
@@ -768,6 +788,8 @@ window.addEventListener('load',listo);
 
 <script>document.write('<script src="perfil.js'+V+'"><\/script>')</script>
 
-<script>if(window.Capacitor)document.write(['gmail-filtro-datos.js','gmail-conector.js','gmail-boton.js'].map(function(f){return '<script src="'+f+V+'"><\/script>'}).join(''))</script>
+
+<script>if(DEMO)document.write('<script src="gmail-boton.js'+V+'"><\/script>')</script>
+<script>if(window.Capacitor&&!DEMO)document.write(['gmail-filtro-datos.js','gmail-conector.js','gmail-gastos.js','gmail-boton.js'].map(function(f){return '<script src="'+f+V+'"><\/script>'}).join(''))</script>
 </body>
 </html>
